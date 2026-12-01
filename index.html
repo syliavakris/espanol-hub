@@ -12,23 +12,21 @@
   <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icons/icon-192.svg" />
 
-  <!-- =====================================================================
-       ONESIGNAL WEB PUSH SDK (Розкоментуйте після реєстрації на OneSignal.com
-       та вставте ваш APP_ID)
-       ===================================================================== -->
-  <!--
-  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-  <script>
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    OneSignalDeferred.push(async function(OneSignal) {
-      await OneSignal.init({
-        appId: "ВСТАВТЕ_ВАШ_ONESIGNAL_APP_ID",
-        serviceWorkerParam: { scope: "./" },
-        serviceWorkerPath: "OneSignalSDKWorker.js"
-      });
+ <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "479e681b-e632-4389-8f4b-c959c01eeac8",
+      safari_web_id: "web.onesignal.auto.31f2bfbe-48d0-4a72-b7e0-d44022a2d3bb",
+      serviceWorkerParam: { scope: "/espanol-hub/" },
+      serviceWorkerPath: "OneSignalSDKWorker.js",
+      notifyButton: {
+        enable: true
+      }
     });
-  </script>
-  -->
+  });
+</script>
 
   <style>
     :root {
