@@ -817,45 +817,45 @@
        Додавайте сюди нові HTML-файли у відповідні папки!
        ========================================================================= */
     const CATALOG = [
-      {
-        id: "adviento-a1",
-        level: "A1",
-        topic: "Fiestas y Cultura",
-        subtopic: "Calendario de Adviento",
-        title: "Calendario de Adviento — Español A1",
-        description: "31 інтерактивне віконечко на грудень: базова лексика, ігри з емодзі, культурні цікавинки та привітання.",
-        icon: "🎄",
-        file: "./materials/a1/calendario_adviento_a1.html",
-        storageKey: "calendario_adviento_a1_progress",
-        notesKey: "calendario_adviento_a1_notes",
-        totalSteps: 31
-      },
-      {
-        id: "adviento-a2",
-        level: "A2",
-        topic: "Fiestas y Cultura",
-        subtopic: "Calendario de Adviento",
-        title: "Calendario de Adviento — Español A2",
-        description: "Щоденні різдвяні завдання рівня A2: минулі часи, порівняння традицій, мініісторії та інтерактивні ігри.",
-        icon: "✨",
-        file: "./materials/a2/calendario_adviento_a2.html",
-        storageKey: "calendario_adviento_a2_progress",
-        notesKey: "calendario_adviento_a2_notes",
-        totalSteps: 31
-      },
-      {
-        id: "adviento-b1",
-        level: "B1",
-        topic: "Fiestas y Cultura",
-        subtopic: "Calendario de Adviento",
-        title: "Calendario de Adviento — Español B1",
-        description: "Інтелектуальний адвент-календар B1: ідіоми, аргументація, Subjuntivo у побажаннях та культурні відкриття.",
-        icon: "🕯️",
-        file: "./materials/b1/calendario_adviento_b1.html",
-        storageKey: "calendario_adviento_b1_progress",
-        notesKey: "calendario_adviento_b1_notes",
-        totalSteps: 31
-      }
+      {{
+    id: "adviento-a1",
+    level: "A1",
+    topic: "Fiestas y Cultura",
+    subtopic: "Calendario de Adviento",
+    title: "Calendario de Adviento — Español A1",
+    description: "31 інтерактивне віконечко на грудень: базова лексика, ігри з емодзі, культурні цікавинки та привітання.",
+    icon: "🎄",
+    file: "./materials/a1/calendario_adviento_a1.html",
+    storageKey: "adviento_es_a1_state_v1",
+    notesKey: "adviento_es_a1_state_v1",
+    totalSteps: 31
+  },
+  {
+    id: "adviento-a2",
+    level: "A2",
+    topic: "Fiestas y Cultura",
+    subtopic: "Calendario de Adviento",
+    title: "Calendario de Adviento — Español A2",
+    description: "Щоденні різдвяні завдання рівня A2: минулі часи, порівняння традицій, мініісторії та інтерактивні ігри.",
+    icon: "✨",
+    file: "./materials/a2/calendario_adviento_a2.html",
+    storageKey: "adviento_es_a2_state_v1",
+    notesKey: "adviento_es_a2_state_v1",
+    totalSteps: 31
+  },
+  {
+    id: "adviento-b1",
+    level: "B1",
+    topic: "Fiestas y Cultura",
+    subtopic: "Calendario de Adviento",
+    title: "Calendario de Adviento — Español B1",
+    description: "Інтелектуальний адвент-календар B1: ідіоми, аргументація, Subjuntivo у побажаннях та культурні відкриття.",
+    icon: "🕯️",
+    file: "./materials/b1/calendario_adviento_b1.html",
+    storageKey: "adviento_es_b1_state_v1",
+    notesKey: "adviento_es_b1_state_v1",
+    totalSteps: 31
+  }
       /* ПРИКЛАД ДОДАВАННЯ НОВОГО МАТЕРІАЛУ:
       ,{
         id: "viajes-a2",
@@ -987,19 +987,22 @@
     }
 
     function getMaterialProgress(item) {
-      try {
-        const raw = localStorage.getItem(item.storageKey);
-        if (!raw) return 0;
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed.length;
-        if (typeof parsed === "object" && parsed !== null) {
-          return Object.values(parsed).filter(Boolean).length;
-        }
-        return 0;
-      } catch {
-        return 0;
-      }
+  try {
+    const raw = localStorage.getItem(item.storageKey);
+    if (!raw) return 0;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return parsed.length;
+    if (parsed && Array.isArray(parsed.completedDays)) {
+      return parsed.completedDays.length;
     }
+    if (typeof parsed === "object" && parsed !== null) {
+      return Object.values(parsed).filter(Boolean).length;
+    }
+    return 0;
+  } catch {
+    return 0;
+  }
+}
 
     /* =========================================================================
        4. РЕНДЕР РІВНІВ, ТЕМ, ПІДТЕМ ТА КАРТОК
@@ -1155,7 +1158,8 @@
         const done = getMaterialProgress(item);
         report += `📘 ${item.title} [${item.level}]: виконано ${done} з ${item.totalSteps}\n`;
         try {
-          const notes = JSON.parse(localStorage.getItem(item.notesKey) || "{}");
+          const rawNotesObj = JSON.parse(localStorage.getItem(item.notesKey) || "{}");
+      const notes = rawNotesObj.notes ? rawNotesObj.notes : rawNotesObj;
           const entries = Object.entries(notes).filter(([, v]) => String(v).trim());
           if (entries.length) {
             entries.forEach(([day, text]) => {
