@@ -1124,21 +1124,30 @@
 
       const payload = CATALOG.map(item => {
         let cleanNotes = "{}";
+        let hasNotes = false;
         try {
           const rawObj = JSON.parse(localStorage.getItem(item.notesKey) || "{}");
           const extracted = rawObj.notes ? rawObj.notes : rawObj;
+          hasNotes = Object.values(extracted || {}).some(val => String(val || "").trim().length > 0);
           cleanNotes = JSON.stringify(extracted);
         } catch {}
+
+        const completedCount = getMaterialProgress(item);
 
         return {
           student_code: profile.code.trim().toUpperCase(),
           student_name: profile.name || "Alumno",
           material_id: item.id,
-          completed_count: getMaterialProgress(item),
+          completed_count: completedCount,
           notes_json: cleanNotes,
+          has_activity: completedCount > 0 || hasNotes,
           updated_at: new Date().toISOString()
         };
-      });
+      })
+        .filter(row => row.has_activity)
+        .map(({ has_activity, ...rest }) => rest);
+
+      if (!payload.length) return;
 
       try {
         await fetch(`${CLOUD_CONFIG.supabaseUrl}/rest/v1/student_progress?on_conflict=student_code,material_id`, {
@@ -1326,12 +1335,21 @@
         if (!res.ok) throw new Error("Помилка запиту до бази");
         const records = await res.json();
 
-        if (!records.length) {
-          container.innerHTML = `<div class="note-box">У базі поки немає жодного запису. Нехай учень введе свій код профілю, виконає завдання та закриє матеріал.</div>`;
+       const activeRecords = records.filter(rec => {
+          let hasNotes = false;
+          try {
+            const notesObj = JSON.parse(rec.notes_json || "{}");
+            hasNotes = Object.values(notesObj).some(val => String(val || "").trim().length > 0);
+          } catch {}
+          return Number(rec.completed_count) > 0 || hasNotes;
+        });
+
+        if (!activeRecords.length) {
+          container.innerHTML = `<div class="note-box">У базі поки немає жодного активного запису. Нехай учень пройде хоча б один день і закриє матеріал.</div>`;
           return;
         }
 
-        const rows = records.map(rec => {
+        const rows = activeRecords.map(rec => {
           const mat = CATALOG.find(m => m.id === rec.material_id);
           const matTitle = mat ? `${mat.level} · ${mat.title}` : rec.material_id;
           const total = mat ? mat.totalSteps : "?";
@@ -1371,8 +1389,8 @@
         }).join("");
 
         container.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:align-items:center; margin-bottom:10px;">
-            <span style="font-size:0.84rem; color:var(--text-muted);">Записів у базі: <strong>${records.length}</strong></span>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="font-size:0.84rem; color:var(--text-muted);">Активних записів: <strong>${activeRecords.length}</strong></span>
             <button class="btn btn-green" style="padding:6px 12px; font-size:0.8rem;" onclick="loadTeacherCloudProgress()">🔄 Оновити</button>
           </div>
           <table class="student-table">
@@ -1382,6 +1400,7 @@
             <tbody>${rows}</tbody>
           </table>
         `;
+  
       } catch (err) {
         container.innerHTML = `<div class="note-box" style="border-left-color:var(--burgundy);">Не вдалося завантажити дані з Supabase. Перевірте Project URL, Anon Key та правила RLS.</div>`;
       }
