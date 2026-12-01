@@ -809,7 +809,7 @@
     const CLOUD_CONFIG = {
       enabled: true, // Змініть на true після вставки даних нижче
       supabaseUrl: "https://ocaakgdamhcnufcvqlqx.supabase.co",
-      supabaseAnonKey: "sb_publishable_QnrHaFYX7o1t4udGOHVOlw_iuOlxybW",
+      supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9jYWFrZ2RhbWhjbnVmY3ZxbHF4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNDk0MDMsImV4cCI6MjExMTcyNTQwM30.gWkDmRo_jYklv2z0q15J2V4HDgKjdORnWOc_kIiCAGw",
       teacherPin: "PROFE-2026"
     };
 
@@ -1146,6 +1146,7 @@
           headers: {
             "Content-Type": "application/json",
             "apikey": CLOUD_CONFIG.supabaseAnonKey,
+            "Authorization": `Bearer ${CLOUD_CONFIG.supabaseAnonKey}`,
             "Prefer": "resolution=merge-duplicates"
           },
           body: JSON.stringify(payload)
@@ -1316,7 +1317,8 @@
           `${CLOUD_CONFIG.supabaseUrl}/rest/v1/student_progress?select=*&order=updated_at.desc`,
           {
             headers: {
-              "apikey": CLOUD_CONFIG.supabaseAnonKey
+              "apikey": CLOUD_CONFIG.supabaseAnonKey,
+              "Authorization": `Bearer ${CLOUD_CONFIG.supabaseAnonKey}`
             }
           }
         );
