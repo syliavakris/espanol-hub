@@ -610,6 +610,20 @@
     .toast.show {
       transform: translateX(-50%) translateY(0);
     }
+    
+    .code-error {
+      color: var(--burgundy);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-top: 6px;
+      min-height: 20px;
+    }
+
+    /* Прибираємо сіру заглушку/смужки у вікні дзвіночка OneSignal */
+    .onesignal-bell-launcher-dialog img,
+    [class*="onesignal"] img {
+      display: none !important;
+    }
 
     footer {
       text-align: center;
@@ -763,6 +777,27 @@
       <div id="teacherSummaryContent"></div>
     </div>
   </div>
+  <!-- Modal: Unlock Material by Code -->
+  <div class="modal-backdrop" id="unlockModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🔒 Доступ до матеріалу за кодом</h2>
+        <button class="close-btn" data-close="unlockModal">&times;</button>
+      </div>
+      <div class="note-box" id="unlockMaterialInfo">
+        Введіть код доступу, щоб відкрити цей матеріал.
+      </div>
+      <div class="form-group">
+        <label for="lessonUnlockInput">Код доступу</label>
+        <input type="text" id="lessonUnlockInput" placeholder="Наприклад: A1-DICIEMBRE-26" autocomplete="off" />
+        <div class="code-error" id="lessonUnlockError"></div>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-outline" style="color:var(--green-dark); border-color:var(--green-dark);" data-close="unlockModal">Скасувати</button>
+        <button class="btn btn-green" id="confirmUnlockBtn">Розблокувати</button>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast"></div>
 
@@ -837,6 +872,79 @@
       }
       */
     ];
+    /* =========================================================================
+       КОДИ ДОСТУПУ ДО КОНКРЕТНИХ МАТЕРІАЛІВ
+       Формат: "КОД": "id_з_CATALOG" (якщо id немає тут — доступ відкритий усім)
+       ========================================================================= */
+    const MATERIAL_ACCESS_CODES = {
+      "A1-DICIEMBRE-26": "adviento-a1",
+      "A2-DICIEMBRE-26": "adviento-a2",
+      "B1-DICIEMBRE-26": "adviento-b1"
+    };
+
+    let pendingUnlockItem = null;
+
+    function getUnlockedMaterialIds() {
+      try {
+        return JSON.parse(localStorage.getItem("espanol_hub_unlocked_materials") || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveUnlockedMaterialId(id) {
+      const set = new Set(getUnlockedMaterialIds());
+      set.add(id);
+      localStorage.setItem("espanol_hub_unlocked_materials", JSON.stringify([...set]));
+    }
+
+    function isMaterialLocked(item) {
+      const requiresCode = Object.values(MATERIAL_ACCESS_CODES).includes(item.id);
+      if (!requiresCode) return false;
+      return !getUnlockedMaterialIds().includes(item.id);
+    }
+
+    function actuallyOpenMaterial(item) {
+      document.getElementById("viewerTitle").textContent = `${item.level} · ${item.title}`;
+      document.getElementById("viewerFrame").src = item.file;
+      document.getElementById("openExternalBtn").href = item.file;
+      document.getElementById("viewerOverlay").classList.add("open");
+    }
+
+    function openUnlockModal(item) {
+      pendingUnlockItem = item;
+      document.getElementById("unlockMaterialInfo").innerHTML =
+        `Матеріал <strong>${item.title}</strong> (${item.level}) захищено кодом. Введіть код доступу, щоб відкрити його.`;
+      document.getElementById("lessonUnlockInput").value = "";
+      document.getElementById("lessonUnlockError").textContent = "";
+      document.getElementById("unlockModal").classList.add("open");
+      setTimeout(() => document.getElementById("lessonUnlockInput").focus(), 50);
+    }
+
+    document.getElementById("confirmUnlockBtn").addEventListener("click", () => {
+      if (!pendingUnlockItem) return;
+      const enteredCode = document.getElementById("lessonUnlockInput").value.trim().toUpperCase();
+      const expectedId = MATERIAL_ACCESS_CODES[enteredCode];
+
+      if (expectedId && expectedId === pendingUnlockItem.id) {
+        saveUnlockedMaterialId(pendingUnlockItem.id);
+        const itemToOpen = pendingUnlockItem;
+        pendingUnlockItem = null;
+        document.getElementById("unlockModal").classList.remove("open");
+        renderCards();
+        showToast("🔓 Доступ відкрито!");
+        actuallyOpenMaterial(itemToOpen);
+      } else {
+        document.getElementById("lessonUnlockError").textContent = "Невірний код для цього матеріалу.";
+      }
+    });
+
+    document.getElementById("lessonUnlockInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        document.getElementById("confirmUnlockBtn").click();
+      }
+    });
 
     /* =========================================================================
        3. СТАН ДОДАТКУ ТА ФІЛЬТРАЦІЯ
@@ -973,8 +1081,10 @@
                 </div>
               </div>
               <div class="card-footer">
-                <button class="btn btn-green" onclick="openMaterial('${item.id}')">Відкрити</button>
-              </div>
+            <button class="btn btn-green" onclick="openMaterial('${item.id}')">
+              ${isMaterialLocked(item) ? "🔒 Ввести код" : "Відкрити"}
+            </button>
+          </div>
             </div>
           </article>
         `;
@@ -988,10 +1098,12 @@
       const item = CATALOG.find(i => i.id === id);
       if (!item) return;
 
-      document.getElementById("viewerTitle").textContent = `${item.level} · ${item.title}`;
-      document.getElementById("viewerFrame").src = item.file;
-      document.getElementById("openExternalBtn").href = item.file;
-      document.getElementById("viewerOverlay").classList.add("open");
+      if (isMaterialLocked(item)) {
+        openUnlockModal(item);
+        return;
+      }
+
+      actuallyOpenMaterial(item);
     }
 
     document.getElementById("closeViewerBtn").addEventListener("click", () => {
