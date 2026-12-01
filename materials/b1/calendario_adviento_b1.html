@@ -1,0 +1,3289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario de Adviento — Español B1</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & FESTIVE EDITORIAL PALETTE (100% OFFLINE SYSTEM FONTS)
+       ========================================================================== */
+    :root {
+      --pine-deep: #143326;
+      --pine-mid: #1b4332;
+      --pine-soft: #275843;
+      --burgundy: #721826;
+      --burgundy-light: #8d1f30;
+      --burgundy-dark: #4c0e18;
+      --cream: #faf5ea;
+      --parchment: #f3ead8;
+      --gold: #c89d46;
+      --gold-light: #e6bf6e;
+      --gold-pale: #f8ebc9;
+      --white: #ffffff;
+      --ink: #1e2421;
+      --ink-muted: #55605b;
+      --success: #1f6844;
+      --success-bg: #e2f3ea;
+      --danger: #9e2135;
+      --danger-bg: #fce9ec;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-elevated: 0 18px 42px rgba(8, 22, 16, 0.36);
+      --shadow-card: 0 8px 22px rgba(8, 22, 16, 0.24);
+      --font-serif: Georgia, 'Palatino Linotype', 'Times New Roman', serif;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at 50% 0%, #204d3a 0%, var(--pine-deep) 56%, #0c1f17 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Snowfall & Celebration Confetti Canvas */
+    #festive-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ==========================================================================
+       2. DECORATIVE STRING LIGHTS & TEACHER PREVIEW BANNER
+       ========================================================================== */
+    .garland-bar {
+      width: 100%;
+      height: 36px;
+      position: relative;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 10px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(8, 18, 14, 0.65) 0%, transparent 100%);
+    }
+
+    .garland-cord {
+      position: absolute;
+      top: -14px;
+      left: -2%;
+      width: 104%;
+      height: 26px;
+      border-bottom: 2px solid rgba(200, 157, 76, 0.45);
+      border-radius: 50%;
+    }
+
+    .light-bulb {
+      width: 10px;
+      height: 15px;
+      margin-top: 8px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: relative;
+      animation: bulbPulse 2.8s infinite ease-in-out;
+    }
+
+    .light-bulb::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 3px;
+      width: 4px;
+      height: 4px;
+      background: #2b3630;
+      border-radius: 1px;
+    }
+
+    .light-bulb:nth-child(4n+1) { background: #ffe082; box-shadow: 0 0 12px #ffe082; animation-delay: 0s; }
+    .light-bulb:nth-child(4n+2) { background: #ec6a80; box-shadow: 0 0 12px #ec6a80; animation-delay: 0.65s; }
+    .light-bulb:nth-child(4n+3) { background: #fff9eb; box-shadow: 0 0 12px #fff9eb; animation-delay: 1.3s; }
+    .light-bulb:nth-child(4n+4) { background: #74ebd5; box-shadow: 0 0 12px #74ebd5; animation-delay: 1.95s; }
+
+    @keyframes bulbPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.86); }
+    }
+
+    .teacher-mode-strip {
+      display: none;
+      background: linear-gradient(90deg, var(--burgundy-dark), var(--burgundy), var(--burgundy-dark));
+      color: var(--cream);
+      border-bottom: 1.5px solid var(--gold-light);
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      position: sticky;
+      top: 0;
+      z-index: 85;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .teacher-mode-strip.visible {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .strip-btn {
+      background: var(--gold-light);
+      color: var(--ink);
+      border: none;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       3. HERO HEADER & PROGRESS TRACKER
+       ========================================================================== */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 16px 0 34px;
+    }
+
+    .top-utility-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .date-badge {
+      background: rgba(250, 245, 234, 0.1);
+      border: 1px solid rgba(230, 191, 110, 0.38);
+      color: var(--gold-pale);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .prof-header-btn {
+      background: rgba(114, 24, 38, 0.78);
+      border: 1px solid rgba(230, 191, 110, 0.48);
+      color: var(--cream);
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .prof-header-btn:hover {
+      background: var(--burgundy-light);
+      border-color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .edition-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(20, 51, 38, 0.68);
+      border: 1px solid rgba(230, 191, 110, 0.45);
+      padding: 5px 17px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4.4vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--cream);
+      margin-bottom: 10px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero h1 em {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.9vw, 1.16rem);
+      color: #dce5e0;
+      max-width: 670px;
+      margin: 0 auto 24px;
+    }
+
+    /* Progress Bar Card */
+    .progress-box {
+      max-width: 650px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, rgba(250, 245, 234, 0.13), rgba(250, 245, 234, 0.05));
+      border: 1px solid rgba(230, 191, 110, 0.38);
+      border-radius: var(--radius-xl);
+      padding: 18px 24px;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-text {
+      font-weight: 600;
+      color: var(--gold-pale);
+      font-size: 1rem;
+    }
+
+    .progress-pct {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--gold-light);
+      font-size: 1.08rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: rgba(8, 22, 16, 0.62);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(230, 191, 110, 0.25);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--burgundy-light), var(--gold), var(--gold-light));
+      border-radius: 999px;
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       4. THEMATIC PERIOD SECTIONS & 31 INTERACTIVE DOORS
+       ========================================================================== */
+    .period-block {
+      margin-bottom: 46px;
+    }
+
+    .period-heading-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(230, 191, 110, 0.28);
+      flex-wrap: wrap;
+    }
+
+    .period-dates-pill {
+      background: var(--burgundy);
+      color: var(--gold-pale);
+      border: 1px solid var(--gold);
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .period-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+      color: var(--gold-pale);
+      font-weight: 700;
+    }
+
+    .doors-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .doors-grid.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .doors-grid.cols-1 {
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: 1024px) {
+      .doors-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .doors-grid.cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .doors-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .doors-grid.cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Door Card */
+    .door-card {
+      position: relative;
+      background: linear-gradient(155deg, var(--cream) 0%, var(--parchment) 100%);
+      color: var(--ink);
+      border-radius: var(--radius-xl);
+      padding: 20px 16px;
+      min-height: 168px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid rgba(200, 157, 76, 0.52);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .door-holly-svg {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 56px;
+      height: 56px;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    .door-card:hover:not(.is-locked) {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.38);
+      border-color: var(--gold);
+    }
+
+    .door-card:active:not(.is-locked) {
+      transform: scale(0.98);
+    }
+
+    /* Locked Future Day */
+    .door-card.is-locked {
+      background: linear-gradient(155deg, #173629 0%, #10261d 100%);
+      color: rgba(250, 245, 234, 0.65);
+      border: 1.5px dashed rgba(230, 191, 110, 0.32);
+      cursor: not-allowed;
+    }
+
+    .door-card.is-locked .door-number {
+      color: rgba(230, 191, 110, 0.65);
+    }
+
+    /* Today Highlight */
+    .door-card.is-today {
+      border: 2.5px solid var(--gold-light);
+      animation: todayPulse 3s infinite ease-in-out;
+    }
+
+    @keyframes todayPulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(230, 191, 110, 0.25), 0 10px 24px rgba(0, 0, 0, 0.35); }
+      50% { box-shadow: 0 0 0 7px rgba(230, 191, 110, 0.42), 0 14px 30px rgba(0, 0, 0, 0.45); }
+    }
+
+    /* Completed Door */
+    .door-card.is-completed {
+      background: linear-gradient(155deg, #f6efe2 0%, #eadec8 100%);
+      border-color: var(--gold);
+    }
+
+    /* Special Day 25 */
+    .door-card.special-25 {
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+      color: var(--cream);
+      border: 2.5px solid var(--gold-light);
+      min-height: 185px;
+      padding: 26px;
+    }
+
+    .door-card.special-25 .door-number {
+      color: var(--gold-light);
+      font-size: 2.6rem;
+    }
+
+    .door-card.special-25 .door-category {
+      background: rgba(230, 191, 110, 0.22);
+      color: var(--gold-pale);
+      border-color: var(--gold-light);
+    }
+
+    .door-card.special-25.is-locked {
+      background: linear-gradient(135deg, #3e121b 0%, #270a10 100%);
+      opacity: 0.88;
+    }
+
+    /* Special Day 31 */
+    .door-card.special-31 {
+      background: linear-gradient(135deg, var(--pine-mid) 0%, var(--burgundy) 55%, #7c551a 100%);
+      color: var(--cream);
+      border: 2.5px solid var(--gold-light);
+      min-height: 195px;
+      padding: 28px;
+    }
+
+    .door-card.special-31 .door-number {
+      color: var(--gold-light);
+      font-size: 2.8rem;
+    }
+
+    .door-card.special-31 .door-category {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--gold-pale);
+      border-color: var(--gold-light);
+    }
+
+    .door-card.special-31.is-locked {
+      background: linear-gradient(135deg, #163024 0%, #391119 100%);
+      opacity: 0.88;
+    }
+
+    .door-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .door-number {
+      font-family: var(--font-serif);
+      font-size: 2.05rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--burgundy);
+    }
+
+    .door-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-today {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .badge-done {
+      background: var(--success);
+      color: var(--white);
+    }
+
+    .badge-locked {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--gold-pale);
+    }
+
+    .door-middle {
+      margin: 12px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .door-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.32;
+    }
+
+    .door-card.is-locked .door-title {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: rgba(250, 245, 234, 0.56);
+    }
+
+    .door-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .door-category {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(114, 24, 38, 0.1);
+      color: var(--burgundy);
+      border: 1px solid rgba(114, 24, 38, 0.22);
+    }
+
+    .door-card.is-locked .door-category {
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(250, 245, 234, 0.5);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .door-icon {
+      font-size: 1.25rem;
+    }
+
+    /* ==========================================================================
+       5. BILINGUAL TOAST TOOLTIP
+       ========================================================================== */
+    .toast-popup {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(130px);
+      background: var(--burgundy);
+      color: var(--cream);
+      border: 1.5px solid var(--gold-light);
+      padding: 14px 22px;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+      max-width: 92vw;
+      width: 470px;
+      text-align: center;
+      z-index: 2500;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .toast-popup.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .toast-es {
+      font-weight: 700;
+      color: var(--gold-light);
+      font-size: 0.96rem;
+      margin-bottom: 3px;
+    }
+
+    .toast-uk {
+      font-size: 0.86rem;
+      color: var(--cream);
+    }
+
+    /* ==========================================================================
+       6. MODAL WINDOWS (TASK VIEW & ZONA DEL PROFESOR)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 19, 14, 0.84);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 1200;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeBackdrop 0.25s ease;
+    }
+
+    @keyframes fadeBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-window {
+      background: var(--cream);
+      color: var(--ink);
+      width: 100%;
+      max-width: 730px;
+      max-height: 91vh;
+      border-radius: var(--radius-xl);
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: doorFlipReveal 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-window.prof-wide {
+      max-width: 1040px;
+    }
+
+    @keyframes doorFlipReveal {
+      from { opacity: 0; transform: perspective(900px) rotateY(-8deg) scale(0.94) translateY(14px); }
+      to { opacity: 1; transform: perspective(900px) rotateY(0deg) scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, var(--pine-deep) 0%, var(--pine-mid) 100%);
+      color: var(--cream);
+      padding: 20px 24px;
+      border-bottom: 2px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .modal-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .modal-date-pill {
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .modal-type-pill {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--gold-pale);
+      border: 1px solid rgba(230, 191, 110, 0.42);
+      font-size: 0.78rem;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 2.8vw, 1.75rem);
+      color: var(--cream);
+      line-height: 1.25;
+    }
+
+    .modal-close-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--cream);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .modal-close-btn:hover {
+      background: var(--burgundy-light);
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Bilingual Instruction Block */
+    .instruction-card {
+      background: var(--white);
+      border-left: 4px solid var(--burgundy);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .instr-es {
+      font-size: 1.04rem;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .instr-uk {
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+      padding-top: 8px;
+      border-top: 1px dashed #dfd5c3;
+    }
+
+    /* Editorial Content Cards */
+    .parchment-panel {
+      background: var(--parchment);
+      border: 1px solid #ddd0b9;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .word-spotlight {
+      text-align: center;
+      padding: 18px;
+      background: linear-gradient(135deg, #fffdf9 0%, #f5ecda 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius-lg);
+      margin-bottom: 18px;
+    }
+
+    .word-headline {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--burgundy);
+    }
+
+    .word-uk-translation {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--pine-mid);
+      margin: 4px 0 8px;
+    }
+
+    .word-definition {
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+      max-width: 550px;
+      margin: 0 auto 12px;
+    }
+
+    .example-quote {
+      background: var(--white);
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid #e4dac7;
+      text-align: left;
+    }
+
+    /* B1 Scaffolding Chips */
+    .b1-helper-box {
+      background: #ebf4f0;
+      border: 1px solid #c0dbd0;
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .b1-helper-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--pine-mid);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .helper-chip {
+      background: var(--white);
+      border: 1px solid #b4d1c2;
+      color: var(--ink);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+    }
+
+    /* Student Notes Input */
+    .notes-block {
+      margin-top: 14px;
+    }
+
+    .notes-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .notes-input {
+      width: 100%;
+      min-height: 94px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid #cec1ab;
+      background: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--ink);
+      resize: vertical;
+      transition: border-color 0.2s;
+    }
+
+    .notes-input:focus {
+      outline: none;
+      border-color: var(--burgundy);
+    }
+
+    /* ==========================================================================
+       7. INTERACTIVE MINI-GAMES & CREATIVE STUDIOS
+       ========================================================================== */
+    .activity-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .quiz-card {
+      background: var(--white);
+      border: 1.5px solid #e0d5c0;
+      border-radius: var(--radius-lg);
+      padding: 15px 17px;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .quiz-card.solved {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .quiz-prompt {
+      font-weight: 700;
+      font-size: 1.01rem;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .options-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      background: var(--cream);
+      border: 1.5px solid #cab99d;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--burgundy);
+      background: #f6efe2;
+    }
+
+    .opt-btn.correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: var(--white);
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: var(--white);
+    }
+
+    .explain-note {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    /* Idiom Matcher (Day 3) */
+    .matcher-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 580px) {
+      .matcher-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .matcher-column {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-choice-btn {
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid #cbbba0;
+      background: var(--white);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .match-choice-btn.selected {
+      border-color: var(--burgundy);
+      background: #fbecef;
+      font-weight: 700;
+    }
+
+    .match-choice-btn.matched {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 600;
+      cursor: default;
+    }
+
+    /* Scrambled B1 Sentence Builder (Day 17) */
+    .tokens-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .token-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--gold);
+      background: var(--cream);
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--burgundy);
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .token-pill:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: var(--gold-pale);
+    }
+
+    .token-pill:disabled {
+      opacity: 0.32;
+      cursor: default;
+    }
+
+    .builder-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .builder-slot {
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #f8f5ee;
+      border: 1.5px dashed var(--burgundy);
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .reset-line-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbbba0;
+      background: var(--white);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Day 25 Postcard Studio */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-item label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--burgundy);
+      margin-bottom: 4px;
+    }
+
+    .form-item input, .form-item select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #cbbba0;
+      background: var(--white);
+      font-size: 0.94rem;
+      font-family: var(--font-sans);
+    }
+
+    .postcard-preview {
+      border-radius: var(--radius-xl);
+      padding: 28px 24px;
+      text-align: center;
+      border: 3px solid var(--gold-light);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+      transition: background 0.3s ease;
+    }
+
+    .postcard-preview.style-burgundy {
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+      color: var(--cream);
+    }
+
+    .postcard-preview.style-pine {
+      background: linear-gradient(135deg, var(--pine-mid) 0%, var(--pine-deep) 100%);
+      color: var(--cream);
+    }
+
+    .postcard-preview.style-parchment {
+      background: linear-gradient(135deg, #fffdf8 0%, #f2e3c6 100%);
+      color: var(--burgundy-dark);
+      border-color: var(--burgundy);
+    }
+
+    .pc-stars {
+      font-size: 1.4rem;
+      letter-spacing: 6px;
+      margin-bottom: 10px;
+      color: var(--gold-light);
+    }
+
+    .postcard-preview.style-parchment .pc-stars {
+      color: var(--burgundy);
+    }
+
+    .pc-headline {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .pc-body-text {
+      font-size: 1rem;
+      max-width: 490px;
+      margin: 0 auto 14px;
+      opacity: 0.95;
+    }
+
+    .pc-footer-sign {
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+    }
+
+    .postcard-preview.style-parchment .pc-footer-sign {
+      color: var(--burgundy);
+    }
+
+    .copy-card-btn {
+      margin-top: 12px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--burgundy);
+      background: var(--white);
+      color: var(--burgundy);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Modal Footer */
+    .modal-footer {
+      padding: 16px 24px;
+      background: var(--parchment);
+      border-top: 1px solid #ddd0b9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-feedback {
+      font-weight: 700;
+      color: var(--success);
+      font-size: 0.94rem;
+    }
+
+    .done-primary-btn {
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-light) 100%);
+      color: var(--cream);
+      border: 1.5px solid var(--gold);
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(114, 24, 38, 0.32);
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-left: auto;
+    }
+
+    .done-primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(114, 24, 38, 0.42);
+    }
+
+    .done-primary-btn.completed {
+      background: linear-gradient(135deg, var(--success) 0%, #175034 100%);
+      border-color: var(--gold-light);
+    }
+
+    /* ==========================================================================
+       8. GRAND CELEBRATION SCREEN (DAY 31)
+       ========================================================================== */
+    .finale-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(114, 24, 38, 0.95) 0%, rgba(12, 31, 23, 0.98) 100%);
+      z-index: 3500;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .finale-overlay.open {
+      display: flex;
+      animation: fadeBackdrop 0.4s ease;
+    }
+
+    .finale-card {
+      background: linear-gradient(160deg, var(--cream) 0%, var(--parchment) 100%);
+      color: var(--ink);
+      max-width: 650px;
+      width: 100%;
+      border-radius: 26px;
+      border: 3px solid var(--gold);
+      padding: 36px 28px;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.65);
+      position: relative;
+      z-index: 3502;
+    }
+
+    .finale-stars {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      animation: pulseStars 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseStars {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .finale-card h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 3.8vw, 2.15rem);
+      color: var(--burgundy);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .finale-summary-box {
+      background: var(--white);
+      border: 1px solid #ddd0b9;
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin: 18px 0 24px;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+
+    /* ==========================================================================
+       9. ZONA DEL PROFESOR (TEACHER PANEL & COMPLETE SYLLABUS)
+       ========================================================================== */
+    .prof-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      background: var(--white);
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .prof-control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .prof-control-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--pine-mid);
+    }
+
+    .prof-select, .prof-search {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbbba0;
+      background: var(--cream);
+      font-size: 0.9rem;
+    }
+
+    .prof-toggle-btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--burgundy);
+      background: var(--cream);
+      color: var(--burgundy);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .prof-toggle-btn.active {
+      background: var(--burgundy);
+      color: var(--cream);
+    }
+
+    .prof-danger-btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid #c88a94;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .prof-syllabus-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .prof-day-box {
+      background: var(--white);
+      border: 1px solid #ddd0b9;
+      border-left: 4px solid var(--pine-mid);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+    }
+
+    .prof-day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .prof-day-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.06rem;
+      color: var(--burgundy);
+    }
+
+    .prof-jump-btn {
+      background: var(--pine-mid);
+      color: var(--cream);
+      border: none;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .prof-line {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .prof-line strong {
+      color: var(--pine-mid);
+    }
+
+    .prof-url {
+      color: var(--burgundy);
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    /* ==========================================================================
+       10. FOOTER
+       ========================================================================== */
+    footer.page-footer {
+      margin-top: 52px;
+      padding: 28px 20px 38px;
+      border-top: 1px solid rgba(230, 191, 110, 0.25);
+      color: rgba(250, 245, 234, 0.78);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-prof-btn {
+      background: transparent;
+      border: 1px solid rgba(230, 191, 110, 0.42);
+      color: var(--gold-pale);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .footer-prof-btn:hover {
+      background: rgba(230, 191, 110, 0.16);
+      border-color: var(--gold-light);
+    }
+  </style>
+</head>
+<body>
+  <!-- Snowfall & Confetti Canvas -->
+  <canvas id="festive-canvas"></canvas>
+
+  <!-- Sticky Teacher Preview Mode Strip -->
+  <div id="teacher-strip" class="teacher-mode-strip">
+    <span>🎓 <strong>Vista previa del profesor activada:</strong> los 31 días están desbloqueados para revisión.</span>
+    <button type="button" class="strip-btn" onclick="toggleTeacherPreview()">Salir de vista previa</button>
+  </div>
+
+  <!-- Top Twinkling Lights -->
+  <div class="garland-bar" aria-hidden="true">
+    <div class="garland-cord"></div>
+    <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+    <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+    <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+    <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+    <div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div><div class="light-bulb"></div>
+  </div>
+
+  <div class="container">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="top-utility-row">
+        <div class="date-badge">
+          <span>📅</span>
+          <span id="current-date-text">1 de diciembre</span>
+        </div>
+        <button type="button" class="prof-header-btn" onclick="openProfessorModal()">
+          <span>📖</span>
+          <span>Zona del profesor</span>
+        </button>
+      </div>
+
+      <div class="edition-pill">
+        <span>✦</span>
+        <span>Nivel B1 · Edición Especial</span>
+        <span>✦</span>
+      </div>
+
+      <h1>¡Bienvenido a tu <em>calendario de Adviento</em>!</h1>
+      <p class="hero-subtitle">Abre una sorpresa cada día. Un ritual navideño de 3 a 5 minutos para ganar fluidez, debatir, descubrir tradiciones hispanas y disfrutar del español.</p>
+
+      <!-- Progress Bar -->
+      <div class="progress-box">
+        <div class="progress-info">
+          <span class="progress-text" id="progress-label">Has completado 0 de 31 días</span>
+          <span class="progress-pct" id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Calendar Grid -->
+    <main id="calendar-root"></main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="page-footer">
+    <div class="footer-inner">
+      <div>🎄 <strong>Calendario de Adviento — Español B1</strong> • Tu ritual diario de diciembre en español.</div>
+      <button type="button" class="footer-prof-btn" onclick="openProfessorModal()">Zona del profesor</button>
+    </div>
+  </footer>
+
+  <!-- Bilingual Toast Tooltip -->
+  <div id="toast-popup" class="toast-popup" role="status" aria-live="polite">
+    <div class="toast-es" id="toast-es"></div>
+    <div class="toast-uk" id="toast-uk"></div>
+  </div>
+
+  <!-- Student Activity Modal -->
+  <div id="task-modal" class="modal-backdrop" onclick="handleBackdropClick(event, 'task-modal')">
+    <div class="modal-window" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <div class="modal-meta-row">
+            <span class="modal-date-pill" id="m-day-pill">1 de diciembre</span>
+            <span class="modal-type-pill" id="m-type-pill">Palabra del día</span>
+          </div>
+          <h2 class="modal-title" id="m-title">La sobremesa</h2>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('task-modal')" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body" id="m-body"></div>
+      <div class="modal-footer">
+        <span class="footer-feedback" id="m-feedback"></span>
+        <button type="button" class="done-primary-btn" id="m-done-btn" onclick="markDayDone()">¡Hecho!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zona del Profesor Modal -->
+  <div id="prof-modal" class="modal-backdrop" onclick="handleBackdropClick(event, 'prof-modal')">
+    <div class="modal-window prof-wide" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <div class="modal-meta-row">
+            <span class="modal-date-pill">Guía didáctica del docente</span>
+            <span class="modal-type-pill">Nivel B1 · 31 actividades</span>
+          </div>
+          <h2 class="modal-title">Zona del profesor</h2>
+        </div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('prof-modal')" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="prof-controls">
+          <div class="prof-control-group">
+            <label>Acceso a días futuros:</label>
+            <button type="button" id="prof-toggle-btn" class="prof-toggle-btn" onclick="toggleTeacherPreview()">
+              Vista previa del profesor: Desactivada
+            </button>
+          </div>
+          <div class="prof-control-group">
+            <label for="sim-date-select">Simular fecha actual (1–31 dic):</label>
+            <select id="sim-date-select" class="prof-select" onchange="changeSimulatedDate(this.value)"></select>
+          </div>
+          <div class="prof-control-group">
+            <label for="prof-search-input">Filtrar por día, tema o gramática:</label>
+            <input type="text" id="prof-search-input" class="prof-search" placeholder="Ej. 11, Subjuntivo, Posadas..." oninput="renderProfessorSyllabus()" />
+          </div>
+          <div class="prof-control-group">
+            <label>Gestión de progreso:</label>
+            <button type="button" class="prof-danger-btn" onclick="handleResetProgress(this)">Reiniciar progreso del alumno</button>
+          </div>
+        </div>
+        <div id="prof-syllabus-list" class="prof-syllabus-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grand Finale Celebration Overlay (31 December) -->
+  <div id="finale-overlay" class="finale-overlay">
+    <div class="finale-card">
+      <div class="finale-stars">✨🎄🥂🎆✨</div>
+      <h2>«¡Enhorabuena! Has completado tu calendario de Adviento. ¡Feliz Año Nuevo!»</h2>
+      <p style="color: var(--ink-muted); margin-bottom: 8px;">
+        Вітаємо! Ти пройшов увесь різдвяно-новорічний адвент-календар рівня B1. Нехай новий рік принесе яскраві враження, впевненість та натхнення у спілкуванні іспанською!
+      </p>
+      <div class="finale-summary-box" id="finale-summary-box"></div>
+      <button type="button" class="done-primary-btn" style="margin:0 auto;" onclick="closeFinaleOverlay()">¡Gracias! Volver al calendario</button>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. COMPLETE 31-DAY CURRICULUM DATA (CEFR LEVEL B1 + UKRAINIAN + SYLLABUS)
+       ========================================================================== */
+    const ADVENT_B1_DAYS = [
+      // --- PERIOD 1: 1–10 diciembre — ¡Hola, diciembre! ---
+      {
+        day: 1,
+        period: 1,
+        type: "Palabra del día",
+        icon: "☕",
+        title: "La sobremesa",
+        esInstr: "Lee la definición y el ejemplo de «la sobremesa» y cuenta en 2 o 3 frases cómo solían ser las sobremesas en tu familia o cómo te gustaría que fueran estas fiestas.",
+        ukInstr: "Прочитай визначення та приклад слова «la sobremesa» і розкажи 2–3 реченнями, якими зазвичай були такі застілля у твоїй родині або якими б ти хотів/хотіла бачити їх на ці свята.",
+        wordSpotlight: {
+          term: "La sobremesa",
+          uk: "тепла, неспішна розмова за столом після обіду чи вечері",
+          definition: "Es el rato agradable que se pasa charlando alrededor de la mesa después de haber terminado de comer, mientras se toma café, infusiones o dulces navideños.",
+          exampleEs: "De pequeños, después de comer, mis abuelos siempre alargaban la sobremesa contando anécdotas de su juventud.",
+          exampleUk: "Коли ми були малими, після їжі мої дідусь і бабуся завжди затягували розмову за столом, розповідаючи історії зі своєї молодості."
+        },
+        scaffold: ["soler + infinitivo (мати звичку)", "alargar la sobremesa (затягувати розмову за столом)", "ponerse al día (дізнатися останні новини одне одного)", "me gustaría que + imperfecto de subjuntivo"],
+        allowNotes: true,
+        prof: {
+          summary: "Знайомство з ключовим культурно-мовним концептом 'la sobremesa' та практика Pretérito Imperfecto (опис звичок у минулому).",
+          answer: "Tarea abierta. Приклад моделі: En mi familia solíamos hacer sobremesas muy largas los domingos; mientras los adultos hablaban de política o recuerdos, los niños jugábamos en el salón.",
+          grammarVocab: "Pretérito Imperfecto (solíamos, hablaban), perífrasis 'soler + inf.', léxico cultural (ponerse al día, anécdotas).",
+          oralFollowUp: "¿Crees que el uso del teléfono móvil ha cambiado la tradición de la sobremesa?",
+          sources: []
+        }
+      },
+      {
+        day: 2,
+        period: 1,
+        type: "Pregunta del día",
+        icon: "🍂",
+        title: "¿Nostalgia u optimismo en diciembre?",
+        esInstr: "Responde en 3 o 4 frases: ¿crees que el mes de diciembre nos vuelve más nostálgicos por el año que termina o más optimistas por el que empieza? Argumenta tu opinión.",
+        ukInstr: "Відповідай 3–4 реченнями: на твою думку, грудень робить нас більш ностальгійними за роком, що минає, чи більш оптимістичними щодо нового? Аргументуй свою думку.",
+        scaffold: ["Por un lado,... / Por otro lado,... (З одного боку,... / З іншого боку,...)", "Sin embargo,... (Проте,...)", "A mí me parece que... (Мені здається, що...)", "hacer balance del año (підбивати підсумки року)"],
+        allowNotes: true,
+        prof: {
+          summary: "Аргументація власної позиції з використанням дискурсивних конекторів протиставлення та додавання.",
+          answer: "Tarea abierta. Приклад моделі: Por un lado, diciembre nos hace pensar en todo lo que ha pasado y a veces sentimos un poco de nostalgia. Sin embargo, creo que las luces y los planes para enero nos vuelven bastante optimistas.",
+          grammarVocab: "Conectores discursivos (por un lado, por otro lado, sin embargo, además), verbos de cambio (volverse + adjetivo).",
+          oralFollowUp: "¿Qué emoción asocias tú principalmente con la primera semana de diciembre?",
+          sources: []
+        }
+      },
+      {
+        day: 3,
+        period: 1,
+        type: "Juego rápido",
+        icon: "🔗",
+        title: "Modismos festivos e invernales",
+        esInstr: "Haz clic en una expresión idiomática de la izquierda y después en su significado real de la derecha.",
+        ukInstr: "Натисни на іспанський фразеологізм ліворуч, а потім на його реальне значення праворуч.",
+        gameType: "matching",
+        pairs: [
+          { left: "Estar como unas pascuas", right: "Estar extremadamente contento, alegre y satisfecho." },
+          { left: "Tirar la casa por la ventana", right: "Gastar mucho dinero sin mirar el precio en una celebración." },
+          { left: "Dar en el clavo", right: "Acertar exactamente con algo, por ejemplo con un regalo." },
+          { left: "Hacer borrón y cuenta nueva", right: "Olvidar los errores del pasado y empezar de cero." }
+        ],
+        allowNotes: false,
+        prof: {
+          summary: "Інтерактивне поєднання 4 ідіоматичних виразів рівня B1 зі святковим підтекстом із їхніми тлумаченнями іспанською.",
+          answer: "Estar como unas pascuas = Estar extremadamente contento; Tirar la casa por la ventana = Gastar mucho dinero en una celebración; Dar en el clavo = Acertar exactamente; Hacer borrón y cuenta nueva = Empezar de cero.",
+          grammarVocab: "Locuciones verbales e modismos de nivel B1.",
+          oralFollowUp: "Elige una de estas cuatro expresiones y úsala en una frase sobre tus planes de diciembre.",
+          sources: []
+        }
+      },
+      {
+        day: 4,
+        period: 1,
+        type: "Cultura española",
+        icon: "🇪🇸",
+        title: "El Puente de Diciembre en España",
+        esInstr: "Lee esta nota cultural sobre los días festivos de principios de diciembre en España y expresa tu opinión sobre cómo organizar el descanso en invierno.",
+        ukInstr: "Прочитай цю культурну нотатку про святкові дні на початку грудня в Іспанії та вислови свою думку щодо того, як найкраще організовувати відпочинок взимку.",
+        cultureSpotlight: {
+          textEs: "En España, el 6 de diciembre se celebra el Día de la Constitución y el 8 de diciembre es festivo por la Inmaculada Concepción. Cuando ambos días caen cerca del fin de semana, se forma el famoso «Puente de Diciembre» (o incluso un «acueducto» de cinco días). Es una de las épocas con más turismo interior del año: millones de españoles aprovechan para hacer escapadas rurales, ir a esquiar o visitar ciudades iluminadas.",
+          textUk: "В Іспанії 6 грудня відзначають День Конституції, а 8 грудня є вихідним на честь Непорочного Зачаття. Коли обидва дні випадають поруч із вихідними, утворюється знаменитий «грудневий міст» (або навіть «акведук» на п'ять днів). Це один із найактивніших періодів внутрішнього туризму в році: мільйони іспанців користуються нагодою для поїздок за місто, катання на лижах або відвідування прикрашених міст.",
+          glossary: ["caer (un festivo) = припадати (про свято)", "hacer una escapada = вибратися у коротку подорож", "el turismo interior = внутрішній туризм"],
+          questionEs: "¿Prefieres tener varios puentes cortos repartidos durante el año o unas vacaciones largas seguidas? ¿Por qué?",
+          questionUk: "Ти віддаєш перевагу кільком коротким вихідним протягом року чи одній довгій відпустці поспіль? Чому?"
+        },
+        allowNotes: true,
+        prof: {
+          summary: "Культурний факт про грудневі свята в Іспанії та аргументація вибору між короткими поїздками та тривалою відпусткою.",
+          answer: "Tarea abierta. Приклад моделі: Aunque unas vacaciones largas permiten desconectar del todo, yo prefiero tener varios puentes al año porque me ayudan a recargar energía cada pocos meses.",
+          grammarVocab: "Oraciones concesivas con 'aunque', léxico de viajes (escapada, desconectar, recargar energía).",
+          oralFollowUp: "¿A qué lugar harías una escapada de tres días este invierno si pudieras?",
+          sources: [
+            { label: "Spain.info — Navidad y escapadas de diciembre en España", url: "https://www.spain.info/es/descubrir-espana/navidad-espana/" }
+          ]
+        }
+      },
+      {
+        day: 5,
+        period: 1,
+        type: "Habla un poquito",
+        icon: "🌨️",
+        title: "Una situación invernal inesperada",
+        esInstr: "Cuenta en voz alta (o escribe en 3 o 4 frases) una anécdota real o inventada sobre un imprevisto en invierno o durante un viaje. Combina Pretérito Imperfecto y Pretérito Indefinido.",
+        ukInstr: "Розкажи вголос (або напиши 3–4 реченнями) реальну чи вигадану історію про несподіванку взимку або під час подорожі. Поєднай Pretérito Imperfecto та Pretérito Indefinido.",
+        scaffold: ["Mientras + Imperfecto (nevaba, íbamos, hacía...)", "De repente / Entonces + Indefinido (se estropeó, perdimos, apareció...)", "Al final, por suerte,... (Зрештою, на щастя,...)"],
+        allowNotes: true,
+        prof: {
+          summary: "Контраст Pretérito Imperfecto (фон/обставини) та Pretérito Indefinido (раптова подія) у розповіді про несподівану ситуацію.",
+          answer: "Tarea abierta. Приклад моделі: El año pasado volvíamos en tren de la montaña mientras nevaba muchísimo. De repente, el tren se detuvo en medio del bosque, pero por suerte conocimos a unos viajeros muy simpáticos y pasamos el rato hablando.",
+          grammarVocab: "Contraste Imperfecto / Indefinido, conectores narrativos (mientras, de repente, por suerte, al final).",
+          oralFollowUp: "¿Cómo sueles reaccionar cuando surge un imprevisto durante un viaje: te estresas o te lo tomas con humor?",
+          sources: []
+        }
+      },
+      {
+        day: 6,
+        period: 1,
+        type: "Tu pequeño reto",
+        icon: "🧘",
+        title: "Tu decálogo antiestrés para diciembre",
+        esInstr: "Un amigo está agobiado por el trabajo, las compras y los compromisos de diciembre. Dale 3 consejos prácticos usando el Condicional simple.",
+        ukInstr: "Твій друг перевантажений роботою, покупками та грудневими справами. Дай йому 3 практичні поради, використовуючи умовний спосіб Condicional simple.",
+        scaffold: ["Yo que tú, + Condicional... (На твоєму місці я б...)", "Deberías + infinitivo... (Тобі варто було б...)", "Sería buena idea + infinitivo (Було б гарною ідеєю...)", "priorizar / delegar / decir que no (розставити пріоритети / делегувати / відмовити)"],
+        allowNotes: true,
+        prof: {
+          summary: "Функція поради на рівні B1 за допомогою Condicional simple ('Yo que tú...', 'Deberías...', 'Podrías...').",
+          answer: "Tarea abierta. Приклад моделі: Yo que tú, haría una lista solo con lo realmente importante. Además, deberías reservar una tarde libre para ti y no intentar llegar a todos los compromisos.",
+          grammarVocab: "Condicional simple para dar consejos, léxico de gestión del tiempo y emociones (agobiado, compromiso, priorizar).",
+          oralFollowUp: "¿Cuál de esos consejos te resulta más difícil de aplicar a ti mismo/a?",
+          sources: []
+        }
+      },
+      {
+        day: 7,
+        period: 1,
+        type: "Sorpresa",
+        icon: "🥠",
+        title: "Galleta de la fortuna lingüística",
+        esInstr: "Haz clic para abrir tu mensaje personalizado de diciembre. Léelo en voz alta y explica en una frase qué significa para ti.",
+        ukInstr: "Натисни, щоб відкрити своє персоналізоване послання на грудень. Прочитай його вголос і поясни одним реченням, що воно означає для тебе.",
+        surpriseType: "fortune",
+        fortunes: [
+          { es: "✨ «Quien no arriesga no gana»: este mes te atreverás a hablar en español sin miedo a equivocarte y notarás un gran salto.", uk: "«Хто не ризикує, той не виграє»: цього місяця ти наважишся говорити іспанською без страху помилитися і відчуєш великий прорив." },
+          { es: "🌟 Antes de que acabe el año, una conversación inesperada te abrirá una puerta muy interesante.", uk: "До того, як закінчиться рік, несподівана розмова відкриє перед тобою дуже цікаві можливості." },
+          { es: "🧭 A veces el mejor plan de diciembre es no tener ningún plan y dejarse sorprender por el momento.", uk: "Іноді найкращий план на грудень — не мати жодного плану і дозволити моменту приємно тебе здивувати." },
+          { es: "🎁 El regalo más valioso que harás estas fiestas será tu tiempo y tu atención plena.", uk: "Найціннішим подарунком, який ти зробиш на ці свята, стануть твій час і щира увага." }
+        ],
+        allowNotes: false,
+        prof: {
+          summary: "Мотиваційна пауза з іспанською приказкою / конструкціями B1 (Futuro simple, 'antes de que + subjuntivo', 'dejarse sorprender').",
+          answer: "Sin respuesta única (actividad de reflexión oral).",
+          grammarVocab: "Futuro simple (notarás, abrirá), temporal 'antes de que + subjuntivo', refrán español.",
+          oralFollowUp: "¿Conoces algún refrán en ucraniano equivalente a «Quien no arriesga no gana»?",
+          sources: []
+        }
+      },
+      {
+        day: 8,
+        period: 1,
+        type: "Juego rápido",
+        icon: "🎯",
+        title: "Reacciones naturales en contexto B1",
+        esInstr: "Lee cada microdiálogo y elige la opción gramatical y pragmáticamente más natural en español.",
+        ukInstr: "Прочитай кожен мінідіалог та обери найбільш природний граматично й стилістично варіант іспанською мовою.",
+        gameType: "quiz",
+        questions: [
+          {
+            prompt: "1. — ¿Crees que nevará en Nochebuena? — No creo que ___, pero seguro que hará muchísimo frío.",
+            options: ["nieva", "nieve", "nevará"],
+            correct: 1,
+            explanation: "Після заперечної думки «No creo que...» вживаємо Presente de Subjuntivo (nieve)."
+          },
+          {
+            prompt: "2. — Perdona el retraso, es que había un atasco terrible. — No te preocupes, nosotros también acabamos de ___.",
+            options: ["llegar", "llegando", "llegado"],
+            correct: 0,
+            explanation: "Перифраза «acabar de + infinitivo» позначає дію, що щойно відбулася."
+          },
+          {
+            prompt: "3. — ¿Por qué llevas esa bufanda tan gruesa? — Me la pongo ___ no resfriarme antes de las vacaciones.",
+            options: ["por", "para", "porque"],
+            correct: 1,
+            explanation: "Для вираження мети перед інфінітивом («щоб не застудитися») вживаємо «para + infinitivo»."
+          }
+        ],
+        allowNotes: false,
+        prof: {
+          summary: "Контекстний вибір між Indicativo та Subjuntivo ('No creo que + subj.'), перифраза 'acabar de + inf.' та 'para + inf.' для мети.",
+          answer: "1. nieve, 2. llegar, 3. para.",
+          grammarVocab: "No creo que + Presente de Subjuntivo, acabar de + infinitivo, expresión de finalidad (para + inf.).",
+          oralFollowUp: "Completa la frase: «En diciembre me abrigó bien para no...»",
+          sources: []
+        }
+      },
+      {
+        day: 9,
+        period: 1,
+        type: "Palabra del día",
+        icon: "🛋️",
+        title: "Acurrucarse",
+        esInstr: "Lee el significado de este verbo tan expresivo y escribe o di una frase describiendo tu momento favorito del día para acurrucarte.",
+        ukInstr: "Прочитай значення цього виразного дієслова і напиши або скажи речення, описуючи свій улюблений момент дня, щоб затишно згорнутися під пледом.",
+        wordSpotlight: {
+          term: "Acurrucarse",
+          uk: "затишно згорнутися калачиком, притулитися, закутатися в тепло",
+          definition: "Encogerse o ponerse muy cómodo bajo una manta o junto a alguien para protegerse del frío y sentirse a gusto.",
+          exampleEs: "Cuando fuera cae aguanieve, no hay nada mejor que acurrucarse en el sofá con una manta y una buena novela.",
+          exampleUk: "Коли надворі йде мокрий сніг, немає нічого кращого, ніж затишно закутатися в плед на дивані з хорошим романом."
+        },
+        scaffold: ["No hay nada mejor que + infinitivo (Немає нічого кращого, ніж...)", "cuando hace un frío que pela (коли надворі тріскучий мороз)", "envolverse en una manta (загорнутися в плед)"],
+        allowNotes: true,
+        prof: {
+          summary: "Образна лексика рівня B1 ('acurrucarse', 'aguanieve') та конструкція порівняння 'no hay nada mejor que...'.",
+          answer: "Tarea abierta. Приклад моделі: Los domingos por la tarde me encanta acurrucarme en el sillón con un té de jengibre mientras veo una serie.",
+          grammarVocab: "Verbos pronominales expresivos (acurrucarse, envolverse), estructuras valorativas.",
+          oralFollowUp: "¿Eres más de invierno (manta y sofá) o de verano (playa y terraza)?",
+          sources: []
+        }
+      },
+      {
+        day: 10,
+        period: 1,
+        type: "Pregunta del día",
+        icon: "🕰️",
+        title: "¿Qué costumbre de tu infancia recuperarías?",
+        esInstr: "Responde en 3 o 4 frases: ¿qué tradición o costumbre de cuando eras pequeño/a te gustaría recuperar estas fiestas y por qué?",
+        ukInstr: "Відповідай 3–4 реченнями: яку традицію чи звичку з дитинства ти хотів/хотіла б повернути на ці свята і чому?",
+        scaffold: ["Cuando era pequeño/a, siempre... (Коли я був/була малим/малою, завжди...)", "Me gustaría recuperar la costumbre de... (Мені хотілося б повернути звичку...)", "Echo de menos aquella sensación de... (Я сумую за тим відчуттям...)"],
+        allowNotes: true,
+        prof: {
+          summary: "Поєднання Pretérito Imperfecto (спогад) та Condicional ('me gustaría recuperar') для вираження ностальгійного бажання.",
+          answer: "Tarea abierta. Приклад моделі: Cuando era niña, toda mi familia escribía tarjetas a mano y las enviaba por correo postal. Me gustaría recuperar esa costumbre porque hoy todo es demasiado rápido y digital.",
+          grammarVocab: "Pretérito Imperfecto, Condicional simple ('me gustaría'), expresión 'echar de menos'.",
+          oralFollowUp: "¿Has enviado alguna postal física por correo en los últimos años?",
+          sources: []
+        }
+      },
+
+      // --- PERIOD 2: 11–20 diciembre — ¡La magia de la Navidad! ---
+      {
+        day: 11,
+        period: 2,
+        type: "Cultura española",
+        icon: "🎟️",
+        title: "El Gordo de Navidad y el arte de compartir",
+        esInstr: "Lee cómo se vive el 22 de diciembre en España y responde usando el Condicional simple: ¿qué harías si te tocara el primer premio?",
+        ukInstr: "Прочитай, як проходить 22 грудня в Іспанії, та відповідай, використовуючи Condicional simple: що б ти зробив/зробила, якби виграв/виграла головний приз?",
+        cultureSpotlight: {
+          textEs: "El 22 de diciembre, millones de españoles siguen en directo el Sorteo Extraordinario de la Lotería de Navidad desde el Teatro Real de Madrid. Los niños de San Ildefonso cantan los números ganadores con su melodía característica. Aunque el primer premio («El Gordo») reparte 400.000 euros por décimo, lo más curioso es su dimensión social: los compañeros de oficina, vecinos y amigos intercambian décimos para que, si toca, la alegría sea compartida.",
+          textUk: "22 грудня мільйони іспанців у прямому ефірі стежать за Надзвичайним розіграшем Різдвяної лотереї з Королівського театру в Мадриді. Діти зі школи Сан-Ільдефонсо співають виграшні номери своєю характерною мелодією. Хоча головний приз («El Gordo») становить 400 000 євро на один білет, найцікавішим є його соціальний вимір: колеги, сусіди та друзі обмінюються білетами, щоб у разі виграшу радість була спільною.",
+          glossary: ["en directo = у прямому ефірі", "tocar (la lotería) = виграти в лотерею", "compartido/a = спільний"],
+          questionEs: "Si te tocara un premio importante de lotería justo antes de Año Nuevo, ¿qué es lo primero que harías?",
+          questionUk: "Якби ти виграв/виграла значний приз у лотерею перед самим Новим роком, що б ти зробив/зробила насамперед?"
+        },
+        allowNotes: true,
+        prof: {
+          summary: "Культурний факт про Lotería de Navidad та гіпотетична ситуація 2-го типу ('Si me tocara..., haría / viajaría / compraría...').",
+          answer: "Tarea abierta. Приклад моделі: Si me tocara El Gordo, primero organizaría un gran viaje con mi familia y después invertiría una parte en mi formación.",
+          grammarVocab: "Oración condicional hipotética (Si + imperfecto de subjuntivo, condicional simple), verbo 'tocar' (la lotería).",
+          oralFollowUp: "¿Crees que el dinero da la felicidad o solo ayuda a vivir más tranquilo?",
+          sources: [
+            { label: "Spain.info — Sorteo Extraordinario de la Lotería de Navidad", url: "https://www.spain.info/es/agenda/sorteo-extraordinario-loteria-navidad/" }
+          ]
+        }
+      },
+      {
+        day: 12,
+        period: 2,
+        type: "Habla un poquito",
+        icon: "🎁",
+        title: "Debate exprés: ¿Objetos o experiencias?",
+        esInstr: "Expresa tu postura en 3 o 4 frases: en estas fiestas, ¿es mejor regalar objetos materiales o experiencias (entradas, viajes, talleres)? Incluye un argumento a favor y otro en contra.",
+        ukInstr: "Вислови свою позицію 3–4 реченнями: на ці свята краще дарувати матеріальні речі чи враження (квитки, подорожі, майстер-класи)? Наведи один аргумент «за» і один «проти».",
+        scaffold: ["Aunque los objetos duran más tiempo,... (Хоча речі служать довше,...)", "Por otro lado, las experiencias crean recuerdos inolvidables (З іншого боку, враження створюють незабутні спогади)", "En mi opinión, depende de la persona, pero... (На мою думку, це залежить від людини, але...)"],
+        allowNotes: true,
+        prof: {
+          summary: "Структуроване усне/письмове висловлювання з аргументами 'за' і 'проти' (aunque, por otro lado, depender de).",
+          answer: "Tarea abierta. Приклад моделі: Aunque un objeto bien elegido puede ser muy útil cada día, yo prefiero regalar experiencias porque los recuerdos de un concierto o una escapada duran toda la vida.",
+          grammarVocab: "Estructuras de debate (en mi opinión, aunque, por otro lado, depende de), léxico de consumo y ocio.",
+          oralFollowUp: "¿Cuál ha sido la mejor experiencia que te han regalado nunca?",
+          sources: []
+        }
+      },
+      {
+        day: 13,
+        period: 2,
+        type: "Juego rápido",
+        icon: "🔍",
+        title: "Encuentra el intruso y descubre por qué",
+        esInstr: "En cada serie hay cuatro elementos y UNO no encaja por significado o gramática. Selecciónalo para ver la explicación.",
+        ukInstr: "У кожному ряду є чотири елементи, і ОДИН не підходить за змістом або граматикою. Обери його, щоб побачити пояснення.",
+        gameType: "quiz",
+        questions: [
+          {
+            prompt: "Serie 1 (Dulces navideños tradicionales de España):",
+            options: ["el turrón", "el polvorón", "el gazpacho", "el mazapán"],
+            correct: 2,
+            explanation: "«El gazpacho» є холодним літнім супом з Андалусії, тоді як інші три — традиційні різдвяні солодощі."
+          },
+          {
+            prompt: "Serie 2 (Conectores que expresan contraste):",
+            options: ["sin embargo", "en cambio", "por eso", "no obstante"],
+            correct: 2,
+            explanation: "«Por eso» виражає наслідок (тому), а інші три — протиставлення (проте / натомість)."
+          },
+          {
+            prompt: "Serie 3 (Expresiones que rigen Subjuntivo cuando cambian de sujeto):",
+            options: ["Espero que...", "Ojalá...", "Es evidente que...", "Me gustaría que..."],
+            correct: 2,
+            explanation: "«Es evidente que...» виражає впевненість і вимагає Indicativo, тоді як інші три — побажання (Subjuntivo)."
+          }
+        ],
+        allowNotes: false,
+        prof: {
+          summary: "Аналітична лексико-граматична гра на класифікацію (гастрономія, дискурсивні конектори, індикатив vs субхунтив).",
+          answer: "1. el gazpacho, 2. por eso, 3. Es evidente que...",
+          grammarVocab: "Clasificación semántica y gramatical (conectores de contraste vs. consecuencia; certeza vs. deseo).",
+          oralFollowUp: "Construye una frase rápida usando «por eso» o «en cambio».",
+          sources: []
+        }
+      },
+      {
+        day: 14,
+        period: 2,
+        type: "Tu pequeño reto",
+        icon: "✒️",
+        title: "Microhistoria con giro inesperado",
+        esInstr: "Escribe una historia breve de 4 frases con un final sorprendente usando estas 5 palabras: el reencuentro, nevaba, sin embargo, por casualidad, brindar.",
+        ukInstr: "Напиши коротку історію з 4 речень із несподіваним фіналом, використавши ці 5 слів: el reencuentro, nevaba, sin embargo, por casualidad, brindar.",
+        scaffold: ["el reencuentro (зустріч після розлуки)", "nevaba (йшов сніг)", "sin embargo (проте)", "por casualidad (випадково)", "brindar (підняти келих)"],
+        allowNotes: true,
+        prof: {
+          summary: "Творче наративне письмо B1 з обов'язковими лексико-граматичними маркерами та сюжетним поворотом.",
+          answer: "Tarea abierta creativa. Приклад моделі: Aquella tarde de diciembre nevaba con fuerza en la estación y todos los trenes llevaban retraso. Sin embargo, mientras esperaba en la cafetería, vi por casualidad a mi mejor amigo de la universidad. El reencuentro fue tan emocionante que terminamos brindando por los viejos tiempos.",
+          grammarVocab: "Narración en pasado (Imperfecto + Indefinido), conectores (sin embargo, mientras), locuciones (por casualidad).",
+          oralFollowUp: "Comparte tu microhistoria en clase y votad cuál tiene el giro más original.",
+          sources: []
+        }
+      },
+      {
+        day: 15,
+        period: 2,
+        type: "Palabra del día",
+        icon: "🤝",
+        title: "El reencuentro / Reencontrarse",
+        esInstr: "Lee la explicación y cuenta en 2 o 3 frases con quién te gustaría reencontrarte estas fiestas o cómo fue un reencuentro especial que viviste.",
+        ukInstr: "Прочитай пояснення і розкажи 2–3 реченнями, з ким ти хотів/хотіла б знову зустрітися на ці свята або якою була особлива зустріч, яку ти пережив/пережила.",
+        wordSpotlight: {
+          term: "El reencuentro • Reencontrarse con alguien",
+          uk: "зустріч після тривалої розлуки • знову зустрітися з кимось",
+          definition: "Volver a verse con una persona (un amigo, un familiar) después de haber pasado mucho tiempo separados.",
+          exampleEs: "Lo mejor de volver a casa por Navidad es el reencuentro con los amigos de toda la vida.",
+          exampleUk: "Найкраще у поверненні додому на Різдво — це зустріч із друзями всього життя."
+        },
+        scaffold: ["reencontrarse con alguien (знову зустрітися з кимось)", "hacía mucho tiempo que no nos veíamos (ми давно не бачилися)", "fue un momento muy emotivo (це був дуже зворушливий момент)"],
+        allowNotes: true,
+        prof: {
+          summary: "Засвоєння іменника 'reencuentro' та дієслова 'reencontrarse con' + конструкція 'hacía + tiempo + que + imperfecto'.",
+          answer: "Tarea abierta. Приклад моделі: La semana pasada me reencontré con una compañera de colegio; hacía cinco años que no nos veíamos y estuvimos hablando tres horas seguidas.",
+          grammarVocab: "Verbo recíproco 'reencontrarse con', estructura temporal 'hacía + tiempo + que'.",
+          oralFollowUp: "¿Crees que con los verdaderos amigos el tiempo no importa cuando os reencontráis?",
+          sources: []
+        }
+      },
+      {
+        day: 16,
+        period: 2,
+        type: "Cultura española",
+        icon: "🇲🇽",
+        title: "Las Posadas y las piñatas en México",
+        esInstr: "Lee sobre la tradición navideña mexicana de Las Posadas y compárala con las tradiciones de invierno en tu país.",
+        ukInstr: "Прочитай про мексиканську різдвяну традицію Las Posadas і порівняй її із зимовими традиціями твоєї країни.",
+        cultureSpotlight: {
+          textEs: "En México, entre el 16 y el 24 de diciembre se celebran «Las Posadas», nueve días de fiestas que simbolizan el peregrinaje de José y María buscando dónde alojarse en Belén. Los participantes se dividen en dos grupos que cantan versos tradicionales para pedir y dar «posada». Después, todos comparten ponche caliente de frutas con tejocote y canela, y rompen una piñata tradicional de siete picos llena de fruta y dulces.",
+          textUk: "У Мексиці з 16 по 24 грудня святкують «Las Posadas» — дев'ять днів святкувань, що символізують паломництво Йосипа та Марії в пошуках притулку у Вифлеємі. Учасники діляться на дві групи, які співають традиційні куплети, просячи й надаючи «притулок». Потім усі п'ють гарячий фруктовий пунш із корицею та розбивають традиційну семикутну піньяту, наповнену фруктами й солодощами.",
+          glossary: ["alojarse = зупинитися на нічліг", "el peregrinaje = паломництво", "dividirse en = ділитися на"],
+          questionEs: "¿Qué elementos de esta tradición mexicana te llaman más la atención y en qué se parece a las tradiciones navideñas de Ucrania?",
+          questionUk: "Які елементи цієї мексиканської традиції привертають твою увагу найбільше і чим вона схожа на різдвяні традиції України?"
+        },
+        allowNotes: true,
+        prof: {
+          summary: "Культурне різноманіття іспаномовного світу (Мексика) та навички міжкультурного порівняння на рівні B1.",
+          answer: "Tarea abierta. Приклад моделі: Me llama mucho la atención el carácter comunitario de Las Posadas; se parece un poco a nuestros villancicos tradicionales (koliadky), donde la gente canta de casa en casa.",
+          grammarVocab: "Expresión 'llamar la atención', verbos de semejanza ('parecerse a', 'tener en común').",
+          oralFollowUp: "¿Qué otras tradiciones navideñas de Latinoamérica conoces?",
+          sources: [
+            { label: "Gobierno de México — Las Posadas, tradición navideña", url: "https://www.gob.mx/cultura/articulos/las-posadas-tradicion-navidena" },
+            { label: "México Desconocido — Origen y significado de Las Posadas", url: "https://www.mexicodesconocido.com.mx/las-posadas-navidenas.html" }
+          ]
+        }
+      },
+      {
+        day: 17,
+        period: 2,
+        type: "Juego rápido",
+        icon: "🧩",
+        title: "Construye frases naturales de nivel B1",
+        esInstr: "Haz clic en los bloques de palabras en el orden correcto para formar 2 frases idiomáticas con Subjuntivo.",
+        ukInstr: "Натискай на блоки слів у правильному порядку, щоб скласти 2 ідіоматичні речення з умовним способом Subjuntivo.",
+        gameType: "sentenceBuilder",
+        sentences: [
+          {
+            hint: "1. Хоча надворі дуже холодно, я обожнюю збиратися зі своїми близькими:",
+            tokens: ["Aunque", "haga mucho frío", "fuera,", "me encanta reunirme", "con los míos."]
+          },
+          {
+            hint: "2. Дай Боже, щоб наступний рік приніс нам здоров'я та нові подорожі:",
+            tokens: ["Ojalá", "el próximo año", "nos traiga salud", "y nuevos viajes."]
+          }
+        ],
+        allowNotes: false,
+        prof: {
+          summary: "Синтаксичний тренажер B1: поступкове речення 'Aunque + Presente de Subjuntivo' та вираження побажання 'Ojalá + Presente de Subjuntivo'.",
+          answer: "1. Aunque haga mucho frío fuera, me encanta reunirme con los míos. 2. Ojalá el próximo año nos traiga salud y nuevos viajes.",
+          grammarVocab: "Aunque + subjuntivo (hipótesis/concesión), Ojalá + Presente de Subjuntivo, 'los míos' (pronombre posesivo).",
+          oralFollowUp: "Inventa tu propio deseo para el próximo año empezando por «Ojalá...»",
+          sources: []
+        }
+      },
+      {
+        day: 18,
+        period: 2,
+        type: "Pregunta del día",
+        icon: "🛍️",
+        title: "¿Esencia navideña o puro consumismo?",
+        esInstr: "Responde en 3 o 4 frases: ¿crees que la Navidad actual se ha vuelto demasiado comercial o sigue manteniendo su verdadero sentido? Justifica tu postura.",
+        ukInstr: "Відповідай 3–4 реченнями: на твою думку, сучасне Різдво стало надто комерційним чи все ще зберігає свій справжній сенс? Обґрунтуй свою позицію.",
+        scaffold: ["Es cierto que hoy en día hay mucha publicidad, pero... (Правда, що сьогодні багато реклами, але...)", "Depende de cómo cada familia decida vivirlas (Це залежить від того, як кожна родина вирішить їх прожити)", "Lo esencial sigue siendo... (Головним залишається...)"],
+        allowNotes: true,
+        prof: {
+          summary: "Критичне мислення та аргументація з конструкцією поступки 'Es cierto que..., pero...' та 'depende de cómo...'.",
+          answer: "Tarea abierta. Приклад моделі: Es cierto que desde noviembre las tiendas nos animan a comprar sin parar; sin embargo, creo que el sentido de las fiestas depende de nosotros y de dedicar tiempo real a quienes queremos.",
+          grammarVocab: "Concesión ('es cierto que..., pero...'), léxico social (consumismo, publicidad, esencia).",
+          oralFollowUp: "¿Cómo se puede celebrar una Navidad especial sin caer en el consumo excesivo?",
+          sources: []
+        }
+      },
+      {
+        day: 19,
+        period: 2,
+        type: "Sorpresa",
+        icon: "🔍",
+        title: "Curiosidad etimológica y cumplido festivo",
+        esInstr: "Descubre el curioso origen de tres palabras navideñas en español y lee tu reconocimiento especial de hoy.",
+        ukInstr: "Дізнайся цікаве походження трьох різдвяних слів в іспанській мові та прочитай своє особливе визнання на сьогодні.",
+        surpriseType: "etymology",
+        wordsOrigin: [
+          { word: "Aguinaldo", descEs: "Viene de la expresión latina «hoc in anno» (en este año) y designa el regalo o paga extra de Navidad.", descUk: "Походить від латинського виразу «hoc in anno» (у цьому році) і означає різдвяний подарунок або святкову премію." },
+          { word: "Villancico", descEs: "Originalmente eran canciones populares cantadas por los «villanos» (habitantes de las villas o aldeas) en la Edad Media.", descUk: "Спочатку це були народні пісні, які співали «villanos» (мешканці сіл і містечок) у Середньовіччі." },
+          { word: "Nochevieja", descEs: "Se llama así porque es literalmente la última noche del «año viejo» antes de estrenar el año nuevo.", descUk: "Називається так, бо це буквально остання ніч «старого року» перед початком нового." }
+        ],
+        complimentEs: "🌟 Nota del calendario: Tienes una curiosidad lingüística admirable. ¡Llegar hasta el día 19 en nivel B1 demuestra una constancia estupenda!",
+        complimentUk: "Нотатка календаря: Ти маєш дивовижну мовну допитливість. Дійти до 19-го дня на рівні B1 свідчить про чудову наполегливість!",
+        allowNotes: false,
+        prof: {
+          summary: "Мовна цікавинка (етимологія іспанських слів) + позитивне підкріплення мотивації учня.",
+          answer: "Sin respuesta única (lectura cultural y curiosidad léxica).",
+          grammarVocab: "Etimología básica, vocabulario cultural (aguinaldo, villancico, Nochevieja).",
+          oralFollowUp: "¿Cuál de estas tres palabras no conocías antes de hoy?",
+          sources: [
+            { label: "Real Academia Española (RAE) — Diccionario de la lengua española", url: "https://dle.rae.es/" }
+          ]
+        }
+      },
+      {
+        day: 20,
+        period: 2,
+        type: "Habla un poquito",
+        icon: "🎭",
+        title: "Juego de rol: El amigo invisible",
+        esInstr: "Imagina esta situación: en el «amigo invisible» de tu trabajo o clase te regalan un jersey muy feo con renos gigantes. ¿Qué dices para agradecerlo con educación y humor?",
+        ukInstr: "Уяви ситуацію: у грі «таємний Санта» (amigo invisible) на роботі чи на курсах тобі дарують дуже кумедний светр із величезними оленями. Що ти скажеш, щоб подякувати ввічливо та з гумором?",
+        scaffold: ["¡Anda, qué original! No me lo esperaba para nada (Ого, як оригінально! Я зовсім цього не очікував/ла)", "Seguro que me va a abrigar muchísimo este invierno (Впевнений/а, що він мене дуже зігріє цієї зими)", "Se nota que has pensado en mí (Помітно, що ти подумав/ла про мене)"],
+        allowNotes: true,
+        prof: {
+          summary: "Прагматика та ввічливість у незручній ситуації ('el amigo invisible'): реакції здивування, вдячності та дипломатичного гумору.",
+          answer: "Tarea abierta. Приклад моделі: ¡Qué sorpresa tan original! Jamás habría elegido algo tan llamativo yo solo, pero seguro que seré el centro de atención en la cena de Navidad. ¡Muchísimas gracias!",
+          grammarVocab: "Expresiones idiomáticas de reacción ('¡Qué original!', 'No me lo esperaba'), Futuro simple de probabilidad.",
+          oralFollowUp: "¿Has participado alguna vez en el juego del «amigo invisible»? ¿Cuál fue el regalo más raro?",
+          sources: []
+        }
+      },
+
+      // --- PERIOD 3: 21–24 diciembre — ¡Se acerca la Navidad! ---
+      {
+        day: 21,
+        period: 3,
+        type: "Cultura española",
+        icon: "🎶",
+        title: "La Nochebuena, los villancicos y la zambomba",
+        esInstr: "Lee cómo se vive la noche del 24 de diciembre en España y explica qué aspecto te resulta más acogedor o diferente.",
+        ukInstr: "Прочитай, як проходить вечір 24 грудня в Іспанії, і поясни, який аспект здається тобі найбільш затишним або незвичним.",
+        cultureSpotlight: {
+          textEs: "La noche del 24 de diciembre (Nochebuena) es la reunión familiar por excelencia en España. Tras una cena especial que suele incluir mariscos, cordero o pescado al horno y dulces como el turrón, muchas familias sacan instrumentos tradicionales como la pandereta y «la zambomba» (un instrumento rústico de fricción muy típico de Andalucía) para cantar villancicos juntos. A medianoche, los más tradicionales asisten a «la Misa del Gallo».",
+          textUk: "Вечір 24 грудня (Nochebuena) — головна сімейна зустріч в Іспанії. Після особливої вечері, що зазвичай включає морепродукти, запечену ягнятину чи рибу та солодощі на кшталт турону, багато родин дістають традиційні інструменти, як-от бубон і «la zambomba» (народний фрикційний інструмент, особливо популярний в Андалусії), щоб разом співати колядки. Опівночі найтрадиційніші йдуть на різдвяну месу «Misa del Gallo».",
+          glossary: ["por excelencia = найголовніший / класичний", "asistir a = відвідувати (подію, службу)", "rústico/a = народний / сільський"],
+          questionEs: "¿Qué papel tiene la música en las reuniones familiares de tu país durante las fiestas de invierno?",
+          questionUk: "Яку роль відіграє музика на родинних зустрічах у твоїй країні під час зимових свят?"
+        },
+        allowNotes: true,
+        prof: {
+          summary: "Культурна довідка про Nochebuena, народні інструменти (zambomba, pandereta) та Misa del Gallo.",
+          answer: "Tarea abierta. Приклад моделі: En Ucrania la música es fundamental en Navidad porque tenemos una tradición riquísima de villancicos antiguos (koliadky y shchedrivky) que se cantan a varias voces.",
+          grammarVocab: "Superlativo relativo/absoluto, expresión 'por excelencia', léxico musical y festivo.",
+          oralFollowUp: "¿Conoces algún villancico famoso en español (como «Campana sobre campana» o «Feliz Navidad»)?",
+          sources: [
+            { label: "Spain.info — Tradiciones de Navidad y Nochebuena en España", url: "https://www.spain.info/es/descubrir-espana/navidad-espana/" }
+          ]
+        }
+      },
+      {
+        day: 22,
+        period: 3,
+        type: "Juego rápido",
+        icon: "🕵️",
+        title: "Adivinanzas culturales en 3 pistas",
+        esInstr: "Lee las 3 pistas de cada enigma y elige el elemento correcto de la cultura navideña hispana.",
+        ukInstr: "Прочитай 3 підказки кожної загадки та обери правильний елемент іспанської різдвяної культури.",
+        gameType: "quiz",
+        questions: [
+          {
+            prompt: "Enigma 1: 1) Es un dulce tradicional elaborado con almendras tostadas y miel. 2) Su origen se remonta a la época árabe en la provincia de Alicante. 3) Existen dos variedades clásicas: el duro y el blando.",
+            options: ["El turrón de Jijona y Alicante", "El roscón de Reyes", "Los churros con chocolate"],
+            correct: 0,
+            explanation: "El turrón de Jijona (blando) y de Alicante (duro) cuenta con Indicación Geográfica Protegida y es el rey de la mesa navideña."
+          },
+          {
+            prompt: "Enigma 2: 1) No es un personaje de España, sino de algunas regiones del norte como el País Vasco y Navarra. 2) Es un carbonero bonachón que baja de las montañas el 24 de diciembre. 3) Trae regalos a los niños en Nochebuena.",
+            options: ["El Olentzero", "El Ratón Pérez", "San Fermín"],
+            correct: 0,
+            explanation: "El Olentzero es el personaje tradicional navideño del País Vasco y Navarra que anuncia la llegada de la Navidad."
+          },
+          {
+            prompt: "Enigma 3: 1) Es un dulce redondo con frutas escarchadas encima que parecen joyas. 2) Se desayuna o merienda el 6 de enero. 3) Quien encuentra la figurita del rey lleva la corona, pero quien encuentra el haba paga el dulce.",
+            options: ["La ensaimada", "El Roscón de Reyes", "El polvorón"],
+            correct: 1,
+            explanation: "El Roscón de Reyes es el postre estrella del 6 de enero, Día de los Reyes Magos."
+          }
+        ],
+        allowNotes: false,
+        prof: {
+          summary: "Інтерактивні загадки рівня B1 про гастрономічне та регіональне різноманіття Іспанії (turrón, Olentzero, Roscón de Reyes).",
+          answer: "1. El turrón de Jijona y Alicante, 2. El Olentzero, 3. El Roscón de Reyes.",
+          grammarVocab: "Oraciones de relativo con 'quien / que', participios descriptivos (elaborado, tostadas, escarchadas).",
+          oralFollowUp: "¿Cuál de estos dulces tradicionales españoles te apetecería probar más?",
+          sources: [
+            { label: "Spain.info — Dulces típicos de Navidad en España", url: "https://www.spain.info/es/descubrir-espana/dulces-tipicos-navidad-espana/" }
+          ]
+        }
+      },
+      {
+        day: 23,
+        period: 3,
+        type: "Tu pequeño reto",
+        icon: "🕯️",
+        title: "El escenario de tu Nochebuena ideal",
+        esInstr: "Describe en 3 o 4 frases cómo sería tu velada ideal de Nochebuena usando oraciones de relativo («un lugar donde...», «gente que...») y el conector «mientras que».",
+        ukInstr: "Опиши 3–4 реченнями, яким був би твій ідеальний Святвечір, використовуючи відносні речення («un lugar donde...», «gente que...») та сполучник «mientras que».",
+        scaffold: ["Me encantaría celebrarla en un lugar donde + subjuntivo (Мені б хотілося відсвяткувати його в місці, де...)", "Rodeado/a de personas que + subjuntivo / indicativo (В оточенні людей, які...)", "Mientras que unos preparan..., otros... (Тоді як одні готують..., інші...)"],
+        allowNotes: true,
+        prof: {
+          summary: "Складнопідрядні речення з відносними сполучниками (donde, que) та зіставлення 'mientras que' у творчому описі.",
+          answer: "Tarea abierta. Приклад моделі: Me gustaría pasar la Nochebuena en una casa rural donde haya chimenea y vistas a la montaña. Estaría con amigos que valoren las conversaciones tranquilas; mientras que unos cocinan algo ligero, otros pondrían música jazz de fondo.",
+          grammarVocab: "Oraciones de relativo (donde, que), conector de contraste simultáneo 'mientras que', Condicional simple.",
+          oralFollowUp: "¿Qué plato no podría faltar nunca en tu mesa de Nochebuena ideal?",
+          sources: []
+        }
+      },
+      {
+        day: 24,
+        period: 3,
+        type: "Palabra del día",
+        icon: "🥂",
+        title: "Brindar por... / Brindo por que...",
+        esInstr: "Aprende cómo formular un brindis elegante en español con Subjuntivo y escribe tu propio brindis para esta Nochebuena.",
+        ukInstr: "Навчися формулювати елегантний тост іспанською з використанням Subjuntivo та напиши власний тост на цей Святвечір.",
+        wordSpotlight: {
+          term: "Brindar por + sustantivo • Brindo por que + Subjuntivo",
+          uk: "піднімати келих за щось • я п'ю за те, щоб...",
+          definition: "Levantar la copa antes de beber para expresar un buen deseo hacia las personas presentes o hacia el futuro.",
+          exampleEs: "Brindo por que nunca nos falten motivos para reír y por que sigamos cumpliendo sueños juntos.",
+          exampleUk: "Я піднімаю келих за те, щоб у нас ніколи не бракувало приводів для сміху і щоб ми продовжували здійснювати мрії разом."
+        },
+        scaffold: ["Brindo por la salud y la paz (Я п'ю за здоров'я і мир)", "Brindo por que + Presente de Subjuntivo (tengamos, podamos, sigamos, haya...)", "Por los que están cerca y por los que están lejos (За тих, хто поруч, і за тих, хто далеко)"],
+        allowNotes: true,
+        prof: {
+          summary: "Практика конструкції 'Brindo por que + Presente de Subjuntivo' напередодні Різдва.",
+          answer: "Tarea abierta. Приклад моделі: Esta noche brindo por la amistad, por la salud de nuestras familias y por que el próximo año nos traiga mucha tranquilidad.",
+          grammarVocab: "Verbo 'brindar por (que)' + Presente de Subjuntivo, léxico de buenos deseos.",
+          oralFollowUp: "Levanta una taza de café o agua y lee tu brindis en voz alta en clase.",
+          sources: []
+        }
+      },
+
+      // --- PERIOD 4: 25 diciembre — ¡Feliz Navidad! ---
+      {
+        day: 25,
+        period: 4,
+        type: "¡Sorpresa Especial!",
+        icon: "🎄",
+        title: "¡Feliz Navidad! — Estudio de postales B1",
+        esInstr: "Crea tu postal navideña personalizada en español: elige el diseño, selecciona una fórmula de deseo con Subjuntivo y escribe tu propia dedicatoria reflexiva para alguien especial.",
+        ukInstr: "Створи власну персоналізовану різдвяну листівку іспанською: обери дизайн, формулу побажання із Subjuntivo та напиши власну присвяту для особливої людини.",
+        specialType: "postcard25",
+        greetings: [
+          "¡Feliz Navidad! Que la calma y la alegría llenen cada rincón de tu hogar.",
+          "Espero que estas fiestas te regalen momentos auténticos junto a los tuyos.",
+          "Te deseo una Navidad luminosa y un año nuevo lleno de proyectos apasionantes.",
+          "¡Felices fiestas! Que nunca nos falte la ilusión por descubrir cosas nuevas."
+        ],
+        allowNotes: false,
+        prof: {
+          summary: "Особлива творча активність 25 грудня: створення різдвяної листівки з формулами побажань B1 ('Espero que + subj.', 'Que + subj.').",
+          answer: "Tarea creativa personalizada (con opción de copiar el texto de la postal).",
+          grammarVocab: "Deseos con Presente de Subjuntivo ('Espero que te regalen...', 'Que nunca nos falte...').",
+          oralFollowUp: "Comparte tu postal en el chat de clase o dedícasela a un compañero.",
+          sources: []
+        }
+      },
+
+      // --- PERIOD 5: 26–30 diciembre — ¡Hasta pronto, diciembre! ---
+      {
+        day: 26,
+        period: 5,
+        type: "Cultura española",
+        icon: "🃏",
+        title: "El Día de los Santos Inocentes (28 de diciembre)",
+        esInstr: "Lee sobre la jornada de humor del 28 de diciembre en el mundo hispano y cuenta alguna broma o malentendido divertido que hayas vivido.",
+        ukInstr: "Прочитай про день гумору 28 грудня в іспаномовному світі та розкажи про якийсь кумедний розіграш або непорозуміння, яке траплялося з тобою.",
+        cultureSpotlight: {
+          textEs: "El 28 de diciembre, España y muchos países de Latinoamérica celebran el «Día de los Santos Inocentes». Durante toda la jornada se gastan bromas llamadas «inocentadas». Una tradición muy popular consiste en pegar un muñeco recortado en papel blanco en la espalda de alguien sin que lo note. Además, los periódicos, emisoras de radio y canales de televisión suelen incluir una noticia disparatada entre las noticias reales para ver quién cae en la trampa.",
+          textUk: "28 грудня в Іспанії та багатьох країнах Латинської Америки відзначають «День святих невинних немовлят». Протягом усього дня люди влаштовують розіграші, які називаються «inocentadas». Дуже популярна традиція — непомітно приклеїти вирізаного з білого паперу чоловічка комусь на спину. Крім того, газети, радіостанції та телеканали зазвичай вставляють одну абсурдну новину серед справжніх, щоб перевірити, хто попадеться на гачок.",
+          glossary: ["caer en la trampa = попастися на гачок / повірити в розіграш", "disparatado/a = абсурдний / безглуздий", "sin que lo note = так, щоб він/вона не помітив(ла)"],
+          questionEs: "¿Alguna vez has caído en una broma o noticia falsa de este tipo? ¿Qué pasó?",
+          questionUk: "Чи потрапляв(ла) ти колись на подібний розіграш або вигадану новину? Що тоді сталося?"
+        },
+        allowNotes: true,
+        prof: {
+          summary: "Культурний факт про 28 грудня та практика виразу 'caer en la trampa' / 'gastar una broma' у минулому часі.",
+          answer: "Tarea abierta. Приклад моделі: Hace dos años leí en internet que iban a construir un metro en mi ciudad pequeña y me lo creí durante diez minutos hasta que vi la fecha.",
+          grammarVocab: "Expresiones 'gastar una broma', 'caer en la trampa', 'creerse algo', narración en pasado.",
+          oralFollowUp: "¿Dónde está para ti el límite entre una broma divertida y una broma de mal gusto?",
+          sources: [
+            { label: "National Geographic Historia — El origen del Día de los Santos Inocentes", url: "https://historia.nationalgeographic.com.es/a/origen-dia-santos-inocentes_15994" }
+          ]
+        }
+      },
+      {
+        day: 27,
+        period: 5,
+        type: "Pregunta del día",
+        icon: "🧭",
+        title: "El aprendizaje más valioso del año",
+        esInstr: "Reflexiona y responde en 3 o 4 frases: ¿cuál ha sido la lección o el aprendizaje más importante que te ha dejado este año?",
+        ukInstr: "Поміркуй і відповідай 3–4 реченнями: яким був найважливіший урок або досвід, який залишив тобі цей рік?",
+        scaffold: ["Este año me he dado cuenta de que... (Цього року я усвідомив/ла, що...)", "Antes pensaba que..., pero ahora sé que... (Раніше я думав/ла, що..., але тепер знаю, що...)", "Lo más importante que he aprendido es a + infinitivo"],
+        allowNotes: true,
+        prof: {
+          summary: "Рефлексія року з поєднанням Pretérito Perfecto ('me he dado cuenta de que', 'he aprendido') та Imperfecto ('antes pensaba').",
+          answer: "Tarea abierta. Приклад моделі: Este año me he dado cuenta de que la constancia vale más que la perfección. Antes pensaba que necesitaba horas libres para estudiar, pero ahora sé que quince minutos al día marcan la diferencia.",
+          grammarVocab: "Darse cuenta de que, contraste 'antes pensaba que... ahora sé que...', Pretérito Perfecto.",
+          oralFollowUp: "¿Qué consejo le darías a tu «yo» de enero de este año?",
+          sources: []
+        }
+      },
+      {
+        day: 28,
+        period: 5,
+        type: "Juego rápido",
+        icon: "☀️",
+        title: "Lectura e inferencia: Navidad en verano",
+        esInstr: "Lee este breve testimonio desde Buenos Aires y responde a las 3 preguntas de comprensión e inferencia.",
+        ukInstr: "Прочитай цю коротку розповідь із Буенос-Айреса та відповідай на 3 запитання на розуміння і логічний висновок.",
+        gameType: "reading",
+        passageEs: "«Para quienes crecimos en Europa, pasar diciembre en Buenos Aires resulta fascinante. Aquí la Nochebuena se celebra en pleno verano, así que en lugar de abrigos y sopas calientes, las familias cenan al aire libre en patios o terrazas con platos fríos como el vitel toné y ensaladas frescas. A medianoche brindamos con sidra bajo un cielo cálido y, aunque haya árboles de Navidad decorados en las plazas, el contraste entre los adornos invernales y los treinta grados de temperatura nunca deja de sorprenderme.»",
+        passageUk: "«Для тих із нас, хто виріс у Європі, провести грудень у Буенос-Айресі — захопливий досвід. Тут Святвечір святкують у розпал літа, тому замість пальт і гарячих супів родини вечеряють просто неба у двориках чи на терасах із холодними стравами на кшталт вітель тоне та свіжими салатами. Опівночі ми піднімаємо келихи із сидром під теплим небом, і хоча на площах стоять прикрашені ялинки, контраст між зимовим декором і тридцятиградусною спекою не перестає мене дивувати».",
+        questions: [
+          {
+            prompt: "1. ¿Por qué el menú de Nochebuena en Buenos Aires es diferente al europeo?",
+            options: ["Porque allí no se celebra el 24 de diciembre.", "Porque diciembre coincide con el verano y hace mucho calor.", "Porque está prohibido cocinar platos calientes."],
+            correct: 1,
+            explanation: "En el hemisferio sur diciembre es pleno verano (30 grados), por eso se prefieren comidas frías al aire libre."
+          },
+          {
+            prompt: "2. ¿Qué significa la expresión «nunca deja de sorprenderme» en este contexto?",
+            options: ["Que ya me he acostumbrado completamente.", "Que me sigue pareciendo sorprendente cada vez que lo veo.", "Que no me gusta nada esa costumbre."],
+            correct: 1,
+            explanation: "La perífrasis «dejar de + infinitivo» en forma negativa («nunca deja de...») significa que una acción o sensación continúa ocurriendo."
+          },
+          {
+            prompt: "3. ¿Qué se puede deducir sobre el autor del texto?",
+            options: ["Nunca ha salido de Argentina.", "Tiene experiencia cultural tanto en Europa como en Sudamérica.", "Odia el calor del verano."],
+            correct: 1,
+            explanation: "Al decir «Para quienes crecimos en Europa, pasar diciembre en Buenos Aires...», se deduce que conoce ambas realidades."
+          }
+        ],
+        allowNotes: false,
+        prof: {
+          summary: "Читання та інференція рівня B1 на тему святкування Різдва у Південній півкулі (Буенос-Айрес) + перифраза 'dejar de + inf.'.",
+          answer: "1. Porque diciembre coincide con el verano y hace mucho calor; 2. Que me sigue pareciendo sorprendente cada vez; 3. Tiene experiencia cultural tanto en Europa como en Sudamérica.",
+          grammarVocab: "Comprensión e inferencia lectora, perífrasis 'dejar de + infinitivo', 'en lugar de', 'aunque + subjuntivo'.",
+          oralFollowUp: "¿Te gustaría pasar alguna vez las fiestas de diciembre en un país cálido del hemisferio sur?",
+          sources: [
+            { label: "Turismo Buenos Aires — Navidad y Año Nuevo en Buenos Aires", url: "https://turismo.buenosaires.gob.ar/" }
+          ]
+        }
+      },
+      {
+        day: 29,
+        period: 5,
+        type: "Tu pequeño reto",
+        icon: "⏳",
+        title: "Tu cápsula del tiempo del año",
+        esInstr: "Resume tu año en 3 frases breves: algo que has logrado, algo que te sorprendió y algo que decides dejar atrás antes de enero.",
+        ukInstr: "Підсумуй свій рік у 3 коротких реченнях: те, чого ти досяг(ла), те, що тебе здивувало, і те, що ти вирішуєш залишити позаду перед січнем.",
+        scaffold: ["He conseguido + infinitivo (Мені вдалося...)", "Lo que más me sorprendió fue que... (Найбільше мене здивувало те, що...)", "He decidido dejar atrás... para empezar el año con calma (Я вирішив/ла залишити позаду..., щоб почати рік спокійно)"],
+        allowNotes: true,
+        prof: {
+          summary: "Синтез минулих часів (Pretérito Perfecto vs. Pretérito Indefinido) та інфінітивних конструкцій мети.",
+          answer: "Tarea abierta. Приклад моделі: Este año he conseguido mantener mi hábito de estudiar español. Lo que más me sorprendió fue descubrir lo mucho que disfruto cocinando. Ahora he decidido dejar atrás el perfeccionismo innecesario.",
+          grammarVocab: "Conseguir + infinitivo, dejar atrás, contraste Perfecto / Indefinido.",
+          oralFollowUp: "¿Crees que hacer balance por escrito ayuda a cerrar etapas?",
+          sources: []
+        }
+      },
+      {
+        day: 30,
+        period: 5,
+        type: "Habla un poquito",
+        icon: "🎯",
+        title: "¿Propósitos de Año Nuevo: útiles o imposibles?",
+        esInstr: "Da tu opinión en 3 o 4 frases: ¿sirven realmente los propósitos de Año Nuevo? Dale un consejo a alguien que siempre abandona sus metas en febrero.",
+        ukInstr: "Вислови свою думку 3–4 реченнями: чи справді працюють новорічні обіцянки? Дай пораду людині, яка завжди кидає свої цілі вже в лютому.",
+        scaffold: ["Yo diría que sirven si son realistas (Я б сказав/ла, що вони працюють, якщо вони реалістичні)", "En lugar de ponerse diez metas, conviene... (Замість того, щоб ставити десять цілей, варто...)", "Para que un hábito funcione, es clave que + subjuntivo (Щоб звичка працювала, ключовим є те, щоб...)"],
+        allowNotes: true,
+        prof: {
+          summary: "Вираження оцінки та поради рівня B1 ('Yo diría que...', 'conviene + inf.', 'para que + subjuntivo').",
+          answer: "Tarea abierta. Приклад моделі: Yo diría que los propósitos sí sirven cuando son concretos y realistas. A alguien que los abandona en febrero le aconsejaría elegir solo dos objetivos pequeños para que no se desanime.",
+          grammarVocab: "Condicional de opinión mitigada ('yo diría que'), finalidad 'para que + subjuntivo', verbos de cambio ('desanimarse').",
+          oralFollowUp: "¿Cuál es el propósito de Año Nuevo más típico en tu entorno?",
+          sources: []
+        }
+      },
+
+      // --- PERIOD 6: 31 diciembre — ¡Feliz Año Nuevo! ---
+      {
+        day: 31,
+        period: 6,
+        type: "¡Gran Reto Final!",
+        icon: "🎆",
+        title: "Las doce uvas y tu visión del próximo año",
+        esInstr: "Completa el reto final del calendario: resume tu año, formula tus metas con Futuro simple y escribe un deseo para tu «yo» dentro de un año.",
+        ukInstr: "Виконай фінальний челендж календаря: підсумуй свій рік, сформулюй цілі з Futuro simple та напиши побажання собі через один рік.",
+        specialType: "finale31",
+        allowNotes: false,
+        prof: {
+          summary: "Фінальна творча рефлексія 31 грудня (Futuro simple, 'Espero que + subjuntivo', 'Dentro de un año...'). Запускає святкову анімацію з конфеті.",
+          answer: "Tarea abierta creativa. Після натискання кнопки «¡Hecho!» відкривається святковий фінал із конфеті.",
+          grammarVocab: "Futuro simple (lograré, viajaré, seguiré), marcadores futuros ('dentro de un año'), 'Espero que + subjuntivo'.",
+          oralFollowUp: "¡Feliz Año Nuevo! Brindemos por todo lo conseguido en estos 31 días de español.",
+          sources: []
+        }
+      }
+    ];
+
+    const PERIODS_CONFIG = [
+      { id: 1, dates: "1–10 diciembre", title: "¡Hola, diciembre!", gridClass: "" },
+      { id: 2, dates: "11–20 diciembre", title: "¡La magia de la Navidad!", gridClass: "" },
+      { id: 3, dates: "21–24 diciembre", title: "¡Se acerca la Navidad!", gridClass: "cols-4" },
+      { id: 4, dates: "25 diciembre", title: "¡Feliz Navidad!", gridClass: "cols-1" },
+      { id: 5, dates: "26–30 diciembre", title: "¡Hasta pronto, diciembre!", gridClass: "" },
+      { id: 6, dates: "31 diciembre", title: "¡Feliz Año Nuevo!", gridClass: "cols-1" }
+    ];
+
+    /* ==========================================================================
+       2. DEDICATED LOCALSTORAGE STATE (B1 KEYS)
+       ========================================================================== */
+    const B1_PROGRESS_KEY = "calendario_adviento_b1_progress";
+    const B1_NOTES_KEY = "calendario_adviento_b1_notes";
+
+    function loadB1State() {
+      let progress = {
+        completedDays: [],
+        teacherPreview: false,
+        simulatedDay: null,
+        postcard: {
+          style: "style-burgundy",
+          greetingIdx: 0,
+          message: "",
+          signature: ""
+        },
+        finale: {
+          memories: "",
+          lesson: "",
+          futureSelf: ""
+        }
+      };
+      let notes = {};
+
+      try {
+        const rawProg = localStorage.getItem(B1_PROGRESS_KEY);
+        if (rawProg) {
+          progress = { ...progress, ...JSON.parse(rawProg) };
+        }
+        const rawNotes = localStorage.getItem(B1_NOTES_KEY);
+        if (rawNotes) {
+          notes = JSON.parse(rawNotes);
+        }
+      } catch (e) {
+        console.warn("Error cargando localStorage B1:", e);
+      }
+
+      return { progress, notes };
+    }
+
+    function saveB1State() {
+      try {
+        localStorage.setItem(B1_PROGRESS_KEY, JSON.stringify(appState.progress));
+        localStorage.setItem(B1_NOTES_KEY, JSON.stringify(appState.notes));
+      } catch (e) {
+        console.warn("Error guardando localStorage B1:", e);
+      }
+    }
+
+    let appState = loadB1State();
+    let activeDay = null;
+    let toastTimer = null;
+
+    function getEffectiveDecemberDay() {
+      const sim = appState.progress.simulatedDay;
+      if (sim !== null && sim >= 1 && sim <= 31) {
+        return Number(sim);
+      }
+      const now = new Date();
+      if (now.getMonth() === 11) {
+        return Math.min(31, Math.max(1, now.getDate()));
+      }
+      return 1;
+    }
+
+    /* ==========================================================================
+       3. RENDER CALENDAR GRID & PROGRESS BAR
+       ========================================================================== */
+    function renderAll() {
+      updateHeaderAndProgress();
+      renderCalendarPeriods();
+      updateTeacherControls();
+    }
+
+    function updateHeaderAndProgress() {
+      const currentDay = getEffectiveDecemberDay();
+      const dateEl = document.getElementById("current-date-text");
+      dateEl.textContent = appState.progress.simulatedDay
+        ? `${currentDay} de diciembre (fecha simulada)`
+        : `${currentDay} de diciembre`;
+
+      const doneCount = appState.progress.completedDays.length;
+      const pct = Math.round((doneCount / 31) * 100);
+
+      document.getElementById("progress-label").textContent = `Has completado ${doneCount} de 31 días`;
+      document.getElementById("progress-pct").textContent = `${pct}%`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    function getHollyOrnamentSvg() {
+      return `
+        <svg class="door-holly-svg" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M58 2C44 6 34 16 30 30C44 26 54 16 58 2Z" fill="#275843"/>
+          <path d="M58 2C54 18 44 28 30 32C34 18 44 8 58 2Z" fill="#1b4332"/>
+          <circle cx="32" cy="28" r="3.2" fill="#8d1f30"/>
+          <circle cx="38" cy="24" r="2.8" fill="#8d1f30"/>
+          <circle cx="36" cy="31" r="2.6" fill="#c89d46"/>
+        </svg>
+      `;
+    }
+
+    function renderCalendarPeriods() {
+      const root = document.getElementById("calendar-root");
+      const currentDay = getEffectiveDecemberDay();
+      let html = "";
+
+      PERIODS_CONFIG.forEach(period => {
+        const days = ADVENT_B1_DAYS.filter(d => d.period === period.id);
+        html += `
+          <section class="period-block">
+            <div class="period-heading-row">
+              <span class="period-dates-pill">${period.dates}</span>
+              <h2 class="period-title">${period.title}</h2>
+            </div>
+            <div class="doors-grid ${period.gridClass}">
+        `;
+
+        days.forEach(item => {
+          const isUnlocked = appState.progress.teacherPreview || item.day <= currentDay;
+          const isToday = item.day === currentDay;
+          const isCompleted = appState.progress.completedDays.includes(item.day);
+
+          const classes = ["door-card"];
+          if (!isUnlocked) classes.push("is-locked");
+          if (isToday && isUnlocked) classes.push("is-today");
+          if (isCompleted) classes.push("is-completed");
+          if (item.day === 25) classes.push("special-25");
+          if (item.day === 31) classes.push("special-31");
+
+          let badgeHtml = "";
+          if (isCompleted) {
+            badgeHtml = `<span class="door-badge badge-done">✓ ¡Hecho!</span>`;
+          } else if (!isUnlocked) {
+            badgeHtml = `<span class="door-badge badge-locked">🔒 ${item.day} dic</span>`;
+          } else if (isToday) {
+            badgeHtml = `<span class="door-badge badge-today">Hoy</span>`;
+          }
+
+          const titleText = isUnlocked
+            ? item.title
+            : `Se desbloquea el ${item.day} de diciembre`;
+
+          html += `
+            <button type="button" class="${classes.join(" ")}" onclick="handleDoorClick(${item.day})">
+              ${getHollyOrnamentSvg()}
+              <div class="door-top">
+                <span class="door-number">${item.day}</span>
+                ${badgeHtml}
+              </div>
+              <div class="door-middle">
+                <div class="door-title">${titleText}</div>
+              </div>
+              <div class="door-bottom">
+                <span class="door-category">${item.type}</span>
+                <span class="door-icon">${isUnlocked ? item.icon : "❄️"}</span>
+              </div>
+            </button>
+          `;
+        });
+
+        html += `</div></section>`;
+      });
+
+      root.innerHTML = html;
+    }
+
+    function handleDoorClick(dayNum) {
+      const currentDay = getEffectiveDecemberDay();
+      const isUnlocked = appState.progress.teacherPreview || dayNum <= currentDay;
+
+      if (!isUnlocked) {
+        showToast(
+          `Esta ventana aún está cerrada. ¡Vuelve el ${dayNum} de diciembre!`,
+          `Це віконце ще зачинене. Повертайся ${dayNum} грудня!`
+        );
+        return;
+      }
+
+      openTaskModal(dayNum);
+    }
+
+    function showToast(esMsg, ukMsg) {
+      const el = document.getElementById("toast-popup");
+      document.getElementById("toast-es").textContent = esMsg;
+      document.getElementById("toast-uk").textContent = ukMsg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("show");
+      }, 3700);
+    }
+
+    /* ==========================================================================
+       4. TASK MODAL & INTERACTIVE ACTIVITIES (B1)
+       ========================================================================== */
+    function openTaskModal(dayNum) {
+      activeDay = dayNum;
+      const item = ADVENT_B1_DAYS.find(d => d.day === dayNum);
+      if (!item) return;
+
+      document.getElementById("m-day-pill").textContent = `${item.day} de diciembre`;
+      document.getElementById("m-type-pill").textContent = `${item.icon} ${item.type}`;
+      document.getElementById("m-title").textContent = item.title;
+      document.getElementById("m-feedback").textContent = "";
+
+      const doneBtn = document.getElementById("m-done-btn");
+      const isDone = appState.progress.completedDays.includes(dayNum);
+
+      if (item.day === 31) {
+        doneBtn.textContent = "¡Completar mi calendario! 🎆";
+        doneBtn.classList.toggle("completed", isDone);
+      } else if (isDone) {
+        doneBtn.textContent = "✓ ¡Completado!";
+        doneBtn.classList.add("completed");
+      } else {
+        doneBtn.textContent = "¡Hecho!";
+        doneBtn.classList.remove("completed");
+      }
+
+      const body = document.getElementById("m-body");
+      body.innerHTML = buildModalBody(item);
+
+      if (item.gameType === "matching") initMatcher(item);
+      if (item.gameType === "sentenceBuilder") initSentenceBuilder(item);
+      if (item.specialType === "postcard25") updatePostcardLive();
+
+      document.getElementById("task-modal").classList.add("open");
+    }
+
+    function buildModalBody(item) {
+      let html = `
+        <div class="instruction-card">
+          <div class="instr-es"><strong>Español:</strong> ${item.esInstr}</div>
+          <div class="instr-uk"><strong>Українською:</strong> ${item.ukInstr}</div>
+        </div>
+      `;
+
+      // 1. Palabra del día Spotlight
+      if (item.wordSpotlight) {
+        html += `
+          <div class="word-spotlight">
+            <div class="word-headline">${item.wordSpotlight.term}</div>
+            <div class="word-uk-translation">${item.wordSpotlight.uk}</div>
+            <div class="word-definition">${item.wordSpotlight.definition}</div>
+            <div class="example-quote">
+              <div><strong>En contexto:</strong> «${item.wordSpotlight.exampleEs}»</div>
+              <div style="font-size:0.88rem; color:var(--ink-muted); margin-top:4px;">${item.wordSpotlight.exampleUk}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 2. Cultura Española / Hispana
+      if (item.cultureSpotlight) {
+        const glossHtml = item.cultureSpotlight.glossary
+          .map(g => `<span class="helper-chip">${g}</span>`)
+          .join("");
+        html += `
+          <div class="parchment-panel">
+            <p style="font-size:1rem; color:var(--ink); margin-bottom:10px;">${item.cultureSpotlight.textEs}</p>
+            <p style="font-size:0.9rem; color:var(--ink-muted); padding-top:10px; border-top:1px dashed #d3c6b0;">${item.cultureSpotlight.textUk}</p>
+            <div style="margin-top:12px;">
+              <div style="font-size:0.8rem; font-weight:700; color:var(--pine-mid); margin-bottom:6px;">Léxico destacado:</div>
+              <div class="chips-wrap">${glossHtml}</div>
+            </div>
+          </div>
+          <div class="b1-helper-box">
+            <div class="b1-helper-title">💬 Pregunta de reflexión:</div>
+            <div style="font-weight:700; color:var(--burgundy);">${item.cultureSpotlight.questionEs}</div>
+            <div style="font-size:0.88rem; color:var(--ink-muted);">${item.cultureSpotlight.questionUk}</div>
+          </div>
+        `;
+      }
+
+      // 3. Reading Passage (Day 28)
+      if (item.gameType === "reading") {
+        html += `
+          <div class="parchment-panel">
+            <p style="font-family:var(--font-serif); font-size:1.03rem; color:var(--ink); margin-bottom:10px;">${item.passageEs}</p>
+            <p style="font-size:0.88rem; color:var(--ink-muted); padding-top:8px; border-top:1px dashed #d3c6b0;">${item.passageUk}</p>
+          </div>
+        `;
+      }
+
+      // 4. Quiz / Riddle / Reading Questions (Days 8, 13, 22, 28)
+      if (item.gameType === "quiz" || item.gameType === "reading") {
+        html += `<div class="activity-stack">`;
+        item.questions.forEach((q, qIdx) => {
+          const btnsHtml = q.options
+            .map((opt, oIdx) => `<button type="button" class="opt-btn" onclick="checkQuizChoice(this, ${qIdx}, ${oIdx}, ${q.correct})">${opt}</button>`)
+            .join("");
+          html += `
+            <div class="quiz-card" id="q-card-${qIdx}">
+              <div class="quiz-prompt">${q.prompt}</div>
+              <div class="options-flex">${btnsHtml}</div>
+              <div class="explain-note" id="q-exp-${qIdx}" style="display:none;">💡 ${q.explanation}</div>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      // 5. Idiom Matcher (Day 3)
+      if (item.gameType === "matching") {
+        html += `<div id="matcher-container"></div>`;
+      }
+
+      // 6. Scrambled B1 Sentence Builder (Day 17)
+      if (item.gameType === "sentenceBuilder") {
+        html += `<div class="activity-stack" id="builder-container"></div>`;
+      }
+
+      // 7. Surprise: Fortune Cookie (Day 7)
+      if (item.surpriseType === "fortune") {
+        html += `
+          <div class="parchment-panel" style="text-align:center;">
+            <div style="font-size:3rem; margin-bottom:10px;">🥠</div>
+            <button type="button" class="done-primary-btn" style="margin:0 auto 14px;" onclick="revealB1Fortune()">Abrir mi galleta de la fortuna</button>
+            <div id="b1-fortune-box" style="display:none; padding:15px; background:var(--white); border-radius:12px; border:1.5px solid var(--gold);"></div>
+          </div>
+        `;
+      }
+
+      // 8. Surprise: Etymology & Compliment (Day 19)
+      if (item.surpriseType === "etymology") {
+        const cards = item.wordsOrigin
+          .map(w => `
+            <div style="background:var(--white); padding:12px 14px; border-radius:10px; border:1px solid #e2d6c1;">
+              <div style="font-family:var(--font-serif); font-weight:700; color:var(--burgundy); font-size:1.06rem;">${w.word}</div>
+              <div style="font-size:0.93rem; color:var(--ink); margin:3px 0;">${w.descEs}</div>
+              <div style="font-size:0.85rem; color:var(--ink-muted);">${w.descUk}</div>
+            </div>
+          `)
+          .join("");
+        html += `
+          <div class="parchment-panel">
+            <div class="activity-stack">${cards}</div>
+          </div>
+          <div class="b1-helper-box">
+            <div style="font-weight:700; color:var(--pine-mid);">${item.complimentEs}</div>
+            <div style="font-size:0.88rem; color:var(--ink-muted); margin-top:4px;">${item.complimentUk}</div>
+          </div>
+        `;
+      }
+
+      // 9. Special Day 25 Postcard Studio
+      if (item.specialType === "postcard25") {
+        const greetOpts = item.greetings
+          .map((g, idx) => `<option value="${idx}" ${appState.progress.postcard.greetingIdx == idx ? "selected" : ""}>${g}</option>`)
+          .join("");
+        const curStyle = appState.progress.postcard.style || "style-burgundy";
+        html += `
+          <div class="parchment-panel">
+            <div class="studio-grid">
+              <div class="form-item">
+                <label for="pc-style">1. Estilo de tarjeta:</label>
+                <select id="pc-style" onchange="updatePostcardLive()">
+                  <option value="style-burgundy" ${curStyle === "style-burgundy" ? "selected" : ""}>Burdeos Real y Oro</option>
+                  <option value="style-pine" ${curStyle === "style-pine" ? "selected" : ""}>Abeto Invernal</option>
+                  <option value="style-parchment" ${curStyle === "style-parchment" ? "selected" : ""}>Pergamino Clásico</option>
+                </select>
+              </div>
+              <div class="form-item">
+                <label for="pc-greet">2. Fórmula de deseo (Subjuntivo):</label>
+                <select id="pc-greet" onchange="updatePostcardLive()">
+                  ${greetOpts}
+                </select>
+              </div>
+            </div>
+            <div class="studio-grid">
+              <div class="form-item">
+                <label for="pc-msg">3. Tu mensaje personal (B1):</label>
+                <input type="text" id="pc-msg" placeholder="Ej. Espero que descanses mucho y disfrutes de los tuyos..." value="${escHtml(appState.progress.postcard.message)}" oninput="updatePostcardLive()" />
+              </div>
+              <div class="form-item">
+                <label for="pc-sign">4. Dedicatoria (Para / De):</label>
+                <input type="text" id="pc-sign" placeholder="Ej. Para mi grupo de español, con cariño" value="${escHtml(appState.progress.postcard.signature)}" oninput="updatePostcardLive()" />
+              </div>
+            </div>
+
+            <div class="postcard-preview ${curStyle}" id="pc-preview-card">
+              <div class="pc-stars">✦ 🎄 ✦</div>
+              <div class="pc-headline" id="pc-head-out"></div>
+              <div class="pc-body-text" id="pc-body-out"></div>
+              <div class="pc-footer-sign" id="pc-sign-out"></div>
+            </div>
+            <div style="text-align:center;">
+              <button type="button" class="copy-card-btn" onclick="copyPostcardText()">📋 Copiar texto de mi postal</button>
+            </div>
+          </div>
+        `;
+      }
+
+      // 10. Special Day 31 Grand Finale Inputs
+      if (item.specialType === "finale31") {
+        html += `
+          <div class="parchment-panel">
+            <div class="activity-stack">
+              <div class="form-item">
+                <label for="fin-memories">1. Tres momentos inolvidables de este año (Три незабутні події цього року):</label>
+                <input type="text" id="fin-memories" placeholder="Ej. Este año he viajado a..., he conocido a... y he aprendido..." value="${escHtml(appState.progress.finale.memories)}" oninput="saveFinaleData()" />
+              </div>
+              <div class="form-item">
+                <label for="fin-lesson">2. La lección más importante que me deja este año (Найважливіший урок року):</label>
+                <input type="text" id="fin-lesson" placeholder="Ej. He aprendido que la paciencia y la constancia lo cambian todo..." value="${escHtml(appState.progress.finale.lesson)}" oninput="saveFinaleData()" />
+              </div>
+              <div class="form-item">
+                <label for="fin-future">3. Tres metas realistas o un deseo para mi «yo» dentro de un año (Три цілі або побажання собі на майбутній рік):</label>
+                <input type="text" id="fin-future" placeholder="Ej. El próximo año leeré novelas en español y espero que..." value="${escHtml(appState.progress.finale.futureSelf)}" oninput="saveFinaleData()" />
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Helpful B1 Structures / Vocabulary Chips
+      if (item.scaffold && item.scaffold.length > 0) {
+        const chips = item.scaffold.map(s => `<span class="helper-chip">${s}</span>`).join("");
+        html += `
+          <div class="b1-helper-box">
+            <div class="b1-helper-title">💡 Recursos lingüísticos y conectores (Nivel B1):</div>
+            <div class="chips-wrap">${chips}</div>
+          </div>
+        `;
+      }
+
+      // Student Personal Notes
+      if (item.allowNotes) {
+        const savedNote = appState.notes[item.day] || "";
+        html += `
+          <div class="notes-block">
+            <label class="notes-label" for="student-note-textarea">✍️ Tu respuesta o notas personales (нотатки для себе):</label>
+            <textarea id="student-note-textarea" class="notes-input" placeholder="Escribe aquí tus argumentos o ideas en español..." oninput="updateNote(${item.day}, this.value)">${escHtml(savedNote)}</textarea>
+          </div>
+        `;
+      }
+
+      return html;
+    }
+
+    function escHtml(str) {
+      if (!str) return "";
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateNote(dayNum, text) {
+      appState.notes[dayNum] = text;
+      saveB1State();
+    }
+
+    /* --- Quiz Choice Handler --- */
+    function checkQuizChoice(btn, qIdx, chosenIdx, correctIdx) {
+      const card = document.getElementById(`q-card-${qIdx}`);
+      const allBtns = card.querySelectorAll(".opt-btn");
+
+      if (chosenIdx === correctIdx) {
+        allBtns.forEach(b => (b.disabled = true));
+        btn.classList.add("correct");
+        card.classList.add("solved");
+        const exp = document.getElementById(`q-exp-${qIdx}`);
+        if (exp) exp.style.display = "block";
+        document.getElementById("m-feedback").textContent = "¡Muy bien! Respuesta acertada ✨";
+      } else {
+        btn.classList.add("wrong");
+        btn.disabled = true;
+        document.getElementById("m-feedback").textContent = "No es esa opción. ¡Inténtalo otra vez!";
+      }
+    }
+
+    /* --- Idiom Matcher (Day 3) --- */
+    let selectedIdiomIdx = null;
+    let solvedIdioms = [];
+
+    function initMatcher(item) {
+      selectedIdiomIdx = null;
+      solvedIdioms = [];
+      const container = document.getElementById("matcher-container");
+      const rightOrder = [2, 0, 3, 1];
+
+      const leftHtml = item.pairs
+        .map((p, idx) => `<button type="button" class="match-choice-btn" id="mat-l-${idx}" onclick="pickIdiomLeft(${idx})">${p.left}</button>`)
+        .join("");
+
+      const rightHtml = rightOrder
+        .map(origIdx => `<button type="button" class="match-choice-btn" id="mat-r-${origIdx}" onclick="pickIdiomRight(${origIdx})">${item.pairs[origIdx].right}</button>`)
+        .join("");
+
+      container.innerHTML = `
+        <div class="matcher-grid">
+          <div class="matcher-column">${leftHtml}</div>
+          <div class="matcher-column">${rightHtml}</div>
+        </div>
+      `;
+    }
+
+    function pickIdiomLeft(idx) {
+      if (solvedIdioms.includes(idx)) return;
+      document.querySelectorAll("[id^='mat-l-']").forEach(b => b.classList.remove("selected"));
+      selectedIdiomIdx = idx;
+      document.getElementById(`mat-l-${idx}`).classList.add("selected");
+    }
+
+    function pickIdiomRight(origIdx) {
+      if (selectedIdiomIdx === null || solvedIdioms.includes(origIdx)) return;
+
+      if (selectedIdiomIdx === origIdx) {
+        solvedIdioms.push(origIdx);
+        const lBtn = document.getElementById(`mat-l-${origIdx}`);
+        const rBtn = document.getElementById(`mat-r-${origIdx}`);
+        lBtn.classList.remove("selected");
+        lBtn.classList.add("matched");
+        rBtn.classList.add("matched");
+        selectedIdiomIdx = null;
+        document.getElementById("m-feedback").textContent = "¡Muy bien! Expresión conectada ✨";
+      } else {
+        document.getElementById("m-feedback").textContent = "Ese significado corresponde a otro modismo. Prueba de nuevo.";
+      }
+    }
+
+    /* --- Scrambled B1 Sentence Builder (Day 17) --- */
+    let builderSession = [];
+
+    function initSentenceBuilder(item) {
+      const container = document.getElementById("builder-container");
+      const permutations = [
+        [2, 0, 4, 1, 3],
+        [2, 0, 3, 1]
+      ];
+
+      builderSession = item.sentences.map((s, idx) => {
+        const order = permutations[idx] || s.tokens.map((_, i) => i);
+        return {
+          target: s.tokens.join(" "),
+          shuffled: order.map(i => s.tokens[i]),
+          chosen: [],
+          solved: false
+        };
+      });
+
+      container.innerHTML = builderSession
+        .map((st, sIdx) => {
+          const pills = st.shuffled
+            .map((tok, tIdx) => `<button type="button" class="token-pill" id="sb-tok-${sIdx}-${tIdx}" onclick="selectBuilderToken(${sIdx}, ${tIdx})">${tok}</button>`)
+            .join("");
+          return `
+            <div class="quiz-card" id="sb-card-${sIdx}">
+              <div class="quiz-prompt">${item.sentences[sIdx].hint}</div>
+              <div class="tokens-pool">${pills}</div>
+              <div class="builder-row">
+                <div class="builder-slot" id="sb-slot-${sIdx}"></div>
+                <button type="button" class="reset-line-btn" onclick="resetBuilderLine(${sIdx})">Borrar</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function selectBuilderToken(sIdx, tIdx) {
+      const st = builderSession[sIdx];
+      if (st.solved || st.chosen.includes(tIdx)) return;
+
+      st.chosen.push(tIdx);
+      document.getElementById(`sb-tok-${sIdx}-${tIdx}`).disabled = true;
+
+      const formed = st.chosen.map(i => st.shuffled[i]).join(" ");
+      document.getElementById(`sb-slot-${sIdx}`).textContent = formed;
+
+      if (st.chosen.length === st.shuffled.length) {
+        if (formed === st.target) {
+          st.solved = true;
+          document.getElementById(`sb-card-${sIdx}`).classList.add("solved");
+          document.getElementById("m-feedback").textContent = "¡Muy bien! Estructura perfecta 🎉";
+        } else {
+          document.getElementById("m-feedback").textContent = "El orden no es natural. Pulsa «Borrar» e inténtalo de nuevo.";
+        }
+      }
+    }
+
+    function resetBuilderLine(sIdx) {
+      const st = builderSession[sIdx];
+      if (st.solved) return;
+      st.chosen = [];
+      document.getElementById(`sb-slot-${sIdx}`).textContent = "";
+      st.shuffled.forEach((_, tIdx) => {
+        document.getElementById(`sb-tok-${sIdx}-${tIdx}`).disabled = false;
+      });
+    }
+
+    /* --- Fortune Cookie (Day 7) --- */
+    function revealB1Fortune() {
+      const item = ADVENT_B1_DAYS.find(d => d.day === 7);
+      const pick = item.fortunes[Math.floor(Math.random() * item.fortunes.length)];
+      const box = document.getElementById("b1-fortune-box");
+      box.style.display = "block";
+      box.innerHTML = `
+        <div style="font-weight:700; color:var(--burgundy); font-size:1.05rem; margin-bottom:6px;">${pick.es}</div>
+        <div style="font-size:0.9rem; color:var(--ink-muted);">${pick.uk}</div>
+      `;
+      document.getElementById("m-feedback").textContent = "¡Lo has conseguido! 🌟";
+    }
+
+    /* --- Postcard Studio (Day 25) --- */
+    function updatePostcardLive() {
+      const item = ADVENT_B1_DAYS.find(d => d.day === 25);
+      const styleSel = document.getElementById("pc-style");
+      const greetSel = document.getElementById("pc-greet");
+      const msgInp = document.getElementById("pc-msg");
+      const signInp = document.getElementById("pc-sign");
+      if (!styleSel || !greetSel) return;
+
+      appState.progress.postcard.style = styleSel.value;
+      appState.progress.postcard.greetingIdx = Number(greetSel.value);
+      appState.progress.postcard.message = msgInp.value;
+      appState.progress.postcard.signature = signInp.value;
+      saveB1State();
+
+      const preview = document.getElementById("pc-preview-card");
+      preview.className = `postcard-preview ${styleSel.value}`;
+
+      document.getElementById("pc-head-out").textContent = item.greetings[Number(greetSel.value)];
+      document.getElementById("pc-body-out").textContent = msgInp.value.trim()
+        ? msgInp.value.trim()
+        : "Que estas fiestas nos regalen tiempo de calidad, buenas conversaciones y muchos motivos para brindar.";
+      document.getElementById("pc-sign-out").textContent = signInp.value.trim()
+        ? `— ${signInp.value.trim()} —`
+        : "— 25 de diciembre • ¡Feliz Navidad! —";
+    }
+
+    function copyPostcardText() {
+      const head = document.getElementById("pc-head-out")?.textContent || "";
+      const body = document.getElementById("pc-body-out")?.textContent || "";
+      const sign = document.getElementById("pc-sign-out")?.textContent || "";
+      const fullText = `${head}\n${body}\n${sign}`;
+
+      const tempArea = document.createElement("textarea");
+      tempArea.value = fullText;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        document.getElementById("m-feedback").textContent = "📋 Postal copiada al portapapeles";
+      } catch (e) {
+        document.getElementById("m-feedback").textContent = "Selecciona y copia el texto de la tarjeta";
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    /* --- Finale Inputs (Day 31) --- */
+    function saveFinaleData() {
+      appState.progress.finale.memories = document.getElementById("fin-memories").value;
+      appState.progress.finale.lesson = document.getElementById("fin-lesson").value;
+      appState.progress.finale.futureSelf = document.getElementById("fin-future").value;
+      saveB1State();
+    }
+
+    /* --- Complete Day --- */
+    function markDayDone() {
+      if (!activeDay) return;
+
+      if (!appState.progress.completedDays.includes(activeDay)) {
+        appState.progress.completedDays.push(activeDay);
+        saveB1State();
+      }
+
+      renderAll();
+
+      if (activeDay === 31) {
+        closeModal("task-modal");
+        openGrandFinale();
+        return;
+      }
+
+      document.getElementById("m-feedback").textContent = "¡Muy bien! ¡Lo has conseguido!";
+      setTimeout(() => {
+        closeModal("task-modal");
+        showToast(
+          `¡Muy bien! Has completado el día ${activeDay}.`,
+          `Чудово! Завдання ${activeDay} грудня виконано.`
+        );
+      }, 620);
+    }
+
+    /* ==========================================================================
+       5. GRAND FINALE OVERLAY (DAY 31)
+       ========================================================================== */
+    function openGrandFinale() {
+      const box = document.getElementById("finale-summary-box");
+      const m = appState.progress.finale.memories.trim() || "He vivido momentos valiosos y he seguido avanzando con mi español.";
+      const l = appState.progress.finale.lesson.trim() || "La constancia diaria marca una gran diferencia.";
+      const f = appState.progress.finale.futureSelf.trim() || "El próximo año seguiré comunicándome con mucha confianza en español.";
+
+      box.innerHTML = `
+        <div style="margin-bottom:8px;"><strong>✨ Mis momentos del año:</strong> ${escHtml(m)}</div>
+        <div style="margin-bottom:8px;"><strong>🧭 Lo que he aprendido:</strong> ${escHtml(l)}</div>
+        <div><strong>🥂 Mi visión para el próximo año:</strong> ${escHtml(f)}</div>
+      `;
+
+      document.getElementById("finale-overlay").classList.add("open");
+      triggerCelebrationConfetti();
+    }
+
+    function closeFinaleOverlay() {
+      document.getElementById("finale-overlay").classList.remove("open");
+    }
+
+    /* ==========================================================================
+       6. ZONA DEL PROFESOR (TEACHER MODE & COMPLETE B1 SYLLABUS)
+       ========================================================================== */
+    function openProfessorModal() {
+      populateSimDateSelect();
+      updateTeacherControls();
+      renderProfessorSyllabus();
+      document.getElementById("prof-modal").classList.add("open");
+    }
+
+    function populateSimDateSelect() {
+      const sel = document.getElementById("sim-date-select");
+      const active = getEffectiveDecemberDay();
+      let opts = `<option value="auto" ${appState.progress.simulatedDay === null ? "selected" : ""}>Fecha automática (${active} de diciembre)</option>`;
+      for (let d = 1; d <= 31; d++) {
+        opts += `<option value="${d}" ${Number(appState.progress.simulatedDay) === d ? "selected" : ""}>Simular fecha: ${d} de diciembre</option>`;
+      }
+      sel.innerHTML = opts;
+    }
+
+    function changeSimulatedDate(val) {
+      appState.progress.simulatedDay = val === "auto" ? null : Number(val);
+      saveB1State();
+      renderAll();
+    }
+
+    function toggleTeacherPreview() {
+      appState.progress.teacherPreview = !appState.progress.teacherPreview;
+      saveB1State();
+      renderAll();
+    }
+
+    function updateTeacherControls() {
+      const strip = document.getElementById("teacher-strip");
+      const btn = document.getElementById("prof-toggle-btn");
+      if (appState.progress.teacherPreview) {
+        strip.classList.add("visible");
+        if (btn) {
+          btn.classList.add("active");
+          btn.textContent = "Vista previa del profesor: ACTIVADA ✓";
+        }
+      } else {
+        strip.classList.remove("visible");
+        if (btn) {
+          btn.classList.remove("active");
+          btn.textContent = "Vista previa del profesor: Desactivada";
+        }
+      }
+    }
+
+    function handleResetProgress(btn) {
+      if (btn.dataset.armed !== "true") {
+        btn.dataset.armed = "true";
+        btn.textContent = "¿Confirmar? Haz clic otra vez";
+        setTimeout(() => {
+          btn.dataset.armed = "false";
+          btn.textContent = "Reiniciar progreso del alumno";
+        }, 3500);
+        return;
+      }
+
+      appState.progress.completedDays = [];
+      appState.progress.postcard = { style: "style-burgundy", greetingIdx: 0, message: "", signature: "" };
+      appState.progress.finale = { memories: "", lesson: "", futureSelf: "" };
+      appState.notes = {};
+      saveB1State();
+      renderAll();
+
+      btn.dataset.armed = "false";
+      btn.textContent = "✓ Progreso reiniciado";
+      setTimeout(() => {
+        btn.textContent = "Reiniciar progreso del alumno";
+      }, 2200);
+    }
+
+    function renderProfessorSyllabus() {
+      const container = document.getElementById("prof-syllabus-list");
+      const q = (document.getElementById("prof-search-input")?.value || "").toLowerCase().trim();
+
+      const filtered = ADVENT_B1_DAYS.filter(item => {
+        if (!q) return true;
+        return (
+          String(item.day) === q ||
+          `${item.day} de diciembre`.includes(q) ||
+          item.title.toLowerCase().includes(q) ||
+          item.type.toLowerCase().includes(q) ||
+          item.prof.summary.toLowerCase().includes(q) ||
+          item.prof.grammarVocab.toLowerCase().includes(q)
+        );
+      });
+
+      container.innerHTML = filtered
+        .map(item => {
+          let sourcesHtml = "";
+          if (item.prof.sources && item.prof.sources.length > 0) {
+            const links = item.prof.sources
+              .map(s => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="prof-url">${s.label}</a>`)
+              .join(" • ");
+            sourcesHtml = `<div class="prof-line"><strong>📚 Fuentes culturales verificadas:</strong> ${links}</div>`;
+          }
+
+          return `
+            <article class="prof-day-box">
+              <div class="prof-day-header">
+                <div class="prof-day-title">Día ${item.day} (${item.day} de diciembre) — ${item.title} [${item.type}]</div>
+                <button type="button" class="prof-jump-btn" onclick="openDayFromProf(${item.day})">Abrir ventana</button>
+              </div>
+              <div class="prof-line"><strong>🎯 Tarea del alumno:</strong> ${item.prof.summary}</div>
+              <div class="prof-line"><strong>✅ Respuestas / Modelo B1:</strong> ${item.prof.answer}</div>
+              <div class="prof-line"><strong>📐 Gramática y léxico B1:</strong> ${item.prof.grammarVocab}</div>
+              <div class="prof-line"><strong>🗣️ Pregunta de debate para clase:</strong> <em>${item.prof.oralFollowUp}</em></div>
+              ${sourcesHtml}
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function openDayFromProf(dayNum) {
+      closeModal("prof-modal");
+      openTaskModal(dayNum);
+    }
+
+    /* ==========================================================================
+       7. MODAL & KEYBOARD HELPERS
+       ========================================================================== */
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function handleBackdropClick(e, id) {
+      if (e.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeModal("task-modal");
+        closeModal("prof-modal");
+        closeFinaleOverlay();
+      }
+    });
+
+    /* ==========================================================================
+       8. CANVAS SNOWFALL & CONFETTI ENGINE (100% STANDALONE)
+       ========================================================================== */
+    const canvas = document.getElementById("festive-canvas");
+    const ctx = canvas.getContext("2d");
+    let snowFlakes = [];
+    let confettiPieces = [];
+
+    function resizeEffectsCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initSnowfall() {
+      resizeEffectsCanvas();
+      snowFlakes = [];
+      const count = Math.min(70, Math.floor(window.innerWidth / 20));
+      for (let i = 0; i < count; i++) {
+        snowFlakes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.5 + 1,
+          vy: Math.random() * 0.65 + 0.28,
+          vx: Math.random() * 0.4 - 0.2,
+          alpha: Math.random() * 0.52 + 0.22
+        });
+      }
+    }
+
+    function triggerCelebrationConfetti() {
+      const colors = ["#e6bf6e", "#c89d46", "#8d1f30", "#faf5ea", "#1f6844", "#ffd54f"];
+      confettiPieces = [];
+      for (let i = 0; i < 190; i++) {
+        confettiPieces.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 260,
+          y: canvas.height / 2 + (Math.random() - 0.5) * 140,
+          vx: (Math.random() - 0.5) * 15,
+          vy: (Math.random() - 0.78) * 16,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          angle: Math.random() * 360,
+          spin: (Math.random() - 0.5) * 11
+        });
+      }
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let s of snowFlakes) {
+        s.y += s.vy;
+        s.x += s.vx;
+        if (s.y > canvas.height) {
+          s.y = -6;
+          s.x = Math.random() * canvas.width;
+        }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 250, 240, ${s.alpha})`;
+        ctx.fill();
+      }
+
+      for (let i = confettiPieces.length - 1; i >= 0; i--) {
+        const p = confettiPieces[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28;
+        p.vx *= 0.99;
+        p.angle += p.spin;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.angle * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.58);
+        ctx.restore();
+
+        if (p.y > canvas.height + 30) {
+          confettiPieces.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    window.addEventListener("resize", resizeEffectsCanvas);
+
+    window.onload = function () {
+      initSnowfall();
+      animateCanvas();
+      renderAll();
+    };
+  </script>
+</body>
+</html>
