@@ -807,9 +807,10 @@
        Вставте ваші URL та ANON KEY після створення безкоштовного проєкту на supabase.com
        ========================================================================= */
     const CLOUD_CONFIG = {
-      enabled: false, // Змініть на true після вставки даних нижче
-      supabaseUrl: "https://ВАШ_PROJECT_ID.supabase.co",
-      supabaseAnonKey: "ВАШ_SUPABASE_ANON_KEY"
+      enabled: true, // Змініть на true після вставки даних нижче
+      supabaseUrl: "https://ocaakgdamhcnufcvqlqx.supabase.co",
+      supabaseAnonKey: "sb_publishable_QnrHaFYX7o1t4udGOHVOlw_iuOlxybW",
+      teacherPin: "PROFE-2026"
     };
 
     /* =========================================================================
@@ -1121,14 +1122,23 @@
       const profile = getStudentProfile();
       if (!profile || !profile.code) return;
 
-      const payload = CATALOG.map(item => ({
-        student_code: profile.code.trim().toUpperCase(),
-        student_name: profile.name || "Alumno",
-        material_id: item.id,
-        completed_count: getMaterialProgress(item),
-        notes_json: localStorage.getItem(item.notesKey) || "{}",
-        updated_at: new Date().toISOString()
-      }));
+      const payload = CATALOG.map(item => {
+        let cleanNotes = "{}";
+        try {
+          const rawObj = JSON.parse(localStorage.getItem(item.notesKey) || "{}");
+          const extracted = rawObj.notes ? rawObj.notes : rawObj;
+          cleanNotes = JSON.stringify(extracted);
+        } catch {}
+
+        return {
+          student_code: profile.code.trim().toUpperCase(),
+          student_name: profile.name || "Alumno",
+          material_id: item.id,
+          completed_count: getMaterialProgress(item),
+          notes_json: cleanNotes,
+          updated_at: new Date().toISOString()
+        };
+      });
 
       try {
         await fetch(`${CLOUD_CONFIG.supabaseUrl}/rest/v1/student_progress?on_conflict=student_code,material_id`, {
@@ -1298,25 +1308,132 @@
       document.getElementById("iosModal").classList.add("open");
     });
 
+    async function loadTeacherCloudProgress() {
+      const container = document.getElementById("teacherSummaryContent");
+      container.innerHTML = `<p style="font-size:0.9rem; color:var(--text-muted);">Завантаження даних із хмари...</p>`;
+
+      try {
+        const res = await fetch(
+          `${CLOUD_CONFIG.supabaseUrl}/rest/v1/student_progress?select=*&order=updated_at.desc`,
+          {
+            headers: {
+              "apikey": CLOUD_CONFIG.supabaseAnonKey,
+              "Authorization": `Bearer ${CLOUD_CONFIG.supabaseAnonKey}`
+            }
+          }
+        );
+
+        if (!res.ok) throw new Error("Помилка запиту до бази");
+        const records = await res.json();
+
+        if (!records.length) {
+          container.innerHTML = `<div class="note-box">У базі поки немає жодного запису. Нехай учень введе свій код профілю, виконає завдання та закриє матеріал.</div>`;
+          return;
+        }
+
+        const rows = records.map(rec => {
+          const mat = CATALOG.find(m => m.id === rec.material_id);
+          const matTitle = mat ? `${mat.level} · ${mat.title}` : rec.material_id;
+          const total = mat ? mat.totalSteps : "?";
+          const dateStr = rec.updated_at
+            ? new Date(rec.updated_at).toLocaleString("uk-UA", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
+            : "—";
+
+          let notesHtml = `<span style="color:var(--text-muted); font-size:0.8rem;">Немає письмових відповідей</span>`;
+          try {
+            const notesObj = JSON.parse(rec.notes_json || "{}");
+            const entries = Object.entries(notesObj).filter(([, val]) => String(val).trim());
+            if (entries.length) {
+              notesHtml = `<ul style="margin:6px 0 0 16px; font-size:0.82rem;">` +
+                entries.map(([day, text]) => `<li><strong>День ${day}:</strong> ${String(text).replace(/</g, "&lt;")}</li>`).join("") +
+                `</ul>`;
+            }
+          } catch {}
+
+          return `
+            <tr>
+              <td>
+                <strong>${String(rec.student_name || "Учень").replace(/</g, "&lt;")}</strong><br>
+                <span style="font-size:0.78rem; color:var(--burgundy); font-weight:700;">${String(rec.student_code).replace(/</g, "&lt;")}</span>
+              </td>
+              <td>${matTitle}</td>
+              <td><strong>${rec.completed_count} / ${total}</strong><br><span style="font-size:0.75rem; color:var(--text-muted);">${dateStr}</span></td>
+            </tr>
+            <tr>
+              <td colspan="3" style="background:#faf8f3; padding:8px 12px;">
+                <details>
+                  <summary style="cursor:pointer; font-size:0.82rem; font-weight:600; color:var(--green-dark);">Переглянути відповіді</summary>
+                  ${notesHtml}
+                </details>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        container.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:align-items:center; margin-bottom:10px;">
+            <span style="font-size:0.84rem; color:var(--text-muted);">Записів у базі: <strong>${records.length}</strong></span>
+            <button class="btn btn-green" style="padding:6px 12px; font-size:0.8rem;" onclick="loadTeacherCloudProgress()">🔄 Оновити</button>
+          </div>
+          <table class="student-table">
+            <thead>
+              <tr><th>Учень</th><th>Матеріал</th><th>Прогрес</th></tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      } catch (err) {
+        container.innerHTML = `<div class="note-box" style="border-left-color:var(--burgundy);">Не вдалося завантажити дані з Supabase. Перевірте Project URL, Anon Key та правила RLS.</div>`;
+      }
+    }
+
     document.getElementById("teacherPanelBtn").addEventListener("click", () => {
-      const rows = CATALOG.map(item => {
-        const done = getMaterialProgress(item);
-        return `<tr>
-          <td><strong>${item.level}</strong></td>
-          <td>${item.title}</td>
-          <td>${done} / ${item.totalSteps}</td>
-        </tr>`;
-      }).join("");
+      document.getElementById("teacherModal").classList.add("open");
+
+      if (!CLOUD_CONFIG.enabled) {
+        const rows = CATALOG.map(item => {
+          const done = getMaterialProgress(item);
+          return `<tr>
+            <td><strong>${item.level}</strong></td>
+            <td>${item.title}</td>
+            <td>${done} / ${item.totalSteps}</td>
+          </tr>`;
+        }).join("");
+
+        document.getElementById("teacherSummaryContent").innerHTML = `
+          <table class="student-table">
+            <thead>
+              <tr><th>Рівень</th><th>Матеріал</th><th>Прогрес на пристрої</th></tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+        return;
+      }
+
+      if (sessionStorage.getItem("espanol_hub_teacher_auth") === "1") {
+        loadTeacherCloudProgress();
+        return;
+      }
 
       document.getElementById("teacherSummaryContent").innerHTML = `
-        <table class="student-table">
-          <thead>
-            <tr><th>Рівень</th><th>Матеріал</th><th>Прогрес на пристрої</th></tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
+        <div class="form-group">
+          <label for="teacherPinInput">Пароль викладача</label>
+          <input type="password" id="teacherPinInput" placeholder="Введіть пароль викладача" />
+          <div class="code-error" id="teacherPinError"></div>
+        </div>
+        <button class="btn btn-green" id="verifyTeacherPinBtn">Увійти в кабінет</button>
       `;
-      document.getElementById("teacherModal").classList.add("open");
+
+      document.getElementById("verifyTeacherPinBtn").addEventListener("click", () => {
+        const val = document.getElementById("teacherPinInput").value.trim();
+        if (val === CLOUD_CONFIG.teacherPin) {
+          sessionStorage.setItem("espanol_hub_teacher_auth", "1");
+          loadTeacherCloudProgress();
+        } else {
+          document.getElementById("teacherPinError").textContent = "Невірний пароль викладача.";
+        }
+      });
     });
 
     // Реєстрація Service Worker (відносний шлях для GitHub Pages)
