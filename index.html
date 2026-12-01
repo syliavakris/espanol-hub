@@ -1146,7 +1146,6 @@
           headers: {
             "Content-Type": "application/json",
             "apikey": CLOUD_CONFIG.supabaseAnonKey,
-            "Authorization": `Bearer ${CLOUD_CONFIG.supabaseAnonKey}`,
             "Prefer": "resolution=merge-duplicates"
           },
           body: JSON.stringify(payload)
@@ -1317,8 +1316,7 @@
           `${CLOUD_CONFIG.supabaseUrl}/rest/v1/student_progress?select=*&order=updated_at.desc`,
           {
             headers: {
-              "apikey": CLOUD_CONFIG.supabaseAnonKey,
-              "Authorization": `Bearer ${CLOUD_CONFIG.supabaseAnonKey}`
+              "apikey": CLOUD_CONFIG.supabaseAnonKey}`
             }
           }
         );
