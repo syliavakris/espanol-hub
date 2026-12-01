@@ -1,0 +1,3361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario de Adviento — Español A2</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & PALETTE (COHESIVE HOLIDAY EDITORIAL SERIES)
+       ========================================================================== */
+    :root {
+      --pine-deep: #132A22;
+      --pine-mid: #1B3B30;
+      --pine-soft: #264F40;
+      --burgundy: #6B1D2F;
+      --burgundy-light: #8A263C;
+      --burgundy-dark: #4E1220;
+      --cream: #FAF5EB;
+      --parchment: #F2E8D5;
+      --gold: #C89D4C;
+      --gold-light: #E5C170;
+      --gold-pale: #F7E8C6;
+      --white: #FFFFFF;
+      --ink: #1E2421;
+      --ink-muted: #58625D;
+      --success: #216644;
+      --success-bg: #E3F3EA;
+      --danger: #9E2438;
+      --danger-bg: #FCE9EC;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-elevated: 0 16px 40px rgba(8, 20, 16, 0.35);
+      --shadow-card: 0 8px 20px rgba(8, 20, 16, 0.24);
+      --font-serif: 'Georgia', 'Palatino Linotype', 'Times New Roman', serif;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE LAYOUT
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at 50% 0%, #214739 0%, var(--pine-deep) 58%, #0C1C16 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Snowfall & Celebration Confetti Canvas */
+    #festive-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ==========================================================================
+       3. DECORATIVE GARLAND & STICKY TEACHER BAR
+       ========================================================================== */
+    .garland-header {
+      width: 100%;
+      height: 36px;
+      position: relative;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 10px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(8, 18, 14, 0.6) 0%, transparent 100%);
+    }
+
+    .garland-cord {
+      position: absolute;
+      top: -14px;
+      left: -2%;
+      width: 104%;
+      height: 26px;
+      border-bottom: 2px solid rgba(200, 157, 76, 0.45);
+      border-radius: 50%;
+    }
+
+    .fairy-bulb {
+      width: 10px;
+      height: 15px;
+      margin-top: 8px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: relative;
+      animation: bulbGlow 2.6s infinite ease-in-out;
+    }
+
+    .fairy-bulb::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 3px;
+      width: 4px;
+      height: 4px;
+      background: #2C3631;
+      border-radius: 1px;
+    }
+
+    .fairy-bulb:nth-child(4n+1) { background: #FFE082; box-shadow: 0 0 12px #FFE082; animation-delay: 0s; }
+    .fairy-bulb:nth-child(4n+2) { background: #EC6A80; box-shadow: 0 0 12px #EC6A80; animation-delay: 0.65s; }
+    .fairy-bulb:nth-child(4n+3) { background: #FFF9EB; box-shadow: 0 0 12px #FFF9EB; animation-delay: 1.3s; }
+    .fairy-bulb:nth-child(4n+4) { background: #74EBD5; box-shadow: 0 0 12px #74EBD5; animation-delay: 1.95s; }
+
+    @keyframes bulbGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.86); }
+    }
+
+    .teacher-active-strip {
+      display: none;
+      background: linear-gradient(90deg, var(--burgundy-dark), var(--burgundy), var(--burgundy-dark));
+      color: var(--cream);
+      border-bottom: 1.5px solid var(--gold-light);
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .teacher-active-strip.visible {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .strip-btn {
+      background: var(--gold-light);
+      color: var(--ink);
+      border: none;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       4. HERO HEADER & PROGRESS TRACKER
+       ========================================================================== */
+    .wrapper {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 16px 0 34px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .date-chip {
+      background: rgba(250, 245, 235, 0.1);
+      border: 1px solid rgba(229, 193, 112, 0.38);
+      color: var(--gold-pale);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      backdrop-filter: blur(4px);
+    }
+
+    .prof-entry-btn {
+      background: rgba(107, 29, 47, 0.72);
+      border: 1px solid rgba(229, 193, 112, 0.45);
+      color: var(--cream);
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .prof-entry-btn:hover {
+      background: var(--burgundy-light);
+      border-color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .level-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(19, 42, 34, 0.65);
+      border: 1px solid rgba(229, 193, 112, 0.42);
+      padding: 5px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4.4vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--cream);
+      margin-bottom: 10px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero h1 em {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.9vw, 1.18rem);
+      color: #DCE5E0;
+      max-width: 650px;
+      margin: 0 auto 24px;
+    }
+
+    /* Progress Card */
+    .progress-panel {
+      max-width: 650px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, rgba(250, 245, 235, 0.13), rgba(250, 245, 235, 0.05));
+      border: 1px solid rgba(229, 193, 112, 0.38);
+      border-radius: var(--radius-xl);
+      padding: 18px 24px;
+      box-shadow: var(--shadow-elevated);
+      backdrop-filter: blur(6px);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-count-text {
+      font-weight: 600;
+      color: var(--gold-pale);
+      font-size: 1rem;
+    }
+
+    .progress-pct-text {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--gold-light);
+      font-size: 1.08rem;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: rgba(8, 20, 16, 0.6);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 193, 112, 0.25);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--burgundy-light), var(--gold), var(--gold-light));
+      border-radius: 999px;
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       5. THEMATIC PERIOD SECTIONS & CALENDAR DOORS
+       ========================================================================== */
+    .chapter-section {
+      margin-bottom: 46px;
+    }
+
+    .chapter-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(229, 193, 112, 0.28);
+      flex-wrap: wrap;
+    }
+
+    .chapter-range {
+      background: var(--burgundy);
+      color: var(--gold-pale);
+      border: 1px solid var(--gold);
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .chapter-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+      color: var(--gold-pale);
+      font-weight: 700;
+    }
+
+    .doors-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .doors-grid.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .doors-grid.cols-1 {
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: 1024px) {
+      .doors-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .doors-grid.cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .doors-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .doors-grid.cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Individual Door Card */
+    .door-card {
+      position: relative;
+      background: linear-gradient(155deg, var(--cream) 0%, var(--parchment) 100%);
+      color: var(--ink);
+      border-radius: var(--radius-xl);
+      padding: 20px 16px;
+      min-height: 164px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid rgba(200, 157, 76, 0.5);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Decorative corner holly/pine SVG watermark */
+    .door-ornament-svg {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 54px;
+      height: 54px;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    .door-card:hover:not(.is-locked) {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.38);
+      border-color: var(--gold);
+    }
+
+    .door-card:active:not(.is-locked) {
+      transform: scale(0.98);
+    }
+
+    /* Locked Future Day State */
+    .door-card.is-locked {
+      background: linear-gradient(155deg, #17352B 0%, #10251E 100%);
+      color: rgba(250, 245, 235, 0.65);
+      border: 1.5px dashed rgba(229, 193, 112, 0.32);
+      cursor: not-allowed;
+    }
+
+    .door-card.is-locked .door-num {
+      color: rgba(229, 193, 112, 0.65);
+    }
+
+    /* Today Highlight State */
+    .door-card.is-today {
+      border: 2.5px solid var(--gold-light);
+      animation: goldHalo 3s infinite ease-in-out;
+    }
+
+    @keyframes goldHalo {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(229, 193, 112, 0.24), 0 10px 24px rgba(0, 0, 0, 0.35); }
+      50% { box-shadow: 0 0 0 7px rgba(229, 193, 112, 0.42), 0 14px 30px rgba(0, 0, 0, 0.45); }
+    }
+
+    /* Completed State */
+    .door-card.is-completed {
+      background: linear-gradient(155deg, #F6EFE2 0%, #E9DEC8 100%);
+      border-color: var(--gold);
+    }
+
+    /* Special Day 25 Card */
+    .door-card.feature-25 {
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+      color: var(--cream);
+      border: 2.5px solid var(--gold-light);
+      min-height: 185px;
+      padding: 26px;
+    }
+
+    .door-card.feature-25 .door-num {
+      color: var(--gold-light);
+      font-size: 2.6rem;
+    }
+
+    .door-card.feature-25 .door-tag {
+      background: rgba(229, 193, 112, 0.2);
+      color: var(--gold-pale);
+      border-color: var(--gold-light);
+    }
+
+    .door-card.feature-25.is-locked {
+      background: linear-gradient(135deg, #3C131D 0%, #260B12 100%);
+      opacity: 0.88;
+    }
+
+    /* Special Day 31 Card */
+    .door-card.feature-31 {
+      background: linear-gradient(135deg, var(--pine-mid) 0%, var(--burgundy) 55%, #7B541A 100%);
+      color: var(--cream);
+      border: 2.5px solid var(--gold-light);
+      min-height: 195px;
+      padding: 28px;
+    }
+
+    .door-card.feature-31 .door-num {
+      color: var(--gold-light);
+      font-size: 2.8rem;
+    }
+
+    .door-card.feature-31 .door-tag {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--gold-pale);
+      border-color: var(--gold-light);
+    }
+
+    .door-card.feature-31.is-locked {
+      background: linear-gradient(135deg, #162E26 0%, #37111A 100%);
+      opacity: 0.88;
+    }
+
+    .door-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .door-num {
+      font-family: var(--font-serif);
+      font-size: 2.05rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--burgundy);
+    }
+
+    .status-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pill-today {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .pill-done {
+      background: var(--success);
+      color: var(--white);
+    }
+
+    .pill-locked {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--gold-pale);
+    }
+
+    .door-mid {
+      margin: 12px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .door-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.32;
+    }
+
+    .door-card.is-locked .door-title {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: rgba(250, 245, 235, 0.56);
+    }
+
+    .door-bot-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .door-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(107, 29, 47, 0.1);
+      color: var(--burgundy);
+      border: 1px solid rgba(107, 29, 47, 0.22);
+    }
+
+    .door-card.is-locked .door-tag {
+      background: rgba(255, 255, 255, 0.06);
+      color: rgba(250, 245, 235, 0.5);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .door-emoji {
+      font-size: 1.25rem;
+    }
+
+    /* ==========================================================================
+       6. BILINGUAL TOAST TOOLTIP
+       ========================================================================== */
+    .toast-alert {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(130px);
+      background: var(--burgundy);
+      color: var(--cream);
+      border: 1.5px solid var(--gold-light);
+      padding: 14px 22px;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+      max-width: 92vw;
+      width: 460px;
+      text-align: center;
+      z-index: 2500;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .toast-alert.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .toast-es {
+      font-weight: 700;
+      color: var(--gold-light);
+      font-size: 0.96rem;
+      margin-bottom: 3px;
+    }
+
+    .toast-uk {
+      font-size: 0.86rem;
+      color: var(--cream);
+    }
+
+    /* ==========================================================================
+       7. MODAL WINDOWS (TASK VIEW & PROFESSOR DRAWER/MODAL)
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 18, 14, 0.82);
+      backdrop-filter: blur(5px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 1200;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: overlayFade 0.25s ease;
+    }
+
+    @keyframes overlayFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: var(--cream);
+      color: var(--ink);
+      width: 100%;
+      max-width: 710px;
+      max-height: 91vh;
+      border-radius: var(--radius-xl);
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: cardReveal 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-box.prof-wide {
+      max-width: 1020px;
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: perspective(900px) rotateY(-8deg) scale(0.94) translateY(14px); }
+      to { opacity: 1; transform: perspective(900px) rotateY(0deg) scale(1) translateY(0); }
+    }
+
+    .modal-top {
+      background: linear-gradient(135deg, var(--pine-deep) 0%, var(--pine-mid) 100%);
+      color: var(--cream);
+      padding: 20px 24px;
+      border-bottom: 2px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .modal-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .badge-date {
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .badge-category {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--gold-pale);
+      border: 1px solid rgba(229, 193, 112, 0.42);
+      font-size: 0.78rem;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .modal-heading {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 2.8vw, 1.75rem);
+      color: var(--cream);
+      line-height: 1.25;
+    }
+
+    .close-circle-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--cream);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .close-circle-btn:hover {
+      background: var(--burgundy-light);
+    }
+
+    .modal-content {
+      padding: 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Bilingual Instruction Card */
+    .bilingual-box {
+      background: var(--white);
+      border-left: 4px solid var(--burgundy);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .bilingual-es {
+      font-size: 1.04rem;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .bilingual-uk {
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+      padding-top: 8px;
+      border-top: 1px dashed #DFD5C3;
+    }
+
+    /* Editorial Subcards */
+    .paper-card {
+      background: var(--parchment);
+      border: 1px solid #DDD0B9;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .word-showcase {
+      text-align: center;
+      padding: 18px;
+      background: linear-gradient(135deg, #FFFDF9 0%, #F5ECDA 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius-lg);
+      margin-bottom: 18px;
+    }
+
+    .word-main {
+      font-family: var(--font-serif);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--burgundy);
+    }
+
+    .word-uk-sub {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--pine-mid);
+      margin: 4px 0 8px;
+    }
+
+    .word-nuance {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      max-width: 540px;
+      margin: 0 auto 12px;
+    }
+
+    .context-quote {
+      background: var(--white);
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid #E4DAC7;
+      text-align: left;
+    }
+
+    /* A2 Grammar & Vocabulary Scaffolding */
+    .scaffold-box {
+      background: #ECF4F0;
+      border: 1px solid #C2DCD0;
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .scaffold-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--pine-mid);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .scaffold-chip {
+      background: var(--white);
+      border: 1px solid #B5D2C3;
+      color: var(--ink);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+    }
+
+    /* Student Note Input */
+    .note-field-group {
+      margin-top: 14px;
+    }
+
+    .note-field-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid #CEC1AB;
+      background: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--ink);
+      resize: vertical;
+      transition: border-color 0.2s;
+    }
+
+    .note-textarea:focus {
+      outline: none;
+      border-color: var(--burgundy);
+    }
+
+    /* ==========================================================================
+       8. INTERACTIVE MINI-GAMES STYLES
+       ========================================================================== */
+    .game-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .game-card {
+      background: var(--white);
+      border: 1.5px solid #E0D5C0;
+      border-radius: var(--radius-lg);
+      padding: 15px 17px;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .game-card.is-solved {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .game-q-text {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      background: var(--cream);
+      border: 1.5px solid #CAB99D;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--burgundy);
+      background: #F6EFE2;
+    }
+
+    .choice-btn.btn-correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: var(--white);
+    }
+
+    .choice-btn.btn-wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: var(--white);
+    }
+
+    /* Sentence Word-Order Builder (Day 3) */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .word-token {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--gold);
+      background: var(--cream);
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--burgundy);
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .word-token:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: var(--gold-pale);
+    }
+
+    .word-token:disabled {
+      opacity: 0.32;
+      cursor: default;
+    }
+
+    .sentence-tray {
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #F8F5EE;
+      border: 1.5px dashed var(--burgundy);
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .tray-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-clear-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid #CBBBA0;
+      background: var(--white);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Spot-the-Error Sentence Tokens (Day 12) */
+    .error-sentence-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .err-token-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1.5px solid #D3C6AE;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .err-token-btn:hover:not(:disabled) {
+      border-color: var(--burgundy);
+      background: #FBECEF;
+    }
+
+    .err-token-btn.token-fixed {
+      background: var(--success);
+      border-color: var(--success);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .err-token-btn.token-shake {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .correction-note {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    /* Expression Matcher (Day 17) */
+    .matcher-columns {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 580px) {
+      .matcher-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .matcher-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .matcher-item-btn {
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid #CBBBA0;
+      background: var(--white);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .matcher-item-btn.is-selected {
+      border-color: var(--burgundy);
+      background: #FBECEF;
+      font-weight: 700;
+    }
+
+    .matcher-item-btn.is-matched {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 600;
+      cursor: default;
+    }
+
+    /* Progressive 3-Clue Riddle (Day 22) */
+    .clue-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .clue-pill {
+      background: var(--cream);
+      border-left: 3px solid var(--gold);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    /* Special Day 25 Postcard Studio */
+    .studio-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .studio-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-block label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--burgundy);
+      margin-bottom: 4px;
+    }
+
+    .field-block input, .field-block select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #CBBBA0;
+      background: var(--white);
+      font-size: 0.94rem;
+      font-family: var(--font-sans);
+    }
+
+    .postcard-canvas-card {
+      border-radius: var(--radius-xl);
+      padding: 28px 24px;
+      text-align: center;
+      border: 3px solid var(--gold-light);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+      transition: background 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .postcard-canvas-card.theme-burgundy {
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+      color: var(--cream);
+    }
+
+    .postcard-canvas-card.theme-pine {
+      background: linear-gradient(135deg, var(--pine-mid) 0%, var(--pine-deep) 100%);
+      color: var(--cream);
+    }
+
+    .postcard-canvas-card.theme-gold {
+      background: linear-gradient(135deg, #FFFDF8 0%, #F2E3C6 100%);
+      color: var(--burgundy-dark);
+      border-color: var(--burgundy);
+    }
+
+    .pc-top-ornament {
+      font-size: 1.4rem;
+      letter-spacing: 6px;
+      margin-bottom: 10px;
+      color: var(--gold-light);
+    }
+
+    .postcard-canvas-card.theme-gold .pc-top-ornament {
+      color: var(--burgundy);
+    }
+
+    .pc-greeting-title {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .pc-personal-msg {
+      font-size: 1rem;
+      max-width: 480px;
+      margin: 0 auto 14px;
+      opacity: 0.94;
+    }
+
+    .pc-sign {
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--gold-light);
+    }
+
+    .postcard-canvas-card.theme-gold .pc-sign {
+      color: var(--burgundy);
+    }
+
+    /* Modal Footer */
+    .modal-bottom {
+      padding: 16px 24px;
+      background: var(--parchment);
+      border-top: 1px solid #DDD0B9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .status-feedback {
+      font-weight: 700;
+      color: var(--success);
+      font-size: 0.94rem;
+    }
+
+    .action-done-btn {
+      background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-light) 100%);
+      color: var(--cream);
+      border: 1.5px solid var(--gold);
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(107, 29, 47, 0.32);
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-left: auto;
+    }
+
+    .action-done-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(107, 29, 47, 0.42);
+    }
+
+    .action-done-btn.is-done {
+      background: linear-gradient(135deg, var(--success) 0%, #195236 100%);
+      border-color: var(--gold-light);
+    }
+
+    /* ==========================================================================
+       9. GRAND CELEBRATION SCREEN (DAY 31)
+       ========================================================================== */
+    .finale-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(107, 29, 47, 0.95) 0%, rgba(12, 28, 22, 0.98) 100%);
+      z-index: 3500;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .finale-screen.open {
+      display: flex;
+      animation: overlayFade 0.4s ease;
+    }
+
+    .finale-modal-card {
+      background: linear-gradient(160deg, var(--cream) 0%, var(--parchment) 100%);
+      color: var(--ink);
+      max-width: 640px;
+      width: 100%;
+      border-radius: 26px;
+      border: 3px solid var(--gold);
+      padding: 36px 28px;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.65);
+      position: relative;
+      z-index: 3502;
+    }
+
+    .finale-stars-row {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      animation: starBounce 2s infinite ease-in-out;
+    }
+
+    @keyframes starBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .finale-modal-card h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 3.8vw, 2.15rem);
+      color: var(--burgundy);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .finale-recap {
+      background: var(--white);
+      border: 1px solid #DDD0B9;
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin: 18px 0 24px;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+
+    /* ==========================================================================
+       10. ZONA DEL PROFESOR (TEACHER CONTROL & GUIDE)
+       ========================================================================== */
+    .prof-toolbar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+      background: var(--white);
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .prof-tool {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .prof-tool label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--pine-mid);
+    }
+
+    .prof-input, .prof-dropdown {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #CBBBA0;
+      background: var(--cream);
+      font-size: 0.9rem;
+    }
+
+    .prof-preview-toggle {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--burgundy);
+      background: var(--cream);
+      color: var(--burgundy);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .prof-preview-toggle.is-on {
+      background: var(--burgundy);
+      color: var(--cream);
+    }
+
+    .prof-reset-btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid #C88A94;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .prof-cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .prof-entry-card {
+      background: var(--white);
+      border: 1px solid #DDD0B9;
+      border-left: 4px solid var(--pine-mid);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+    }
+
+    .prof-entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .prof-entry-heading {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.06rem;
+      color: var(--burgundy);
+    }
+
+    .prof-open-door-btn {
+      background: var(--pine-mid);
+      color: var(--cream);
+      border: none;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .prof-row {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .prof-row strong {
+      color: var(--pine-mid);
+    }
+
+    .prof-link {
+      color: var(--burgundy);
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    /* ==========================================================================
+       11. FOOTER
+       ========================================================================== */
+    footer.site-footer {
+      margin-top: 52px;
+      padding: 28px 20px 38px;
+      border-top: 1px solid rgba(229, 193, 112, 0.25);
+      color: rgba(250, 245, 235, 0.78);
+      font-size: 0.88rem;
+    }
+
+    .footer-row {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-prof-trigger {
+      background: transparent;
+      border: 1px solid rgba(229, 193, 112, 0.42);
+      color: var(--gold-pale);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .footer-prof-trigger:hover {
+      background: rgba(229, 193, 112, 0.16);
+      border-color: var(--gold-light);
+    }
+  </style>
+</head>
+<body>
+  <!-- Snowfall & Celebration Confetti Canvas -->
+  <canvas id="festive-canvas"></canvas>
+
+  <!-- Sticky Teacher Mode Indicator -->
+  <div id="teacher-strip" class="teacher-active-strip">
+    <span>🎓 <strong>Modo Vista Previa del Profesor activado:</strong> todas las ventanas están desbloqueadas.</span>
+    <button type="button" class="strip-btn" onclick="toggleTeacherPreview()">Salir de vista previa</button>
+  </div>
+
+  <!-- Twinkling Holiday Garland -->
+  <div class="garland-header" aria-hidden="true">
+    <div class="garland-cord"></div>
+    <div class="fairy-bulb"></div><div class="fairy-bulb"></div><div class="fairy-bulb"></div><div class="fairy-bulb"></div>
+    <div class="fairy-bulb"></div><div class="fairy-bulb"></div><div class="fairy-bulb"></div><div class="fairy-bulb"></div>
+    <div class="fairy-bulb"></div><div class="fairy-bulb"></div><div class="fairy-bulb"></div><div class="fairy-bulb"></div>
+    <div class="fairy-bulb"></div><div class="fairy-bulb"></div><div class="fairy-bulb"></div><div class="fairy-bulb"></div>
+    <div class="fairy-bulb"></div><div class="fairy-bulb"></div><div class="fairy-bulb"></div><div class="fairy-bulb"></div>
+  </div>
+
+  <div class="wrapper">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="top-bar">
+        <div class="date-chip">
+          <span>📅</span>
+          <span id="header-date-label">1 de diciembre</span>
+        </div>
+        <button type="button" class="prof-entry-btn" onclick="openProfessorModal()">
+          <span>📖</span>
+          <span>Zona del profesor</span>
+        </button>
+      </div>
+
+      <div class="level-ribbon">
+        <span>✦</span>
+        <span>Español Nivel A2 • Edición Navideña</span>
+        <span>✦</span>
+      </div>
+
+      <h1>¡Bienvenido a tu <em>calendario de Adviento</em>!</h1>
+      <p class="hero-lead">Abre una sorpresa cada día. Un pequeño ritual navideño de 3 a 5 minutos para practicar español A2 con cultura, humor y expresión real.</p>
+
+      <!-- Progress Tracker -->
+      <div class="progress-panel">
+        <div class="progress-meta">
+          <span class="progress-count-text" id="progress-label">Has completado 0 de 31 días</span>
+          <span class="progress-pct-text" id="progress-pct">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Calendar Chapters Container -->
+    <main id="calendar-container"></main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-row">
+      <div>🎄 <strong>Calendario de Adviento — Español A2</strong> • Tu pequeño ritual navideño en español.</div>
+      <button type="button" class="footer-prof-trigger" onclick="openProfessorModal()">Zona del profesor</button>
+    </div>
+  </footer>
+
+  <!-- Bilingual Locked-Day Tooltip / Feedback Toast -->
+  <div id="toast-alert" class="toast-alert" role="status" aria-live="polite">
+    <div class="toast-es" id="toast-es"></div>
+    <div class="toast-uk" id="toast-uk"></div>
+  </div>
+
+  <!-- Student Task Modal -->
+  <div id="task-modal" class="modal-overlay" onclick="handleOverlayClick(event, 'task-modal')">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-top">
+        <div>
+          <div class="modal-badges">
+            <span class="badge-date" id="modal-day-pill">1 de diciembre</span>
+            <span class="badge-category" id="modal-type-pill">Palabra del día</span>
+          </div>
+          <h2 class="modal-heading" id="modal-title-text">El ambiente navideño</h2>
+        </div>
+        <button type="button" class="close-circle-btn" onclick="closeModal('task-modal')" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-content" id="modal-body-area"></div>
+      <div class="modal-bottom">
+        <span class="status-feedback" id="modal-feedback-text"></span>
+        <button type="button" class="action-done-btn" id="modal-done-btn" onclick="completeActiveDay()">¡Hecho!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zona del Profesor Modal -->
+  <div id="prof-modal" class="modal-overlay" onclick="handleOverlayClick(event, 'prof-modal')">
+    <div class="modal-box prof-wide" role="dialog" aria-modal="true">
+      <div class="modal-top">
+        <div>
+          <div class="modal-badges">
+            <span class="badge-date">Guía del docente</span>
+            <span class="badge-category">Currículo Español A2 (31 días)</span>
+          </div>
+          <h2 class="modal-heading">Zona del profesor</h2>
+        </div>
+        <button type="button" class="close-circle-btn" onclick="closeModal('prof-modal')" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-content">
+        <div class="prof-toolbar">
+          <div class="prof-tool">
+            <label>Modo de acceso:</label>
+            <button type="button" id="prof-toggle-btn" class="prof-preview-toggle" onclick="toggleTeacherPreview()">
+              Modo Vista Previa: Desactivado
+            </button>
+          </div>
+          <div class="prof-tool">
+            <label for="sim-day-dropdown">Simulador de fecha (1–31 dic):</label>
+            <select id="sim-day-dropdown" class="prof-dropdown" onchange="setSimulatedDay(this.value)"></select>
+          </div>
+          <div class="prof-tool">
+            <label for="prof-filter-input">Filtrar por día, tema o gramática:</label>
+            <input type="text" id="prof-filter-input" class="prof-input" placeholder="Ej. 12, Imperfecto, uvas..." oninput="renderProfessorGuide()" />
+          </div>
+          <div class="prof-tool">
+            <label>Datos guardados:</label>
+            <button type="button" class="prof-reset-btn" onclick="resetStudentData(this)">Reiniciar progreso del alumno</button>
+          </div>
+        </div>
+        <div id="prof-guide-list" class="prof-cards-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grand Finale Overlay (31 December) -->
+  <div id="finale-screen" class="finale-screen">
+    <div class="finale-modal-card">
+      <div class="finale-stars-row">✨🎄🥂🎆✨</div>
+      <h2>«¡Enhorabuena! Has completado tu calendario de Adviento. ¡Feliz Año Nuevo!»</h2>
+      <p style="color: var(--ink-muted); margin-bottom: 8px;">
+        Вітаємо! Ти успішно пройшов увесь адвент-календар рівня A2. Бажаємо натхнення, яскравих подорожей та впевненого спілкування іспанською в новому році!
+      </p>
+      <div class="finale-recap" id="finale-recap-box"></div>
+      <button type="button" class="action-done-btn" style="margin:0 auto;" onclick="closeFinaleScreen()">¡Gracias! Volver al calendario</button>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. COMPLETE 31-DAY CURRICULUM DATA (LEVEL A2 SPANISH + UKRAINIAN + GUIDE)
+       ========================================================================== */
+    const ADVENT_A2_DAYS = [
+      // --- CHAPTER 1: 1–10 diciembre — ¡Hola, diciembre! ---
+      {
+        day: 1,
+        chapter: 1,
+        type: "Palabra del día",
+        icon: "🕯️",
+        title: "El ambiente acogedor / navideño",
+        esInstr: "Lee la palabra del día y describe en 2 o 3 frases cómo creas un ambiente acogedor en tu casa en diciembre (usa «ser» o «estar» y adjetivos).",
+        ukInstr: "Прочитай слово дня та опиши 2–3 реченнями, як ти створюєш затишну атмосферу вдома у грудні (використовуй дієслова «ser» або «estar» та прикметники).",
+        wordCard: {
+          term: "Acogedor / acogedora • El ambiente navideño",
+          ukMeaning: "затишний / привітний • різдвяна атмосфера",
+          explanation: "«Acogedor» describe un lugar cómodo, cálido y agradable donde te sientes muy bien. «El ambiente» es la atmósfera de un lugar o fiesta.",
+          exampleEs: "En diciembre mi salón está muy acogedor porque pongo luces cálidas y huele a canela.",
+          exampleUk: "У грудні моя вітальня дуже затишна, тому що я вмикаю теплі вогники й пахне корицею."
+        },
+        scaffold: ["Mi casa es / está... (Мій дім є / виглядає...)", "Me encanta el ambiente tranquilo (Мені подобається спокійна атмосфера)", "Pongo velas / música suave (Я ставлю свічки / вмикаю тиху музику)", "cálido/a (теплий), luminoso/a (світлий)"],
+        allowNotes: true,
+        prof: {
+          summary: "Засвоєння прикметника 'acogedor' та іменника 'ambiente', розрізнення ser/estar в описі інтер'єру та настрою.",
+          answer: "Tarea abierta (sin respuesta única). Приклад: En diciembre mi habitación está muy acogedora porque tengo una manta suave y luces navideñas.",
+          grammarVocab: "Ser vs. Estar, adjetivos descriptivos (acogedor, cálido, tranquilo), vocabulario del hogar.",
+          oralFollowUp: "¿Qué elementos son imprescindibles para ti para crear un ambiente acogedor en invierno?",
+          sources: []
+        }
+      },
+      {
+        day: 2,
+        chapter: 1,
+        type: "Pregunta del día",
+        icon: "❄️",
+        title: "¿Qué es lo que más te gusta del invierno y por qué?",
+        esInstr: "Responde en 2 a 4 frases explicando qué te gusta o no te gusta del invierno. Usa conectores como «porque», «además» o «sin embargo».",
+        ukInstr: "Відповідай 2–4 реченнями, пояснюючи, що тобі подобається або не подобається взимку. Використовуй сполучники «porque», «además» або «sin embargo».",
+        scaffold: ["Lo que más me gusta del invierno es... (Найбільше взимку мені подобається...)", "Me encanta + infinitivo / sustantivo", "porque... (тому що...)", "Además,... (Крім того,...)", "Sin embargo, no soporto el frío / los días cortos (Проте я не переношу холод / короткі дні)"],
+        allowNotes: true,
+        prof: {
+          summary: "Аргументована відповідь про вподобання взимку з використанням 'lo que más me gusta' та сполучників.",
+          answer: "Tarea abierta (sin respuesta única).",
+          grammarVocab: "Verbos tipo gustar (gustar, encantar, molestar), conectores (porque, además, sin embargo).",
+          oralFollowUp: "¿Crees que el invierno es mejor para viajar o para quedarse en casa?",
+          sources: []
+        }
+      },
+      {
+        day: 3,
+        chapter: 1,
+        type: "Juego rápido",
+        icon: "🧩",
+        title: "Ordena las frases de invierno",
+        esInstr: "Haz clic en las palabras en el orden correcto para construir 4 frases naturales de nivel A2.",
+        ukInstr: "Натискай на слова у правильному порядку, щоб скласти 4 природні речення рівня A2.",
+        gameType: "wordOrder",
+        sentences: [
+          {
+            hint: "1. Сьогодні вранці я прокинувся дуже рано, бо було холодно:",
+            words: ["Esta mañana", "me he levantado", "muy temprano", "porque", "hacía frío."]
+          },
+          {
+            hint: "2. У грудні ми зазвичай прикрашаємо ялинку всією родиною:",
+            words: ["En diciembre", "solemos", "decorar el árbol", "en familia."]
+          },
+          {
+            hint: "3. Мені більше подобається гарячий шоколад, ніж кава:",
+            words: ["Me gusta más", "el chocolate caliente", "que el café."]
+          },
+          {
+            hint: "4. Завтра вдень я збираюся купити подарунки для друзів:",
+            words: ["Mañana por la tarde", "voy a comprar", "regalos", "para mis amigos."]
+          }
+        ],
+        allowNotes: false,
+        prof: {
+          summary: "Інтерактивний конструктор речень: порядок слів у реченнях із Pretérito Perfecto, soler + inf., comparativos та ir a + inf.",
+          answer: "1. Esta mañana me he levantado muy temprano porque hacía frío. 2. En diciembre solemos decorar el árbol en familia. 3. Me gusta más el chocolate caliente que el café. 4. Mañana por la tarde voy a comprar regalos para mis amigos.",
+          grammarVocab: "Pretérito Perfecto, perífrasis 'soler + infinitivo', comparativo 'más... que', futuro próximo 'ir a + infinitivo'.",
+          oralFollowUp: "Cambia una palabra de cada frase para hacerla verdadera sobre ti.",
+          sources: []
+        }
+      },
+      {
+        day: 4,
+        chapter: 1,
+        type: "Habla un poquito",
+        icon: "🧣",
+        title: "Tu rutina de invierno",
+        esInstr: "Cuenta en voz alta (o escribe) cómo es tu rutina de mañana o de noche en invierno. Usa al menos 2 verbos reflexivos y conectores de orden.",
+        ukInstr: "Розкажи вголос (або напиши), як проходить твій зимовий ранок або вечір. Використай щонайменше 2 зворотні дієслова та слова-зв'язки.",
+        scaffold: ["Primero, me despierto / me levanto a las... (Спочатку я прокидаюся / встаю о...)", "Después, me ducho y me pongo ropa abrigada (Потім я приймаю душ і одягаю теплий одяг)", "Por la noche me acuesto temprano (Увечері я лягаю спати рано)", "Finalmente, leo un rato (Нарешті, я трохи читаю)"],
+        allowNotes: true,
+        prof: {
+          summary: "Короткий монолог про розпорядок дня взимку зі зворотними дієсловами та хронологічними конекторами.",
+          answer: "Tarea abierta (sin respuesta única).",
+          grammarVocab: "Verbos reflexivos (despertarse, levantarse, ducharse, ponerse, acostarse), conectores (primero, después, luego, finalmente).",
+          oralFollowUp: "¿En qué cambia tu rutina en diciembre comparado con el verano?",
+          sources: []
+        }
+      },
+      {
+        day: 5,
+        chapter: 1,
+        type: "Cultura española",
+        icon: "🇪🇸",
+        title: "El Puente de Diciembre en España",
+        esInstr: "Lee esta curiosidad sobre los días festivos de diciembre en España y compárala con tu país.",
+        ukInstr: "Прочитай цю цікавинку про святкові дні грудня в Іспанії та порівняй із традиціями твоєї країни.",
+        cultureCard: {
+          textEs: "En España, la primera semana de diciembre tiene dos días festivos nacionales: el 6 de diciembre (Día de la Constitución) y el 8 de diciembre (Inmaculada Concepción). Cuando caen cerca del fin de semana, los españoles disfrutan del famoso «Puente de Diciembre». Mucha gente aprovecha para viajar a la montaña, visitar mercadillos navideños o montar el árbol y «el belén» en casa.",
+          textUk: "В Іспанії перший тиждень грудня має два державні вихідні: 6 грудня (День Конституції) та 8 грудня (Непорочне Зачаття). Коли вони випадають поруч із вихідними, іспанці насолоджуються знаменитим «грудневим мостом» (Puente de Diciembre). Багато людей використовують цей час для поїздок у гори, відвідування різдвяних ярмарків або встановлення ялинки та різдвяного вертепу («el belén») вдома.",
+          glossary: ["aprovechar para + inf. = скористатися нагодою, щоб...", "los mercadillos navideños = різдвяні ярмарки", "montar el belén = встановлювати вертеп"],
+          promptEs: "¿Hay días festivos en diciembre en tu país? ¿Cómo sueles aprovechar los fines de semana largos?",
+          promptUk: "Чи є у твоїй країні вихідні в грудні? Як ти зазвичай проводиш довгі вихідні?"
+        },
+        allowNotes: true,
+        prof: {
+          summary: "Культурна довідка про грудневі свята в Іспанії та конструкцію 'aprovechar para + infinitivo' / 'soler + infinitivo'.",
+          answer: "Tarea abierta (sin respuesta única).",
+          grammarVocab: "Perífrasis 'soler + infinitivo', 'aprovechar para + infinitivo', léxico de viajes y ocio.",
+          oralFollowUp: "¿Prefieres viajar en los puentes festivos o descansar en tu ciudad?",
+          sources: [
+            { label: "Spain.info — Navidad en España y mercadillos", url: "https://www.spain.info/es/descubrir-espana/navidad-espana/" }
+          ]
+        }
+      },
+      {
+        day: 6,
+        chapter: 1,
+        type: "Tu pequeño reto",
+        icon: "✍️",
+        title: "Una historia en 5 palabras",
+        esInstr: "Inventa una microhistoria divertida o bonita de 3 o 4 frases en pasado (Pretérito Perfecto o Indefinido) usando estas 5 palabras: nieve, bufanda, café caliente, perder, reírse.",
+        ukInstr: "Придумай кумедну або теплу мініісторію з 3–4 речень у минулому часі (Pretérito Perfecto або Indefinido), використавши ці 5 слів: nieve, bufanda, café caliente, perder, reírse.",
+        scaffold: ["nieve (сніг)", "bufanda (шарф)", "café caliente (гаряча кава)", "perder -> perdí / he perdido (загубити)", "reírse -> nos reímos / me he reído (сміятися)"],
+        allowNotes: true,
+        prof: {
+          summary: "Творче письмо на 3–4 речення з інтеграцією 5 заданих лексичних одиниць у минулому часі.",
+          answer: "Tarea abierta creativa. Приклад: Ayer salí a pasear bajo la nieve, pero perdí mi bufanda favorita en el parque. Entré en una cafetería, pedí un café caliente y al final me reí mucho con mi amigo.",
+          grammarVocab: "Pretérito Indefinido vs. Pretérito Perfecto, narración breve, verbos irregulares (reírse, pedir).",
+          oralFollowUp: "Lee tu historia en voz alta en clase sin decir una de las 5 palabras para que tus compañeros la adivinen.",
+          sources: []
+        }
+      },
+      {
+        day: 7,
+        chapter: 1,
+        type: "Palabra del día",
+        icon: "✨",
+        title: "Estrenar",
+        esInstr: "Lee el significado del verbo «estrenar» y escribe o di una frase sobre algo que has estrenado hace poco o vas a estrenar en las fiestas.",
+        ukInstr: "Прочитай значення дієслова «estrenar» і напиши або скажи речення про річ, яку ти нещодавно вперше одягнув/використав або вперше вдягнеш на свята.",
+        wordCard: {
+          term: "Estrenar",
+          ukMeaning: "вперше одягати, взувати або використовувати нову річ",
+          explanation: "Es un verbo muy común en español que no tiene traducción de una sola palabra en muchos idiomas: significa usar ropa, zapatos o un objeto por primera vez.",
+          exampleEs: "Hoy he estrenado mis botas nuevas de invierno. ¡Son comodísimas!",
+          exampleUk: "Сьогодні я вперше взув(ла) свої нові зимові черевики. Вони надзвичайно зручні!"
+        },
+        scaffold: ["Hace poco estrené... (Нещодавно я вперше одягнув/ла...)", "En Nochevieja voy a estrenar... (У новорічну ніч я вперше одягну...)", "un abrigo nuevo / un vestido / un reloj / un libro"],
+        allowNotes: true,
+        prof: {
+          summary: "Унікальне іспанське дієслово 'estrenar' у поєднанні з Pretérito Perfecto / Indefinido / Futuro próximo.",
+          answer: "Tarea abierta (sin respuesta única).",
+          grammarVocab: "Verbo 'estrenar', tiempos pasados y futuro próximo, superlativo absoluto (-ísimo).",
+          oralFollowUp: "¿Te gusta estrenar ropa en Año Nuevo? ¿Crees que trae buena suerte?",
+          sources: []
+        }
+      },
+      {
+        day: 8,
+        chapter: 1,
+        type: "Juego rápido",
+        icon: "🎯",
+        title: "Elige la opción natural en contexto",
+        esInstr: "Completa cada minidiálogo eligiendo la forma gramatical o palabra más natural en español A2.",
+        ukInstr: "Доповни кожен мінідіалог, обравши найбільш природну граматичну форму або слово рівня A2.",
+        gameType: "quiz",
+        questions: [
+          {
+            prompt: "1. — ¿Qué tal el chocolate caliente? — ¡Uy, ___ buenísimo!",
+            options: ["es", "está", "hay"],
+            correct: 1
+          },
+          {
+            prompt: "2. — ¿A qué hora ___ con tus amigos hoy? — A las siete en el centro.",
+            options: ["quedas", "te quedas", "llevas"],
+            correct: 0
+          },
+          {
+            prompt: "3. — He comprado este libro ___ mi hermana porque le encanta leer.",
+            options: ["por", "para", "de"],
+            correct: 1
+          },
+          {
+            prompt: "4. — ¿___ algún mercadillo navideño bonito cerca de aquí?",
+            options: ["Está", "Es", "Hay"],
+            correct: 2
+          }
+        ],
+        allowNotes: false,
+        prof: {
+          summary: "Контекстний мінітест на типові контрасти A2: estar (оцінка смаку), quedar vs quedarse, para (отримувач), hay.",
+          answer: "1. está (valoración de comida/bebida en el momento), 2. quedas (citarse), 3. para (destinatario), 4. Hay (existencia).",
+          grammarVocab: "Ser vs. Estar, quedar vs. quedarse, por vs. para, hay vs. está.",
+          oralFollowUp: "Crea una pregunta rápida para un compañero usando 'quedar' o 'para'.",
+          sources: []
+        }
+      },
+      {
+        day: 9,
+        chapter: 1,
+        type: "Pregunta del día",
+        icon: "⚖️",
+        title: "¿En casa o por la ciudad?",
+        esInstr: "Responde en 3 frases comparando dos planes para un fin de semana de diciembre: quedarse en casa o salir por la ciudad iluminada.",
+        ukInstr: "Відповідай 3 реченнями, порівнюючи два плани на грудневі вихідні: залишитися вдома чи гуляти прикрашеним містом.",
+        scaffold: ["Quedarse en casa es más tranquilo que salir (Залишатися вдома спокійніше, ніж виходити)", "Salir por el centro es tan divertido como... (Гуляти центром так само весело, як...)", "Prefiero... porque... (Я віддаю перевагу..., тому що...)"],
+        allowNotes: true,
+        prof: {
+          summary: "Використання ступенів порівняння прикметників (más... que, menos... que, tan... como) для обґрунтування вибору.",
+          answer: "Tarea abierta (sin respuesta única).",
+          grammarVocab: "Comparativos de superioridad, inferioridad e igualdad; verbo 'preferir'.",
+          oralFollowUp: "¿Cómo está decorada tu ciudad este diciembre? ¿Hay muchas luces?",
+          sources: []
+        }
+      },
+      {
+        day: 10,
+        chapter: 1,
+        type: "Sorpresa",
+        icon: "🥠",
+        title: "Galleta de la suerte navideña",
+        esInstr: "Abre tu galleta de la suerte de diciembre y lee tu mensaje en español. Después, di si estás de acuerdo con la predicción.",
+        ukInstr: "Відкрий своє грудневе печиво з передбаченням і прочитай послання іспанською. Потім скажи, чи погоджуєшся ти з цим прогнозом.",
+        surpriseType: "fortune",
+        fortunes: [
+          { es: "✨ Este mes vas a descubrir que sabes mucho más español de lo que piensas.", uk: "Цього місяця ти відкриєш для себе, що знаєш набагато більше іспанської, ніж думаєш." },
+          { es: "🎁 Antes de terminar el año, vas a recibir una noticia que te hará mucha ilusión.", uk: "До кінця року ти отримаєш новину, яка тебе дуже потішить." },
+          { es: "✈️ El próximo año te espera un viaje inolvidable o una experiencia nueva.", uk: "Наступного року на тебе чекає незабутня подорож або новий досвід." },
+          { es: "☕ Hoy es el día perfecto para darte un capricho y descansar sin prisas.", uk: "Сьогодні ідеальний день, щоб потішити себе чимось приємним і відпочити без поспіху." },
+          { es: "🌟 Tu constancia con el español va a dar resultados increíbles muy pronto.", uk: "Твоя наполегливість в іспанській дуже скоро дасть неймовірні результати." }
+        ],
+        allowNotes: false,
+        prof: {
+          summary: "Позитивна пауза після першої декади: читання передбачення з конструкціями A2 (ir a + inf., hacer ilusión).",
+          answer: "Sin respuesta fija (actividad motivacional).",
+          grammarVocab: "Futuro próximo (ir a + infinitivo), comparativos (más... de lo que), expresión 'darse un capricho'.",
+          oralFollowUp: "Lee tu predicción en voz alta. ¿Crees en las predicciones o en la suerte?",
+          sources: []
+        }
+      },
+
+      // --- CHAPTER 2: 11–20 diciembre — ¡La magia de la Navidad! ---
+      {
+        day: 11,
+        chapter: 2,
+        type: "Cultura española",
+        icon: "🎟️",
+        title: "El Gordo: La Lotería de Navidad",
+        esInstr: "Lee sobre el sorteo navideño más famoso de España y responde a la pregunta.",
+        ukInstr: "Прочитай про найвідоміший різдвяний розіграш Іспанії та відповідай на запитання.",
+        cultureCard: {
+          textEs: "Cada 22 de diciembre, toda España escucha en la televisión y la radio el Sorteo Extraordinario de la Lotería de Navidad desde el Teatro Real de Madrid. Los niños del colegio de San Ildefonso cantan los números y los premios durante horas. Lo más bonito es que las familias, compañeros de trabajo y amigos suelen compartir los boletos («décimos») para repartir la suerte.",
+          textUk: "Щороку 22 грудня вся Іспанія слухає по телебаченню та радіо Надзвичайний розіграш Різдвяної лотереї з Королівського театру в Мадриді. Діти зі школи Сан-Ільдефонсо годинами співають виграшні номери та суми призів. Найгарніше те, що родини, колеги та друзі зазвичай ділять білети («décimos») між собою, щоб розділити удачу.",
+          glossary: ["repartir la suerte = поділитися удачею", "compartir = ділити / ділитися", "soler + inf. = мати звичку"],
+          promptEs: "¿Alguna vez has comprado un boleto de lotería o has ganado algún premio? ¿Con quién compartirías un premio?",
+          promptUk: "Чи купував(ла) ти колись лотерейний білет або вигравав(ла) приз? З ким би ти поділився/поділилася виграшем?"
+        },
+        allowNotes: true,
+        prof: {
+          summary: "Культурний факт про Lotería de Navidad (22 грудня) та практика Pretérito Perfecto ('¿Alguna vez has...?') і умовного способу 'compartiría'.",
+          answer: "Tarea abierta (sin respuesta única).",
+          grammarVocab: "Pretérito Perfecto con 'alguna vez', léxico de tradiciones y sorteos.",
+          oralFollowUp: "¿Crees que es mejor ganar un premio grande solo o compartirlo con amigos?",
+          sources: [
+            { label: "Spain.info — Sorteo Extraordinario de la Lotería de Navidad", url: "https://www.spain.info/es/agenda/sorteo-extraordinario-loteria-navidad/" }
+          ]
+        }
+      },
+      {
+        day: 12,
+        chapter: 2,
+        type: "Juego rápido",
+        icon: "🔎",
+        title: "Encuentra el error en la frase",
+        esInstr: "En cada frase hay UNA palabra incorrecta. Haz clic exactamente en la palabra que tiene el error para corregirla.",
+        ukInstr: "У кожному реченні є ОДНЕ неправильне слово. Натисни саме на те слово, де є помилка, щоб виправити її.",
+        gameType: "spotError",
+        items: [
+          {
+            tokens: ["Ayer", "he comprado", "todos", "los regalos", "en el centro."],
+            errorIdx: 1,
+            correction: "Правильно: «compré» (з маркером 'ayer' вживаємо Pretérito Indefinido)."
+          },
+          {
+            tokens: ["En mi ciudad", "está", "mucho frío", "en diciembre."],
+            errorIdx: 1,
+            correction: "Правильно: «hace» (для погоди використовуємо дієслово hacer: hace frío)."
+          },
+          {
+            tokens: ["A mis padres", "les gustan", "mucho", "viajar", "en invierno."],
+            errorIdx: 1,
+            correction: "Правильно: «les gusta» (з інфінітивом дієслово gustar завжди в однині)."
+          },
+          {
+            tokens: ["Este suéter", "es", "más barato", "de", "aquel abrigo."],
+            errorIdx: 3,
+            correction: "Правильно: «que» (у порівняннях використовуємо más + прикметник + que)."
+          }
+        ],
+        allowNotes: false,
+        prof: {
+          summary: "Інтерактивний пошук граматичної помилки в контексті A2 (Indefinido vs Perfecto, hacer frío, gustar + inf., comparativos).",
+          answer: "1. he comprado -> compré; 2. está -> hace; 3. les gustan -> les gusta; 4. de -> que.",
+          grammarVocab: "Contraste de pasados, expresiones meteorológicas, régimen de 'gustar', comparativos.",
+          oralFollowUp: "Explica brevemente por qué estaba mal cada palabra.",
+          sources: []
+        }
+      },
+      {
+        day: 13,
+        chapter: 2,
+        type: "Habla un poquito",
+        icon: "🧸",
+        title: "Recuerdos de la infancia",
+        esInstr: "Compara cómo celebrabas las fiestas de invierno cuando eras pequeño/a y cómo las celebras ahora. Usa el Pretérito Imperfecto.",
+        ukInstr: "Порівняй, як ти святкував(ла) зимові свята в дитинстві та як святкуєш їх зараз. Використай минулий час Pretérito Imperfecto.",
+        scaffold: ["Cuando era niño/a,... (Коли я був/була дитиною,...)", "Antes siempre recibía / creía / jugaba... (Раніше я завжди отримував / вірив / грався...)", "Nos reuníamos en casa de mis abuelos (Ми збиралися вдома у дідуся й бабусі)", "Ahora, en cambio, prefiero... (Зараз, натомість, я волію...)"],
+        allowNotes: true,
+        prof: {
+          summary: "Природне використання Pretérito Imperfecto для опису звичок у дитинстві на контрасті з теперішнім часом.",
+          answer: "Tarea abierta (sin respuesta única).",
+          grammarVocab: "Pretérito Imperfecto (era, tenía, jugaba, recibía, nos reuníamos), marcadores temporales (antes, cuando era pequeño, ahora).",
+          oralFollowUp: "¿Cuál era tu juguete o regalo favorito cuando eras niño/a?",
+          sources: []
+        }
+      },
+      {
+        day: 14,
+        chapter: 2,
+        type: "Palabra del día",
+        icon: "💫",
+        title: "Hacer ilusión",
+        esInstr: "Lee cómo funciona esta expresión tan española y escribe o di 2 cosas que te hacen mucha ilusión este mes o el próximo año.",
+        ukInstr: "Прочитай, як працює цей дуже іспанський вираз, і напиши або скажи 2 речі, які викликають у тебе радісне очікування цього місяця чи наступного року.",
+        wordCard: {
+          term: "Hacer ilusión (algo a alguien)",
+          ukMeaning: "викликати радість, приємне хвилювання, щиро тішити",
+          explanation: "Funciona exactamente igual que el verbo «gustar» (me hace ilusión / me hacen ilusión). Se usa cuando esperas algo bonito con alegría.",
+          exampleEs: "Me hace muchísima ilusión pasar unos días tranquilos con mi familia.",
+          exampleUk: "Мене надзвичайно тішить думка провести кілька спокійних днів із родиною."
+        },
+        scaffold: ["Me hace mucha ilusión + infinitivo (Мені дуже радісно / приємно...)", "Me hacen ilusión las vacaciones / los reencuentros (Мене тішать канікули / зустрічі)", "A mi amigo/a le hace ilusión..."],
+        allowNotes: true,
+        prof: {
+          summary: "Засвоєння частотної ідіоми 'hacer ilusión' за моделлю дієслова gustar.",
+          answer: "Tarea abierta (sin respuesta única).",
+          grammarVocab: "Construcción 'hacer ilusión' (concordancia singular/plural), pronombres de objeto indirecto.",
+          oralFollowUp: "¿Qué plan te hace más ilusión para el próximo fin de semana?",
+          sources: []
+        }
+      },
+      {
+        day: 15,
+        chapter: 2,
+        type: "Tu pequeño reto",
+        icon: "🎁",
+        title: "El regalo inolvidable",
+        esInstr: "Cuenta en 3 o 4 frases cuál ha sido el mejor regalo (o el más divertido) que has recibido o has hecho en tu vida.",
+        ukInstr: "Розкажи 3–4 реченнями, яким був найкращий (або найкумедніший) подарунок, який ти коли-небудь отримував(ла) чи дарував(ла).",
+        scaffold: ["El mejor regalo que he recibido fue... (Найкращий подарунок, який я отримав/ла, був...)", "Me lo regaló mi... hace dos años (Мені його подарував/ла... два роки тому)", "No me lo esperaba y me encantó (Я цього не очікував/ла, і мені дуже сподобалося)"],
+        allowNotes: true,
+        prof: {
+          summary: "Поєднання Pretérito Perfecto (досвід без точного часу) та Pretérito Indefinido (конкретна історія в минулому).",
+          answer: "Tarea abierta (sin respuesta única).",
+          grammarVocab: "Contraste Pretérito Perfecto / Indefinido, pronombres de objeto directo e indirecto (me lo regaló).",
+          oralFollowUp: "¿Prefieres los regalos materiales o las experiencias (entradas, viajes, cursos)?",
+          sources: []
+        }
+      },
+      {
+        day: 16,
+        chapter: 2,
+        type: "Cultura española",
+        icon: "🇲🇽",
+        title: "Las Posadas en México",
+        esInstr: "Descubre cómo se celebran los días previos a la Navidad en México y comparte tu opinión.",
+        ukInstr: "Дізнайся, як святкують дні перед Різдвом у Мексиці, та поділися своєю думкою.",
+        cultureCard: {
+          textEs: "En México, del 16 al 24 de diciembre se celebran «Las Posadas», nueve días de fiestas comunitarias que recuerdan el viaje de María y José buscando alojamiento en Belén. Los invitados cantan unos versos tradicionales para pedir «posada», toman «ponche» caliente con frutas y caña de azúcar, y rompen una piñata de siete picos llena de dulces y mandarinas.",
+          textUk: "У Мексиці з 16 по 24 грудня святкують «Las Posadas» — дев'ять днів спільних святкувань, що нагадують про подорож Марії та Йосипа в пошуках притулку у Вифлеємі. Гості співають традиційні куплети, щоб попросити «притулок», п'ють гарячий фруктовий пунш із цукровою тростиною та розбивають семикутну піньяту, наповнену солодощами й мандаринами.",
+          glossary: ["el alojamiento = житло / притулок", "los invitados = гості", "llena de = наповнена чимось"],
+          promptEs: "¿Qué te parece esta tradición mexicana? ¿Hay alguna tradición parecida de cantar de casa en casa en tu cultura?",
+          promptUk: "Як тобі ця мексиканська традиція? Чи є у твоїй культурі схожа традиція ходити від хати до хати й співати?"
+        },
+        allowNotes: true,
+        prof: {
+          summary: "Культурне розмаїття іспаномовного світу: мексиканські Posadas та порівняння з українськими колядками/щедрівками.",
+          answer: "Tarea abierta (sin respuesta única).",
+          grammarVocab: "Expresar opinión ('Me parece muy...', 'Creo que...'), vocabulario cultural de Latinoamérica.",
+          oralFollowUp: "¿Has probado alguna vez comida o bebida típica mexicana?",
+          sources: [
+            { label: "Secretaría de Cultura de México — Las Posadas, tradición navideña", url: "https://www.gob.mx/cultura/articulos/las-posadas-tradicion-navidena" }
+          ]
+        }
+      },
+      {
+        day: 17,
+        chapter: 2,
+        type: "Juego rápido",
+        icon: "🔗",
+        title: "Conecta las expresiones coloquiales",
+        esInstr: "Haz clic en una expresión española de la izquierda y después en su significado correcto de la derecha.",
+        ukInstr: "Натисни на іспанський вираз ліворуч, а потім на його правильне значення праворуч.",
+        gameType: "matching",
+        pairs: [
+          { left: "Pasarlo bomba", right: "Divertirse muchísimo en una fiesta o plan." },
+          { left: "Echar de menos", right: "Sentir tristeza porque alguien o algo no está." },
+          { left: "Quedarse helado", right: "Tener mucho frío o sorprenderse muchísimo." },
+          { left: "Ponerse las botas", right: "Comer muchísimo y disfrutar de la comida." },
+          { left: "Dar igual", right: "No tener importancia para una persona." }
+        ],
+        allowNotes: false,
+        prof: {
+          summary: "Інтерактивне поєднання 5 живих розмовних виразів рівня A2 з їхніми поясненнями іспанською.",
+          answer: "Pasarlo bomba = Divertirse muchísimo; Echar de menos = Sentir tristeza por ausencia; Quedarse helado = Tener mucho frío/sorprenderse; Ponerse las botas = Comer muchísimo; Dar igual = No tener importancia.",
+          grammarVocab: "Expresiones idiomáticas frecuentes de nivel A2.",
+          oralFollowUp: "Elige una de estas expresiones y úsala en una frase sobre las fiestas.",
+          sources: []
+        }
+      },
+      {
+        day: 18,
+        chapter: 2,
+        type: "Pregunta del día",
+        icon: "🌍",
+        title: "¿Qué tradición navideña te gustaría probar?",
+        esInstr: "Responde en 2 o 3 frases: de todas las tradiciones de invierno del mundo, ¿cuál te gustaría probar y por qué?",
+        ukInstr: "Відповідай 2–3 реченнями: з усіх зимових традицій світу, яку тобі хотілося б спробувати і чому?",
+        scaffold: ["Me gustaría probar... (Мені хотілося б спробувати...)", "Me parece una tradición muy original / divertida (Мені це здається дуже оригінальною / веселою традицією)", "Nunca he estado en..., pero quiero ir (Я ніколи не був/була в..., але хочу поїхати)"],
+        allowNotes: true,
+        prof: {
+          summary: "Використання конструкції 'me gustaría + infinitivo' та прикметників оцінки (original, curioso, divertido).",
+          answer: "Tarea abierta (sin respuesta única).",
+          grammarVocab: "Condicional de cortesía/deseo 'me gustaría + inf.', parecer + adjetivo.",
+          oralFollowUp: "¿Has celebrado alguna vez el Año Nuevo o la Navidad fuera de tu país?",
+          sources: []
+        }
+      },
+      {
+        day: 19,
+        chapter: 2,
+        type: "Habla un poquito",
+        icon: "🧤",
+        title: "Consejos para sobrevivir al frío",
+        esInstr: "Un amigo español va a visitar tu ciudad en diciembre. Dale 3 consejos prácticos usando «Hay que», «Tienes que» o el Imperativo afirmativo.",
+        ukInstr: "Іспанський друг збирається відвідати твоє місто в грудні. Дай йому 3 практичні поради, використовуючи «Hay que», «Tienes que» або наказовий спосіб.",
+        scaffold: ["Trae un abrigo muy grueso y botas cómodas (Візьми дуже тепле пальто та зручне взуття)", "Tienes que probar... (Ти маєш спробувати...)", "Hay que caminar con cuidado si hay hielo (Треба йти обережно, якщо є ожеледиця)", "No olvides tus guantes (Не забудь свої рукавички)"],
+        allowNotes: true,
+        prof: {
+          summary: "Функція поради: чергування імперативу (trae, prueba, ponte) та безособових/модальних конструкцій (hay que, tener que).",
+          answer: "Tarea abierta (sin respuesta única).",
+          grammarVocab: "Imperativo afirmativo (tú), perífrasis de obligación/consejo (tener que, hay que + infinitivo).",
+          oralFollowUp: "¿Qué lugar de tu ciudad recomiendas visitar cuando hace frío?",
+          sources: []
+        }
+      },
+      {
+        day: 20,
+        chapter: 2,
+        type: "Sorpresa",
+        icon: "😄",
+        title: "Humor navideño en español",
+        esInstr: "Lee esta situación típica de diciembre y cuenta si a ti también te pasa lo mismo.",
+        ukInstr: "Прочитай цю типову грудневу ситуацію та скажи, чи трапляється з тобою те саме.",
+        surpriseType: "joke",
+        jokeCard: {
+          titleEs: "Expectativa vs. Realidad en diciembre:",
+          qEs: "— Yo el 1 de diciembre: «Este año voy a comprar todos los regalos con tiempo, sin estrés y ahorrando dinero».",
+          aEs: "— Yo el 23 de diciembre corriendo por las tiendas: «¡Toma estos calcetines, son edición limitada!» 🧦🏃‍♂️",
+          ukTrans: "— Я 1 грудня: «Цього року я куплю всі подарунки заздалегідь, без стресу і заощадивши гроші». — Я 23 грудня біжу по магазинах: «Тримай ці шкарпетки, це лімітована серія!»",
+          vocabTip: "con tiempo = заздалегідь • ahorrar = заощаджувати • calcetines = шкарпетки"
+        },
+        allowNotes: true,
+        prof: {
+          summary: "Сучасний гумор рівня A2 на тему підготовки до свят (контраст 'ir a + infinitivo' та 'estar + gerundio').",
+          answer: "Tarea abierta. Приклад: ¡A mí me pasa exactamente lo mismo! Siempre compro los regalos la última semana.",
+          grammarVocab: "Futuro próximo (voy a comprar), gerundio (corriendo), vocabulario de compras.",
+          oralFollowUp: "¿Eres de las personas que compran los regalos en noviembre o el último día?",
+          sources: []
+        }
+      },
+
+      // --- CHAPTER 3: 21–24 diciembre — ¡Se acerca la Navidad! ---
+      {
+        day: 21,
+        chapter: 3,
+        type: "Cultura española",
+        icon: "🍤",
+        title: "La Nochebuena y la cena familiar",
+        esInstr: "Lee cómo se celebra la noche del 24 de diciembre en España y compárala con la cena navideña en Ucrania.",
+        ukInstr: "Прочитай, як святкують вечір 24 грудня в Іспанії, та порівняй із різдвяною вечерею в Україні.",
+        cultureCard: {
+          textEs: "En España, la noche del 24 de diciembre (Nochebuena) es una celebración íntima y familiar. La cena suele ser abundante: mariscos, jamón, cordero o pescado al horno. Después llega la bandeja de dulces típicos: el turrón (de almendras y miel), los polvorones y los mazapanes. Tras brindar con cava, muchas familias cantan villancicos juntos.",
+          textUk: "В Іспанії вечір 24 грудня (Nochebuena) — це тепле родинне свято. Вечеря зазвичай дуже щедра: морепродукти, хамон, запечена ягнятина або риба. Потім подають тацю з традиційними солодощами: туроном (з мигдалю та меду), розсипчастим печивом «polvorones» та марципанами. Після тосту з ігристим вином «cava» багато родин разом співають колядки.",
+          glossary: ["abundante = щедрий / багатий", "al horno = запечений у духовці", "tras brindar = після того, як виголосили тост"],
+          promptEs: "¿En qué se parece y en qué se diferencia la cena de Nochebuena española de la cena tradicional en Ucrania?",
+          promptUk: "Чим схожа і чим відрізняється іспанська вечеря на Святвечір від традиційної вечері в Україні?"
+        },
+        allowNotes: true,
+        prof: {
+          summary: "Порівняння гастрономічних і сімейних традицій Іспанії та України на Святвечір.",
+          answer: "Tarea abierta (sin respuesta única).",
+          grammarVocab: "Comparación ('En cambio...', 'Mientras que...', 'Igual que en Ucrania...'), vocabulario gastronómico.",
+          oralFollowUp: "¿Cuál es el plato estrella de tu mesa navideña?",
+          sources: [
+            { label: "Spain.info — Dulces típicos de Navidad en España", url: "https://www.spain.info/es/descubrir-espana/dulces-tipicos-navidad-espana/" }
+          ]
+        }
+      },
+      {
+        day: 22,
+        chapter: 3,
+        type: "Juego rápido",
+        icon: "🕵️",
+        title: "Adivina en 3 pistas",
+        esInstr: "Lee las 3 pistas progresivas en español y descubre qué elemento de la cultura navideña hispana describen.",
+        ukInstr: "Прочитай 3 послідовні підказки іспанською та відгадай, який елемент іспанської різдвяної культури вони описують.",
+        gameType: "quiz",
+        questions: [
+          {
+            prompt: "Pista 1: Es un dulce redondo con forma de corona. • Pista 2: Se come el 6 de enero, el Día de Reyes. • Pista 3: Dentro esconde una figurita y un haba seca.",
+            options: ["El Roscón de Reyes", "El turrón de chocolate", "El polvorón"],
+            correct: 0
+          },
+          {
+            prompt: "Pista 1: Es una maqueta con figuras pequeñas de barro o madera. • Pista 2: Representa el nacimiento de Jesús y tiene un río, pastores y animales. • Pista 3: Se monta en las casas y plazas en diciembre.",
+            options: ["El árbol de Navidad", "El belén", "La zambomba"],
+            correct: 1
+          },
+          {
+            prompt: "Pista 1: No es un objeto ni una comida, es un momento del día. • Pista 2: Ocurre justo después de comer o cenar. • Pista 3: La familia se queda sentada hablando, tomando café y riendo durante horas.",
+            options: ["La siesta", "La Nochevieja", "La sobremesa"],
+            correct: 2
+          }
+        ],
+        allowNotes: false,
+        prof: {
+          summary: "Розвиток рецептивного читання та культурної компетенції (El Roscón de Reyes, El belén, La sobremesa).",
+          answer: "1. El Roscón de Reyes, 2. El belén, 3. La sobremesa.",
+          grammarVocab: "Oraciones descriptivas con 'ser', 'tener', 'se come / se monta', léxico cultural.",
+          oralFollowUp: "¿Sabes qué pasa en España si te toca el haba en el Roscón de Reyes? (Tienes que pagar el roscón).",
+          sources: [
+            { label: "Instituto Cervantes — El Roscón de Reyes", url: "https://cvc.cervantes.es/" }
+          ]
+        }
+      },
+      {
+        day: 23,
+        chapter: 3,
+        type: "Habla un poquito",
+        icon: "🏡",
+        title: "Tu Navidad ideal",
+        esInstr: "Describe en 3 o 4 frases cómo es tu Navidad ideal: dónde estás, con quién estás, qué haces y qué ambiente hay.",
+        ukInstr: "Опиши 3–4 реченнями, яким є твоє ідеальне Різдво: де ти знаходишся, з ким ти, що робиш і яка панує атмосфера.",
+        scaffold: ["Para mí, la Navidad ideal es en una cabaña en la nieve / en casa (Для мене ідеальне Різдво — у будиночку в горах / вдома)", "Estoy rodeado/a de mi familia y mis amigos cercanos (Я в оточенні своєї родини та близьких друзів)", "No tenemos prisa y disfrutamos del momento (Ми нікуди не поспішаємо і насолоджуємося моментом)"],
+        allowNotes: true,
+        prof: {
+          summary: "Вільний опис ідеального свята із закріпленням estar, haber, rodeado de, disfrutar de.",
+          answer: "Tarea abierta (sin respuesta única).",
+          grammarVocab: "Ser vs. Estar, preposiciones (con, en, de), expresiones de tiempo libre.",
+          oralFollowUp: "¿Prefieres una Navidad muy tranquila o una fiesta grande con mucha gente?",
+          sources: []
+        }
+      },
+      {
+        day: 24,
+        chapter: 3,
+        type: "Palabra del día",
+        icon: "☕",
+        title: "La sobremesa",
+        esInstr: "Lee el significado de esta palabra clave de la cultura hispana y responde: ¿sueles hacer sobremesa en tu familia?",
+        ukInstr: "Прочитай значення цього ключового слова іспаномовної культури та відповідай: чи заведено у твоїй родині влаштовувати «sobremesa»?",
+        wordCard: {
+          term: "La sobremesa",
+          ukMeaning: "тепла розмова за столом після обіду чи вечері",
+          explanation: "Es el tiempo que pasas charlando relajadamente en la mesa después de terminar de comer, tomando café, infusiones o dulces, sin prisa por levantarse.",
+          exampleEs: "En Nochebuena hicimos una sobremesa de tres horas contando anécdotas y cantando.",
+          exampleUk: "На Святвечір ми три години сиділи за столом після вечері, розповідаючи кумедні історії та співаючи."
+        },
+        scaffold: ["En mi familia nos encanta hacer sobremesa (У моїй родині ми обожнюємо довго спілкуватися за столом після їжі)", "Solemos hablar de... y tomar té o café (Ми зазвичай говоримо про... і п'ємо чай або каву)", "Me parece una costumbre muy bonita porque..."],
+        allowNotes: true,
+        prof: {
+          summary: "Культурно-мовний концепт 'la sobremesa' + вираз 'hacer sobremesa' та 'soler + infinitivo'.",
+          answer: "Tarea abierta (sin respuesta única).",
+          grammarVocab: "Colocación 'hacer sobremesa', gerundio modal (contando, riendo), costumbres familiares.",
+          oralFollowUp: "¿De qué temas soléis hablar en las sobremesas familiares?",
+          sources: []
+        }
+      },
+
+      // --- CHAPTER 4: 25 diciembre — ¡Feliz Navidad! ---
+      {
+        day: 25,
+        chapter: 4,
+        type: "¡Sorpresa Especial!",
+        icon: "🎄",
+        title: "¡Feliz Navidad! — Estudio de postales",
+        esInstr: "Diseña tu postal navideña en español: elige el estilo, selecciona un deseo festivo y escribe una dedicatoria corta para un amigo, familiar o para tu profesor/a.",
+        ukInstr: "Створи власну різдвяну листівку іспанською: обери дизайн, святкове привітання та напиши коротке побажання для друга, рідних або свого викладача.",
+        specialType: "postcard25",
+        greetings: [
+          "¡Feliz Navidad y próspero Año Nuevo!",
+          "Que estas fiestas te traigan paz, salud y momentos inolvidables.",
+          "¡Felices fiestas! Gracias por compartir este año tan especial.",
+          "Te deseo una Navidad llena de luz, alegría y buena compañía."
+        ],
+        allowNotes: false,
+        prof: {
+          summary: "Святкова творча активність 25 грудня: створення персоналізованої листівки з лексикою побажань рівня A2.",
+          answer: "Tarea creativa personalizada.",
+          grammarVocab: "Fórmulas de felicitación, 'desear + sustantivo', 'que + presente de subjuntivo' (fórmula fija: Que te traigan...).",
+          oralFollowUp: "Lee tu postal navideña en clase y dedícasela a tus compañeros.",
+          sources: []
+        }
+      },
+
+      // --- CHAPTER 5: 26–30 diciembre — ¡Hasta pronto, diciembre! ---
+      {
+        day: 26,
+        chapter: 5,
+        type: "Cultura española",
+        icon: "🃏",
+        title: "El Día de los Santos Inocentes (28 de diciembre)",
+        esInstr: "Lee sobre la tradición de las bromas del 28 de diciembre en España y Latinoamérica, y responde a la pregunta.",
+        ukInstr: "Прочитай про традицію жартів 28 грудня в Іспанії та Латинській Америці й відповідай на запитання.",
+        cultureCard: {
+          textEs: "El 28 de diciembre se celebra en España y gran parte de Hispanoamérica el «Día de los Santos Inocentes». Es el equivalente al «April Fools' Day»: durante todo el día la gente gasta bromas («inocentadas») a sus amigos y familiares. Una broma clásica consiste en pegar un muñeco de papel blanco en la espalda de alguien sin que se dé cuenta. ¡Incluso los periódicos publican noticias inventadas!",
+          textUk: "28 грудня в Іспанії та більшості країн Латинської Америки відзначають «День святих невинних немовлят» (Día de los Santos Inocentes). Це аналог Дня сміху: протягом усього дня люди розігрують друзів і рідних («inocentadas»). Класичний жарт — непомітно приклеїти комусь на спину білого паперового чоловічка. Навіть газети публікують вигадані новини!",
+          glossary: ["gastar una broma = пожартувати / розіграти", "darse cuenta = помітити / усвідомити", "noticias inventadas = вигадані новини"],
+          promptEs: "¿Alguna vez te han gastado una broma divertida o has gastado tú una? ¿Qué pasó?",
+          promptUk: "Чи розігрували тебе колись кумедно або чи розігрував(ла) ти когось? Що тоді сталося?"
+        },
+        allowNotes: true,
+        prof: {
+          summary: "Достовірний культурний факт про 28 грудня та практика виразу 'gastar una broma' у минулому часі.",
+          answer: "Tarea abierta (sin respuesta única).",
+          grammarVocab: "Expresión 'gastar una broma', 'darse cuenta', narración breve en pasado.",
+          oralFollowUp: "¿Crees que es fácil engañarte con una noticia falsa el día de las bromas?",
+          sources: [
+            { label: "National Geographic Historia — El origen del Día de los Santos Inocentes", url: "https://historia.nationalgeographic.com.es/a/origen-dia-santos-inocentes_15994" }
+          ]
+        }
+      },
+      {
+        day: 27,
+        chapter: 5,
+        type: "Juego rápido",
+        icon: "📖",
+        title: "Lectura exprés: Vacaciones en Granada",
+        esInstr: "Lee este breve diario de viaje de Laura y responde a las 3 preguntas de comprensión.",
+        ukInstr: "Прочитай цей короткий щоденник подорожі Лаури та відповідай на 3 запитання на розуміння тексту.",
+        gameType: "readingQuiz",
+        readingTextEs: "«Hola, diario: ayer llegué a Granada para pasar los últimos días del año con mi prima. Por la mañana hacía bastante frío, pero brillaba el sol. Primero paseamos por el barrio del Albaicín y sacamos muchas fotos con Sierra Nevada al fondo. Después entramos en un bar tradicional y nos pusimos las botas comiendo tapas riquísimas. Mañana vamos a visitar la Alhambra temprano, ¡me hace muchísima ilusión!»",
+        readingTextUk: "«Привіт, щоденнику: вчора я приїхала до Гранади, щоб провести останні дні року зі своєю двоюрідною сестрою. Вранці було досить холодно, але світило сонце. Спочатку ми погуляли районом Альбайсін і зробили багато фото на тлі гір Сьєрра-Невада. Потім зайшли в традиційний бар і наїлися досхочу смачнючих тапас. Завтра зранку ми збираємося відвідати Альгамбру — я в захваті!»",
+        questions: [
+          {
+            prompt: "1. ¿Con quién está pasando Laura sus vacaciones en Granada?",
+            options: ["Con sus padres", "Con su prima", "Sola"],
+            correct: 1
+          },
+          {
+            prompt: "2. ¿Qué tiempo hacía por la mañana en Granada?",
+            options: ["Llovía mucho y hacía viento", "Hacía frío, pero hacía sol", "Estaba muy nublado"],
+            correct: 1
+          },
+          {
+            prompt: "3. ¿Qué plan tiene Laura para mañana?",
+            options: ["Volver a su ciudad", "Esquiar en Sierra Nevada", "Visitar la Alhambra por la mañana"],
+            correct: 2
+          }
+        ],
+        allowNotes: false,
+        prof: {
+          summary: "Розуміння автентичного за стилем тексту A2, що об'єднує пройдені конструкції (llegué, hacía frío, nos pusimos las botas, vamos a visitar, me hace ilusión).",
+          answer: "1. Con su prima, 2. Hacía frío, pero hacía sol, 3. Visitar la Alhambra por la mañana.",
+          grammarVocab: "Comprensión lectora integrada (Indefinido, Imperfecto, Ir a + inf., expresiones idiomáticas).",
+          oralFollowUp: "¿Has visitado alguna ciudad de Andalucía o te gustaría conocer Granada?",
+          sources: []
+        }
+      },
+      {
+        day: 28,
+        chapter: 5,
+        type: "Tu pequeño reto",
+        icon: "🏆",
+        title: "Lo mejor de este año",
+        esInstr: "Haz un pequeño balance positivo: escribe o di 3 cosas buenas que has hecho o has vivido este año usando el Pretérito Perfecto («Este año he...»).",
+        ukInstr: "Підбий невеликий позитивний підсумок: напиши або скажи 3 приємні речі, які ти зробив(ла) або пережив(ла) цього року, використовуючи Pretérito Perfecto («Este año he...»).",
+        scaffold: ["Este año he aprendido a... (Цього року я навчився/навчилася...)", "He conocido a personas muy interesantes (Я познайомився/лася з дуже цікавими людьми)", "He viajado a... / He leído... (Я з'їздив/ла до... / Я прочитав/ла...)", "He mejorado mi español (Я покращив/ла свою іспанську)"],
+        allowNotes: true,
+        prof: {
+          summary: "Узагальнення досвіду за поточний незавершений період часу ('este año') із Pretérito Perfecto.",
+          answer: "Tarea abierta (sin respuesta única).",
+          grammarVocab: "Pretérito Perfecto con marcador 'este año', participios regulares e irregulares (hecho, visto, leído, escrito).",
+          oralFollowUp: "¿De qué logro de este año te sientes más orgulloso/a?",
+          sources: []
+        }
+      },
+      {
+        day: 29,
+        chapter: 5,
+        type: "Habla un poquito",
+        icon: "🗓️",
+        title: "Planes para los próximos días",
+        esInstr: "Cuenta en 3 frases qué planes tienes para los próximos días o para enero. Usa «ir a + infinitivo» y una perífrasis como «empezar a» o «volver a».",
+        ukInstr: "Розкажи 3 реченнями, які плани ти маєш на найближчі дні або на січень. Використай «ir a + інфінітив» та одну з конструкцій «empezar a» або «volver a».",
+        scaffold: ["Estos días voy a descansar y ver películas (Цими днями я збираюся відпочивати й дивитися фільми)", "En enero voy a empezar a hacer deporte / leer más (У січні я збираюся почати займатися спортом / більше читати)", "Voy a volver a estudiar español con mucha energía (Я знову повернуся до вивчення іспанської з новою енергією)"],
+        allowNotes: true,
+        prof: {
+          summary: "Вираження намірів і планів на найближче майбутнє за допомогою 'ir a + inf.' та перифраз 'empezar a' / 'volver a'.",
+          answer: "Tarea abierta (sin respuesta única).",
+          grammarVocab: "Futuro próximo (ir a + infinitivo), perífrasis verbales (empezar a + inf., volver a + inf.).",
+          oralFollowUp: "¿Eres de hacer listas de planes para enero o prefieres improvisar?",
+          sources: []
+        }
+      },
+      {
+        day: 30,
+        chapter: 5,
+        type: "Cultura española",
+        icon: "🍇",
+        title: "Las doce uvas de la suerte en Nochevieja",
+        esInstr: "Lee sobre la tradición más emblemática del 31 de diciembre en España y compárala con las tradiciones de Fin de Año en tu país.",
+        ukInstr: "Прочитай про найвідомішу традицію 31 грудня в Іспанії та порівняй із новорічними традиціями твоєї країни.",
+        cultureCard: {
+          textEs: "En España, la noche del 31 de diciembre se llama «Nochevieja». Justo antes de medianoche, millones de personas siguen por televisión las campanadas del reloj de la Puerta del Sol de Madrid. Con cada una de las doce campanadas hay que comer una uva de la suerte: doce uvas en doce segundos para tener un año lleno de prosperidad. ¡No es nada fácil sin reírse!",
+          textUk: "В Іспанії ніч 31 грудня називається «Nochevieja». Перед самою північчю мільйони людей стежать по телебаченню за боєм годинника на площі Пуерта-дель-Соль у Мадриді. З кожним із дванадцяти ударів потрібно з'їсти одну виноградину на щастя: дванадцять виноградин за дванадцять секунд, щоб рік був успішним. Зробити це й не розсміятися зовсім не просто!",
+          glossary: ["a medianoche = опівночі", "las doce campanadas = дванадцять ударів годинника", "hay que + inf. = потрібно / треба"],
+          promptEs: "¿Qué tradición típica hacéis en tu país a medianoche en Nochevieja para pedir deseos?",
+          promptUk: "Яку типову традицію виконують у твоїй країні опівночі на Новий рік, щоб загадати бажання?"
+        },
+        allowNotes: true,
+        prof: {
+          summary: "Культурна візитівка іспанського Нового року (las 12 uvas, Puerta del Sol) та порівняння традицій загадування бажань.",
+          answer: "Tarea abierta (sin respuesta única).",
+          grammarVocab: "Obligación impersonal 'hay que + infinitivo', marcadores temporales, comparación cultural.",
+          oralFollowUp: "¿Crees que podrías comer 12 uvas en 12 segundos sin atragantarte?",
+          sources: [
+            { label: "Spain.info — Nochevieja en España: las doce uvas", url: "https://www.spain.info/es/descubrir-espana/nochevieja-espana-doce-uvas/" },
+            { label: "RTVE — Historia de las campanadas de Fin de Año", url: "https://www.rtve.es/" }
+          ]
+        }
+      },
+
+      // --- CHAPTER 6: 31 diciembre — ¡Feliz Año Nuevo! ---
+      {
+        day: 31,
+        chapter: 6,
+        type: "¡Gran Reto Final!",
+        icon: "🎆",
+        title: "Brindis por el Año Nuevo",
+        esInstr: "Completa tu reto creativo final: escribe tus 3 propósitos y deseos en español para el nuevo año usando estructuras de nivel A2.",
+        ukInstr: "Виконай фінальний творчий челендж: запиши свої 3 цілі та побажання іспанською на новий рік, використовуючи конструкції рівня A2.",
+        specialType: "finale31",
+        allowNotes: false,
+        prof: {
+          summary: "Фінальне творче завдання 31 грудня: підсумок, бажання та мовна ціль на наступний рік. Запускає фінальний екран святкування.",
+          answer: "Tarea abierta creativa. Після натискання кнопки «¡Hecho!» запускається святкова анімація з конфеті.",
+          grammarVocab: "Expresión de deseos y planes (quiero + inf., voy a + inf., espero + inf., me gustaría + inf.).",
+          oralFollowUp: "¡Brindemos por un año nuevo lleno de español! Comparte uno de tus propósitos con el grupo.",
+          sources: []
+        }
+      }
+    ];
+
+    const CHAPTERS_CONFIG = [
+      { id: 1, range: "1–10 diciembre", title: "¡Hola, diciembre!", gridClass: "" },
+      { id: 2, range: "11–20 diciembre", title: "¡La magia de la Navidad!", gridClass: "" },
+      { id: 3, range: "21–24 diciembre", title: "¡Se acerca la Navidad!", gridClass: "cols-4" },
+      { id: 4, range: "25 diciembre", title: "¡Feliz Navidad!", gridClass: "cols-1" },
+      { id: 5, range: "26–30 diciembre", title: "¡Hasta pronto, diciembre!", gridClass: "" },
+      { id: 6, range: "31 diciembre", title: "¡Feliz Año Nuevo!", gridClass: "cols-1" }
+    ];
+
+    /* ==========================================================================
+       2. DEDICATED LOCALSTORAGE STATE MANAGEMENT (A2 KEYS)
+       ========================================================================== */
+    const PROGRESS_STORAGE_KEY = "calendario_adviento_a2_progress";
+    const NOTES_STORAGE_KEY = "calendario_adviento_a2_notes";
+
+    function loadAppState() {
+      let progressObj = {
+        completedDays: [],
+        teacherPreview: false,
+        simulatedDay: null,
+        postcard: {
+          theme: "theme-burgundy",
+          greetingIdx: 0,
+          message: "",
+          signature: ""
+        },
+        finale: {
+          highlight: "",
+          goal: "",
+          wish: ""
+        }
+      };
+      let notesObj = {};
+
+      try {
+        const rawProg = localStorage.getItem(PROGRESS_STORAGE_KEY);
+        if (rawProg) {
+          const parsed = JSON.parse(rawProg);
+          progressObj = { ...progressObj, ...parsed };
+        }
+        const rawNotes = localStorage.getItem(NOTES_STORAGE_KEY);
+        if (rawNotes) {
+          notesObj = JSON.parse(rawNotes);
+        }
+      } catch (err) {
+        console.warn("Error leyendo localStorage:", err);
+      }
+
+      return { progress: progressObj, notes: notesObj };
+    }
+
+    function persistAppState() {
+      try {
+        localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(appState.progress));
+        localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(appState.notes));
+      } catch (err) {
+        console.warn("Error guardando en localStorage:", err);
+      }
+    }
+
+    let appState = loadAppState();
+    let currentOpenDay = null;
+    let toastTimeout = null;
+
+    function getCurrentDecemberDay() {
+      const sim = appState.progress.simulatedDay;
+      if (sim !== null && sim >= 1 && sim <= 31) {
+        return Number(sim);
+      }
+      const today = new Date();
+      if (today.getMonth() === 11) {
+        return Math.min(31, Math.max(1, today.getDate()));
+      }
+      return 1; // Default outside December so student sees Day 1 ready
+    }
+
+    /* ==========================================================================
+       3. RENDERING CALENDAR DOORS & PROGRESS
+       ========================================================================== */
+    function renderInterface() {
+      updateHeaderAndProgress();
+      renderCalendarChapters();
+      syncTeacherControlsUI();
+    }
+
+    function updateHeaderAndProgress() {
+      const todayNum = getCurrentDecemberDay();
+      const dateSpan = document.getElementById("header-date-label");
+      dateSpan.textContent = appState.progress.simulatedDay
+        ? `${todayNum} de diciembre (fecha simulada)`
+        : `${todayNum} de diciembre`;
+
+      const completedCount = appState.progress.completedDays.length;
+      const percentage = Math.round((completedCount / 31) * 100);
+
+      document.getElementById("progress-label").textContent = `Has completado ${completedCount} de 31 días`;
+      document.getElementById("progress-pct").textContent = `${percentage}%`;
+      document.getElementById("progress-fill").style.width = `${percentage}%`;
+    }
+
+    function getHollyCornerSvg() {
+      return `
+        <svg class="door-ornament-svg" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M58 2C44 6 34 16 30 30C44 26 54 16 58 2Z" fill="#264F40"/>
+          <path d="M58 2C54 18 44 28 30 32C34 18 44 8 58 2Z" fill="#1B3B30"/>
+          <circle cx="32" cy="28" r="3.2" fill="#8A263C"/>
+          <circle cx="38" cy="24" r="2.8" fill="#8A263C"/>
+          <circle cx="36" cy="31" r="2.6" fill="#C89D4C"/>
+        </svg>
+      `;
+    }
+
+    function renderCalendarChapters() {
+      const container = document.getElementById("calendar-container");
+      const todayNum = getCurrentDecemberDay();
+      let markup = "";
+
+      CHAPTERS_CONFIG.forEach(ch => {
+        const chapterDays = ADVENT_A2_DAYS.filter(d => d.chapter === ch.id);
+        markup += `
+          <section class="chapter-section">
+            <div class="chapter-head">
+              <span class="chapter-range">${ch.range}</span>
+              <h2 class="chapter-title">${ch.title}</h2>
+            </div>
+            <div class="doors-grid ${ch.gridClass}">
+        `;
+
+        chapterDays.forEach(item => {
+          const unlocked = appState.progress.teacherPreview || item.day <= todayNum;
+          const isToday = item.day === todayNum;
+          const isDone = appState.progress.completedDays.includes(item.day);
+
+          const classes = ["door-card"];
+          if (!unlocked) classes.push("is-locked");
+          if (isToday && unlocked) classes.push("is-today");
+          if (isDone) classes.push("is-completed");
+          if (item.day === 25) classes.push("feature-25");
+          if (item.day === 31) classes.push("feature-31");
+
+          let statusPill = "";
+          if (isDone) {
+            statusPill = `<span class="status-pill pill-done">✓ ¡Hecho!</span>`;
+          } else if (!unlocked) {
+            statusPill = `<span class="status-pill pill-locked">🔒 ${item.day} dic</span>`;
+          } else if (isToday) {
+            statusPill = `<span class="status-pill pill-today">Hoy</span>`;
+          }
+
+          const cardHeadline = unlocked
+            ? item.title
+            : `Se abre el ${item.day} de diciembre`;
+
+          markup += `
+            <button type="button" class="${classes.join(" ")}" onclick="onDoorSelect(${item.day})">
+              ${getHollyCornerSvg()}
+              <div class="door-top-row">
+                <span class="door-num">${item.day}</span>
+                ${statusPill}
+              </div>
+              <div class="door-mid">
+                <div class="door-title">${cardHeadline}</div>
+              </div>
+              <div class="door-bot-row">
+                <span class="door-tag">${item.type}</span>
+                <span class="door-emoji">${unlocked ? item.icon : "❄️"}</span>
+              </div>
+            </button>
+          `;
+        });
+
+        markup += `</div></section>`;
+      });
+
+      container.innerHTML = markup;
+    }
+
+    function onDoorSelect(dayNum) {
+      const todayNum = getCurrentDecemberDay();
+      const unlocked = appState.progress.teacherPreview || dayNum <= todayNum;
+
+      if (!unlocked) {
+        triggerToast(
+          `Esta ventana está cerrada todavía. ¡Vuelve el ${dayNum} de diciembre!`,
+          `Це віконце ще зачинене. Повертайся ${dayNum} грудня!`
+        );
+        return;
+      }
+
+      openTaskModal(dayNum);
+    }
+
+    function triggerToast(esMsg, ukMsg) {
+      const el = document.getElementById("toast-alert");
+      document.getElementById("toast-es").textContent = esMsg;
+      document.getElementById("toast-uk").textContent = ukMsg;
+      el.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.remove("show");
+      }, 3700);
+    }
+
+    /* ==========================================================================
+       4. TASK MODAL & A2 INTERACTIVE ACTIVITIES
+       ========================================================================== */
+    function openTaskModal(dayNum) {
+      currentOpenDay = dayNum;
+      const item = ADVENT_A2_DAYS.find(d => d.day === dayNum);
+      if (!item) return;
+
+      document.getElementById("modal-day-pill").textContent = `${item.day} de diciembre`;
+      document.getElementById("modal-type-pill").textContent = `${item.icon} ${item.type}`;
+      document.getElementById("modal-title-text").textContent = item.title;
+      document.getElementById("modal-feedback-text").textContent = "";
+
+      const doneBtn = document.getElementById("modal-done-btn");
+      const alreadyDone = appState.progress.completedDays.includes(dayNum);
+
+      if (item.day === 31) {
+        doneBtn.textContent = "¡Completar calendario! 🎆";
+        doneBtn.classList.toggle("is-done", alreadyDone);
+      } else if (alreadyDone) {
+        doneBtn.textContent = "✓ ¡Completado!";
+        doneBtn.classList.add("is-done");
+      } else {
+        doneBtn.textContent = "¡Hecho!";
+        doneBtn.classList.remove("is-done");
+      }
+
+      const bodyContainer = document.getElementById("modal-body-area");
+      bodyContainer.innerHTML = renderTaskContent(item);
+
+      if (item.gameType === "wordOrder") initWordOrderGame(item);
+      if (item.gameType === "matching") initMatcherGame(item);
+      if (item.specialType === "postcard25") refreshPostcardPreview();
+
+      document.getElementById("task-modal").classList.add("open");
+    }
+
+    function renderTaskContent(item) {
+      let html = `
+        <div class="bilingual-box">
+          <div class="bilingual-es"><strong>Español:</strong> ${item.esInstr}</div>
+          <div class="bilingual-uk"><strong>Українською:</strong> ${item.ukInstr}</div>
+        </div>
+      `;
+
+      // 1. Word of the Day Card
+      if (item.wordCard) {
+        html += `
+          <div class="word-showcase">
+            <div class="word-main">${item.wordCard.term}</div>
+            <div class="word-uk-sub">${item.wordCard.ukMeaning}</div>
+            <div class="word-nuance">${item.wordCard.explanation}</div>
+            <div class="context-quote">
+              <div><strong>En contexto:</strong> «${item.wordCard.exampleEs}»</div>
+              <div style="font-size:0.88rem; color:var(--ink-muted); margin-top:4px;">${item.wordCard.exampleUk}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 2. Cultura Española / Hispana Card
+      if (item.cultureCard) {
+        const glossaryChips = item.cultureCard.glossary
+          .map(g => `<span class="scaffold-chip">${g}</span>`)
+          .join("");
+        html += `
+          <div class="paper-card">
+            <p style="font-size:1rem; color:var(--ink); margin-bottom:10px;">${item.cultureCard.textEs}</p>
+            <p style="font-size:0.9rem; color:var(--ink-muted); padding-top:10px; border-top:1px dashed #D3C6B0;">${item.cultureCard.textUk}</p>
+            <div style="margin-top:12px;">
+              <div style="font-size:0.8rem; font-weight:700; color:var(--pine-mid); margin-bottom:6px;">Léxico útil:</div>
+              <div class="chip-list">${glossaryChips}</div>
+            </div>
+          </div>
+          <div class="scaffold-box">
+            <div class="scaffold-title">💬 Tu turno para reflexionar:</div>
+            <div style="font-weight:700; color:var(--burgundy);">${item.cultureCard.promptEs}</div>
+            <div style="font-size:0.88rem; color:var(--ink-muted);">${item.cultureCard.promptUk}</div>
+          </div>
+        `;
+      }
+
+      // 3. Reading Comprehension (Day 27)
+      if (item.gameType === "readingQuiz") {
+        html += `
+          <div class="paper-card">
+            <p style="font-family:var(--font-serif); font-size:1.03rem; color:var(--ink); margin-bottom:10px;">${item.readingTextEs}</p>
+            <p style="font-size:0.88rem; color:var(--ink-muted); padding-top:8px; border-top:1px dashed #D3C6B0;">${item.readingTextUk}</p>
+          </div>
+        `;
+      }
+
+      // 4. Quiz / Riddle / Reading Questions (Days 8, 22, 27)
+      if (item.gameType === "quiz" || item.gameType === "readingQuiz") {
+        html += `<div class="game-stack">`;
+        item.questions.forEach((q, qIndex) => {
+          const btns = q.options
+            .map((opt, optIdx) => `<button type="button" class="choice-btn" onclick="evaluateChoice(this, ${qIndex}, ${optIdx}, ${q.correct})">${opt}</button>`)
+            .join("");
+          html += `
+            <div class="game-card" id="quiz-card-${qIndex}">
+              <div class="game-q-text">${q.prompt}</div>
+              <div class="choice-row">${btns}</div>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      // 5. Sentence Word-Order Builder (Day 3)
+      if (item.gameType === "wordOrder") {
+        html += `<div class="game-stack" id="word-order-root"></div>`;
+      }
+
+      // 6. Spot-the-Error Game (Day 12)
+      if (item.gameType === "spotError") {
+        html += `<div class="game-stack">`;
+        item.items.forEach((entry, idx) => {
+          const tokenBtns = entry.tokens
+            .map((tok, tIdx) => `<button type="button" class="err-token-btn" id="err-tok-${idx}-${tIdx}" onclick="checkErrorToken(${idx}, ${tIdx}, ${entry.errorIdx})">${tok}</button>`)
+            .join("");
+          html += `
+            <div class="game-card" id="err-card-${idx}">
+              <div style="font-size:0.85rem; font-weight:700; color:var(--ink-muted);">Frase ${idx + 1} (haz clic en la palabra incorrecta):</div>
+              <div class="error-sentence-wrap">${tokenBtns}</div>
+              <div class="correction-note" id="err-note-${idx}" style="display:none;">${entry.correction}</div>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      // 7. Expression Matcher (Day 17)
+      if (item.gameType === "matching") {
+        html += `<div id="matcher-root"></div>`;
+      }
+
+      // 8. Fortune Cookie Surprise (Day 10)
+      if (item.surpriseType === "fortune") {
+        html += `
+          <div class="paper-card" style="text-align:center;">
+            <div style="font-size:3rem; margin-bottom:10px;">🥠</div>
+            <button type="button" class="action-done-btn" style="margin:0 auto 14px;" onclick="openFortuneCookie()">Romper la galleta de la suerte</button>
+            <div id="fortune-output" style="display:none; padding:15px; background:var(--white); border-radius:12px; border:1.5px solid var(--gold);"></div>
+          </div>
+        `;
+      }
+
+      // 9. Holiday Joke / Meme Card (Day 20)
+      if (item.surpriseType === "joke") {
+        html += `
+          <div class="paper-card">
+            <div style="font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--gold); margin-bottom:6px;">${item.jokeCard.titleEs}</div>
+            <div style="font-size:1.04rem; font-weight:700; color:var(--burgundy); margin-bottom:8px;">${item.jokeCard.qEs}</div>
+            <div style="font-size:1.04rem; font-weight:700; color:var(--pine-mid); margin-bottom:10px;">${item.jokeCard.aEs}</div>
+            <div style="font-size:0.88rem; color:var(--ink-muted); padding-top:8px; border-top:1px dashed #D3C6B0;">${item.jokeCard.ukTrans}</div>
+            <div style="margin-top:10px; font-size:0.84rem; color:var(--pine-mid); font-weight:600;">💡 ${item.jokeCard.vocabTip}</div>
+          </div>
+        `;
+      }
+
+      // 10. Day 25 Postcard Studio
+      if (item.specialType === "postcard25") {
+        const greetOptions = item.greetings
+          .map((g, i) => `<option value="${i}" ${appState.progress.postcard.greetingIdx == i ? "selected" : ""}>${g}</option>`)
+          .join("");
+        const curTheme = appState.progress.postcard.theme || "theme-burgundy";
+        html += `
+          <div class="paper-card">
+            <div class="studio-controls">
+              <div class="field-block">
+                <label for="pc-theme-sel">1. Estilo de tarjeta:</label>
+                <select id="pc-theme-sel" onchange="refreshPostcardPreview()">
+                  <option value="theme-burgundy" ${curTheme === "theme-burgundy" ? "selected" : ""}>Burdeos Real y Oro</option>
+                  <option value="theme-pine" ${curTheme === "theme-pine" ? "selected" : ""}>Bosque Invernal</option>
+                  <option value="theme-gold" ${curTheme === "theme-gold" ? "selected" : ""}>Pergamino Festivo</option>
+                </select>
+              </div>
+              <div class="field-block">
+                <label for="pc-greet-sel">2. Saludo navideño:</label>
+                <select id="pc-greet-sel" onchange="refreshPostcardPreview()">
+                  ${greetOptions}
+                </select>
+              </div>
+            </div>
+            <div class="studio-controls">
+              <div class="field-block">
+                <label for="pc-msg-inp">3. Tu dedicatoria corta (opcional):</label>
+                <input type="text" id="pc-msg-inp" placeholder="Ej. Espero que disfrutes mucho estos días..." value="${safeHtml(appState.progress.postcard.message)}" oninput="refreshPostcardPreview()" />
+              </div>
+              <div class="field-block">
+                <label for="pc-sign-inp">4. Para / De:</label>
+                <input type="text" id="pc-sign-inp" placeholder="Ej. Para mi clase de español, con cariño" value="${safeHtml(appState.progress.postcard.signature)}" oninput="refreshPostcardPreview()" />
+              </div>
+            </div>
+
+            <div class="postcard-canvas-card ${curTheme}" id="pc-live-card">
+              <div class="pc-top-ornament">✦ 🎄 ✦</div>
+              <div class="pc-greeting-title" id="pc-live-greeting"></div>
+              <div class="pc-personal-msg" id="pc-live-msg"></div>
+              <div class="pc-sign" id="pc-live-sign"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 11. Day 31 Grand Finale Form
+      if (item.specialType === "finale31") {
+        html += `
+          <div class="paper-card">
+            <div class="game-stack">
+              <div class="field-block">
+                <label for="fin-highlight">1. Un momento especial que he vivido este año (Особливий момент цього року):</label>
+                <input type="text" id="fin-highlight" placeholder="Ej. Este año he viajado a... / He conocido a..." value="${safeHtml(appState.progress.finale.highlight)}" oninput="saveFinaleFields()" />
+              </div>
+              <div class="field-block">
+                <label for="fin-goal">2. Un propósito o algo nuevo que quiero aprender (Ціль або щось нове, чого хочу навчитися):</label>
+                <input type="text" id="fin-goal" placeholder="Ej. Quiero seguir mejorando mi español y leer un libro..." value="${safeHtml(appState.progress.finale.goal)}" oninput="saveFinaleFields()" />
+              </div>
+              <div class="field-block">
+                <label for="fin-wish">3. Un deseo personal para el próximo año (Особисте побажання на новий рік):</label>
+                <input type="text" id="fin-wish" placeholder="Ej. Espero tener mucha salud, paz y tiempo libre..." value="${safeHtml(appState.progress.finale.wish)}" oninput="saveFinaleFields()" />
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // A2 Vocabulary / Grammar Scaffolding Chips
+      if (item.scaffold && item.scaffold.length > 0) {
+        const chipsHtml = item.scaffold.map(s => `<span class="scaffold-chip">${s}</span>`).join("");
+        html += `
+          <div class="scaffold-box">
+            <div class="scaffold-title">💡 Expresiones y estructuras útiles (Nivel A2):</div>
+            <div class="chip-list">${chipsHtml}</div>
+          </div>
+        `;
+      }
+
+      // Student Personal Notes
+      if (item.allowNotes) {
+        const existingNote = appState.notes[item.day] || "";
+        html += `
+          <div class="note-field-group">
+            <label class="note-field-label" for="student-note-box">✍️ Tu respuesta escrita o notas personales (нотатки для себе):</label>
+            <textarea id="student-note-box" class="note-textarea" placeholder="Escribe aquí tus frases en español..." oninput="updateStudentNote(${item.day}, this.value)">${safeHtml(existingNote)}</textarea>
+          </div>
+        `;
+      }
+
+      return html;
+    }
+
+    function safeHtml(txt) {
+      if (!txt) return "";
+      return txt
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateStudentNote(dayNum, value) {
+      appState.notes[dayNum] = value;
+      persistAppState();
+    }
+
+    /* --- Quiz Choice Handler --- */
+    function evaluateChoice(btn, qIndex, selectedIdx, correctIdx) {
+      const card = document.getElementById(`quiz-card-${qIndex}`);
+      const buttons = card.querySelectorAll(".choice-btn");
+
+      if (selectedIdx === correctIdx) {
+        buttons.forEach(b => (b.disabled = true));
+        btn.classList.add("btn-correct");
+        card.classList.add("is-solved");
+        document.getElementById("modal-feedback-text").textContent = "¡Muy bien! Respuesta correcta ✨";
+      } else {
+        btn.classList.add("btn-wrong");
+        btn.disabled = true;
+        document.getElementById("modal-feedback-text").textContent = "Casi... ¡Inténtalo otra vez!";
+      }
+    }
+
+    /* --- Word-Order Builder (Day 3) --- */
+    let wordOrderSession = [];
+
+    function initWordOrderGame(item) {
+      const root = document.getElementById("word-order-root");
+      const shuffleMaps = [
+        [2, 0, 4, 1, 3],
+        [3, 1, 0, 2],
+        [2, 0, 1],
+        [1, 3, 0, 2]
+      ];
+
+      wordOrderSession = item.sentences.map((s, idx) => {
+        const order = shuffleMaps[idx] || s.words.map((_, i) => i);
+        return {
+          targetSentence: s.words.join(" "),
+          shuffledWords: order.map(i => s.words[i]),
+          pickedIndices: [],
+          solved: false
+        };
+      });
+
+      root.innerHTML = wordOrderSession
+        .map((st, sIdx) => {
+          const bankBtns = st.shuffledWords
+            .map((w, wIdx) => `<button type="button" class="word-token" id="wo-tok-${sIdx}-${wIdx}" onclick="pickWordToken(${sIdx}, ${wIdx})">${w}</button>`)
+            .join("");
+          return `
+            <div class="game-card" id="wo-card-${sIdx}">
+              <div class="game-q-text">${item.sentences[sIdx].hint}</div>
+              <div class="word-bank">${bankBtns}</div>
+              <div class="tray-controls">
+                <div class="sentence-tray" id="wo-tray-${sIdx}"></div>
+                <button type="button" class="mini-clear-btn" onclick="clearWordOrder(${sIdx})">Borrar</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function pickWordToken(sIdx, wIdx) {
+      const st = wordOrderSession[sIdx];
+      if (st.solved || st.pickedIndices.includes(wIdx)) return;
+
+      st.pickedIndices.push(wIdx);
+      document.getElementById(`wo-tok-${sIdx}-${wIdx}`).disabled = true;
+
+      const built = st.pickedIndices.map(i => st.shuffledWords[i]).join(" ");
+      document.getElementById(`wo-tray-${sIdx}`).textContent = built;
+
+      if (st.pickedIndices.length === st.shuffledWords.length) {
+        if (built === st.targetSentence) {
+          st.solved = true;
+          document.getElementById(`wo-card-${sIdx}`).classList.add("is-solved");
+          document.getElementById("modal-feedback-text").textContent = "¡Muy bien! Frase perfecta 🎉";
+        } else {
+          document.getElementById("modal-feedback-text").textContent = "El orden no es exacto. Pulsa «Borrar» y prueba de nuevo.";
+        }
+      }
+    }
+
+    function clearWordOrder(sIdx) {
+      const st = wordOrderSession[sIdx];
+      if (st.solved) return;
+      st.pickedIndices = [];
+      document.getElementById(`wo-tray-${sIdx}`).textContent = "";
+      st.shuffledWords.forEach((_, wIdx) => {
+        document.getElementById(`wo-tok-${sIdx}-${wIdx}`).disabled = false;
+      });
+    }
+
+    /* --- Spot-the-Error Handler (Day 12) --- */
+    function checkErrorToken(itemIdx, tokenIdx, errorIdx) {
+      const card = document.getElementById(`err-card-${itemIdx}`);
+      if (card.classList.contains("is-solved")) return;
+
+      const btn = document.getElementById(`err-tok-${itemIdx}-${tokenIdx}`);
+      if (tokenIdx === errorIdx) {
+        btn.classList.add("token-fixed");
+        card.classList.add("is-solved");
+        document.getElementById(`err-note-${itemIdx}`).style.display = "block";
+        card.querySelectorAll(".err-token-btn").forEach(b => (b.disabled = true));
+        document.getElementById("modal-feedback-text").textContent = "¡Exacto! Has encontrado el error ✨";
+      } else {
+        btn.classList.add("token-shake");
+        btn.disabled = true;
+        document.getElementById("modal-feedback-text").textContent = "Esa palabra es correcta. Busca otra.";
+      }
+    }
+
+    /* --- Expression Matcher (Day 17) --- */
+    let activeLeftSelection = null;
+    let completedMatches = [];
+
+    function initMatcherGame(item) {
+      activeLeftSelection = null;
+      completedMatches = [];
+      const root = document.getElementById("matcher-root");
+      const rightPermutation = [3, 0, 4, 1, 2];
+
+      const leftBtns = item.pairs
+        .map((p, idx) => `<button type="button" class="matcher-item-btn" id="match-l-${idx}" onclick="chooseMatchLeft(${idx})">${p.left}</button>`)
+        .join("");
+
+      const rightBtns = rightPermutation
+        .map(origIdx => `<button type="button" class="matcher-item-btn" id="match-r-${origIdx}" onclick="chooseMatchRight(${origIdx})">${item.pairs[origIdx].right}</button>`)
+        .join("");
+
+      root.innerHTML = `
+        <div class="matcher-columns">
+          <div class="matcher-col">${leftBtns}</div>
+          <div class="matcher-col">${rightBtns}</div>
+        </div>
+      `;
+    }
+
+    function chooseMatchLeft(idx) {
+      if (completedMatches.includes(idx)) return;
+      document.querySelectorAll("[id^='match-l-']").forEach(b => b.classList.remove("is-selected"));
+      activeLeftSelection = idx;
+      document.getElementById(`match-l-${idx}`).classList.add("is-selected");
+    }
+
+    function chooseMatchRight(origIdx) {
+      if (activeLeftSelection === null || completedMatches.includes(origIdx)) return;
+
+      if (activeLeftSelection === origIdx) {
+        completedMatches.push(origIdx);
+        const lBtn = document.getElementById(`match-l-${origIdx}`);
+        const rBtn = document.getElementById(`match-r-${origIdx}`);
+        lBtn.classList.remove("is-selected");
+        lBtn.classList.add("is-matched");
+        rBtn.classList.add("is-matched");
+        activeLeftSelection = null;
+        document.getElementById("modal-feedback-text").textContent = "¡Muy bien! Pareja conectada ✨";
+      } else {
+        document.getElementById("modal-feedback-text").textContent = "No coincide con esa expresión. Inténtalo de nuevo.";
+      }
+    }
+
+    /* --- Fortune Cookie (Day 10) --- */
+    function openFortuneCookie() {
+      const item = ADVENT_A2_DAYS.find(d => d.day === 10);
+      const chosen = item.fortunes[Math.floor(Math.random() * item.fortunes.length)];
+      const box = document.getElementById("fortune-output");
+      box.style.display = "block";
+      box.innerHTML = `
+        <div style="font-weight:700; color:var(--burgundy); font-size:1.05rem; margin-bottom:6px;">${chosen.es}</div>
+        <div style="font-size:0.9rem; color:var(--ink-muted);">${chosen.uk}</div>
+      `;
+      document.getElementById("modal-feedback-text").textContent = "¡Lo has conseguido! 🌟";
+    }
+
+    /* --- Postcard Live Preview (Day 25) --- */
+    function refreshPostcardPreview() {
+      const item = ADVENT_A2_DAYS.find(d => d.day === 25);
+      const themeSel = document.getElementById("pc-theme-sel");
+      const greetSel = document.getElementById("pc-greet-sel");
+      const msgInp = document.getElementById("pc-msg-inp");
+      const signInp = document.getElementById("pc-sign-inp");
+      if (!themeSel || !greetSel) return;
+
+      appState.progress.postcard.theme = themeSel.value;
+      appState.progress.postcard.greetingIdx = Number(greetSel.value);
+      appState.progress.postcard.message = msgInp.value;
+      appState.progress.postcard.signature = signInp.value;
+      persistAppState();
+
+      const liveCard = document.getElementById("pc-live-card");
+      liveCard.className = `postcard-canvas-card ${themeSel.value}`;
+
+      document.getElementById("pc-live-greeting").textContent = item.greetings[Number(greetSel.value)];
+      document.getElementById("pc-live-msg").textContent = msgInp.value.trim()
+        ? msgInp.value.trim()
+        : "Que la magia de estas fiestas llene tu hogar de alegría y buenos momentos.";
+      document.getElementById("pc-live-sign").textContent = signInp.value.trim()
+        ? `— ${signInp.value.trim()} —`
+        : "— 25 de diciembre • ¡Feliz Navidad! —";
+    }
+
+    /* --- Finale Inputs (Day 31) --- */
+    function saveFinaleFields() {
+      appState.progress.finale.highlight = document.getElementById("fin-highlight").value;
+      appState.progress.finale.goal = document.getElementById("fin-goal").value;
+      appState.progress.finale.wish = document.getElementById("fin-wish").value;
+      persistAppState();
+    }
+
+    /* --- Complete Active Day --- */
+    function completeActiveDay() {
+      if (!currentOpenDay) return;
+
+      if (!appState.progress.completedDays.includes(currentOpenDay)) {
+        appState.progress.completedDays.push(currentOpenDay);
+        persistAppState();
+      }
+
+      renderInterface();
+
+      if (currentOpenDay === 31) {
+        closeModal("task-modal");
+        showGrandFinale();
+        return;
+      }
+
+      document.getElementById("modal-feedback-text").textContent = "¡Muy bien! ¡Lo has conseguido!";
+      setTimeout(() => {
+        closeModal("task-modal");
+        triggerToast(
+          `¡Muy bien! Has completado el día ${currentOpenDay}.`,
+          `Чудово! Завдання ${currentOpenDay} грудня виконано.`
+        );
+      }, 620);
+    }
+
+    /* ==========================================================================
+       5. GRAND FINALE OVERLAY (DAY 31)
+       ========================================================================== */
+    function showGrandFinale() {
+      const recapBox = document.getElementById("finale-recap-box");
+      const h = appState.progress.finale.highlight.trim() || "He disfrutado aprendiendo español paso a paso.";
+      const g = appState.progress.finale.goal.trim() || "Seguir practicando español con ilusión.";
+      const w = appState.progress.finale.wish.trim() || "¡Mucha salud, paz y alegría!";
+
+      recapBox.innerHTML = `
+        <div style="margin-bottom:8px;"><strong>✨ Un momento especial del año:</strong> ${safeHtml(h)}</div>
+        <div style="margin-bottom:8px;"><strong>📚 Mi propósito para el nuevo año:</strong> ${safeHtml(g)}</div>
+        <div><strong>🥂 Mi deseo personal:</strong> ${safeHtml(w)}</div>
+      `;
+
+      document.getElementById("finale-screen").classList.add("open");
+      launchConfettiCelebration();
+    }
+
+    function closeFinaleScreen() {
+      document.getElementById("finale-screen").classList.remove("open");
+    }
+
+    /* ==========================================================================
+       6. ZONA DEL PROFESOR (TEACHER MODE & PEDAGOGICAL GUIDE)
+       ========================================================================== */
+    function openProfessorModal() {
+      fillSimulatorDropdown();
+      syncTeacherControlsUI();
+      renderProfessorGuide();
+      document.getElementById("prof-modal").classList.add("open");
+    }
+
+    function fillSimulatorDropdown() {
+      const select = document.getElementById("sim-day-dropdown");
+      const activeDay = getCurrentDecemberDay();
+      let html = `<option value="auto" ${appState.progress.simulatedDay === null ? "selected" : ""}>Fecha automática (${activeDay} de diciembre)</option>`;
+      for (let d = 1; d <= 31; d++) {
+        html += `<option value="${d}" ${Number(appState.progress.simulatedDay) === d ? "selected" : ""}>Simular fecha: ${d} de diciembre</option>`;
+      }
+      select.innerHTML = html;
+    }
+
+    function setSimulatedDay(val) {
+      appState.progress.simulatedDay = val === "auto" ? null : Number(val);
+      persistAppState();
+      renderInterface();
+    }
+
+    function toggleTeacherPreview() {
+      appState.progress.teacherPreview = !appState.progress.teacherPreview;
+      persistAppState();
+      renderInterface();
+    }
+
+    function syncTeacherControlsUI() {
+      const strip = document.getElementById("teacher-strip");
+      const btn = document.getElementById("prof-toggle-btn");
+      if (appState.progress.teacherPreview) {
+        strip.classList.add("visible");
+        if (btn) {
+          btn.classList.add("is-on");
+          btn.textContent = "Modo Vista Previa: ACTIVADO ✓";
+        }
+      } else {
+        strip.classList.remove("visible");
+        if (btn) {
+          btn.classList.remove("is-on");
+          btn.textContent = "Modo Vista Previa: Desactivado";
+        }
+      }
+    }
+
+    function resetStudentData(btn) {
+      if (btn.dataset.armed !== "true") {
+        btn.dataset.armed = "true";
+        btn.textContent = "¿Confirmar? Haz clic otra vez";
+        setTimeout(() => {
+          btn.dataset.armed = "false";
+          btn.textContent = "Reiniciar progreso del alumno";
+        }, 3500);
+        return;
+      }
+
+      appState.progress.completedDays = [];
+      appState.progress.postcard = { theme: "theme-burgundy", greetingIdx: 0, message: "", signature: "" };
+      appState.progress.finale = { highlight: "", goal: "", wish: "" };
+      appState.notes = {};
+      persistAppState();
+      renderInterface();
+
+      btn.dataset.armed = "false";
+      btn.textContent = "✓ Progreso reiniciado";
+      setTimeout(() => {
+        btn.textContent = "Reiniciar progreso del alumno";
+      }, 2200);
+    }
+
+    function renderProfessorGuide() {
+      const container = document.getElementById("prof-guide-list");
+      const q = (document.getElementById("prof-filter-input")?.value || "").toLowerCase().trim();
+
+      const matches = ADVENT_A2_DAYS.filter(item => {
+        if (!q) return true;
+        return (
+          String(item.day) === q ||
+          `${item.day} de diciembre`.includes(q) ||
+          item.title.toLowerCase().includes(q) ||
+          item.type.toLowerCase().includes(q) ||
+          item.prof.summary.toLowerCase().includes(q) ||
+          item.prof.grammarVocab.toLowerCase().includes(q)
+        );
+      });
+
+      container.innerHTML = matches
+        .map(item => {
+          let sourcesMarkup = "";
+          if (item.prof.sources && item.prof.sources.length > 0) {
+            const links = item.prof.sources
+              .map(s => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="prof-link">${s.label}</a>`)
+              .join(" • ");
+            sourcesMarkup = `<div class="prof-row"><strong>📚 Fuentes verificadas:</strong> ${links}</div>`;
+          }
+
+          return `
+            <article class="prof-entry-card">
+              <div class="prof-entry-top">
+                <div class="prof-entry-heading">Día ${item.day} (${item.day} de diciembre) — ${item.title} [${item.type}]</div>
+                <button type="button" class="prof-open-door-btn" onclick="openDoorFromGuide(${item.day})">Abrir ventana</button>
+              </div>
+              <div class="prof-row"><strong>🎯 Actividad del alumno:</strong> ${item.prof.summary}</div>
+              <div class="prof-row"><strong>✅ Respuestas / Claves:</strong> ${item.prof.answer}</div>
+              <div class="prof-row"><strong>📐 Gramática y léxico A2:</strong> ${item.prof.grammarVocab}</div>
+              <div class="prof-row"><strong>🗣️ Pregunta de ampliación para clase:</strong> <em>${item.prof.oralFollowUp}</em></div>
+              ${sourcesMarkup}
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function openDoorFromGuide(dayNum) {
+      closeModal("prof-modal");
+      openTaskModal(dayNum);
+    }
+
+    /* ==========================================================================
+       7. MODAL & KEYBOARD CONTROLS
+       ========================================================================== */
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove("open");
+    }
+
+    function handleOverlayClick(e, modalId) {
+      if (e.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeModal("task-modal");
+        closeModal("prof-modal");
+        closeFinaleScreen();
+      }
+    });
+
+    /* ==========================================================================
+       8. CANVAS SNOWFALL & CONFETTI PARTICLE ENGINE
+       ========================================================================== */
+    const canvas = document.getElementById("festive-canvas");
+    const ctx = canvas.getContext("2d");
+    let snowParticles = [];
+    let confettiParticles = [];
+
+    function fitCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function setupSnowfall() {
+      fitCanvas();
+      snowParticles = [];
+      const total = Math.min(68, Math.floor(window.innerWidth / 20));
+      for (let i = 0; i < total; i++) {
+        snowParticles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 2.5 + 1,
+          vy: Math.random() * 0.65 + 0.28,
+          vx: Math.random() * 0.4 - 0.2,
+          alpha: Math.random() * 0.52 + 0.22
+        });
+      }
+    }
+
+    function launchConfettiCelebration() {
+      const palette = ["#E5C170", "#C89D4C", "#8A263C", "#FAF5EB", "#216644", "#FFD54F"];
+      confettiParticles = [];
+      for (let i = 0; i < 180; i++) {
+        confettiParticles.push({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 260,
+          y: canvas.height / 2 + (Math.random() - 0.5) * 140,
+          vx: (Math.random() - 0.5) * 15,
+          vy: (Math.random() - 0.78) * 16,
+          size: Math.random() * 8 + 4,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          angle: Math.random() * 360,
+          spin: (Math.random() - 0.5) * 11
+        });
+      }
+    }
+
+    function runCanvasLoop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Ambient Snow
+      for (let s of snowParticles) {
+        s.y += s.vy;
+        s.x += s.vx;
+        if (s.y > canvas.height) {
+          s.y = -6;
+          s.x = Math.random() * canvas.width;
+        }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 250, 240, ${s.alpha})`;
+        ctx.fill();
+      }
+
+      // Confetti Burst
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const p = confettiParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28;
+        p.vx *= 0.99;
+        p.angle += p.spin;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.angle * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.58);
+        ctx.restore();
+
+        if (p.y > canvas.height + 30) {
+          confettiParticles.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(runCanvasLoop);
+    }
+
+    window.addEventListener("resize", fitCanvas);
+
+    window.onload = function () {
+      setupSnowfall();
+      runCanvasLoop();
+      renderInterface();
+    };
+  </script>
+</body>
+</html>
