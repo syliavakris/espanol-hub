@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Español Hub — Plataforma Interactiva por Niveles</title>
+  <meta name="theme-color" content="#143326" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Español Hub" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.svg" />
+
+  <!-- =====================================================================
+       ONESIGNAL WEB PUSH SDK (Розкоментуйте після реєстрації на OneSignal.com
+       та вставте ваш APP_ID)
+       ===================================================================== -->
+  <!--
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({
+        appId: "ВСТАВТЕ_ВАШ_ONESIGNAL_APP_ID",
+        serviceWorkerParam: { scope: "./" },
+        serviceWorkerPath: "OneSignalSDKWorker.js"
+      });
+    });
+  </script>
+  -->
+
+  <style>
+    :root {
+      --green-dark: #143326;
+      --green-mid: #1d4735;
+      --burgundy: #721826;
+      --burgundy-light: #8f2233;
+      --cream: #faf5ea;
+      --cream-dark: #efe6d3;
+      --gold: #c89d46;
+      --gold-light: #e5c375;
+      --text-main: #1f2421;
+      --text-muted: #5a635e;
+      --white: #ffffff;
+      --shadow-sm: 0 4px 12px rgba(20, 51, 38, 0.08);
+      --shadow-md: 0 10px 28px rgba(20, 51, 38, 0.14);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--cream);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--green-dark) 0%, #0e241b 100%);
+      color: var(--cream);
+      padding: 20px 20px 28px;
+      border-bottom: 3px solid var(--gold);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--burgundy);
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: bold;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      color: var(--cream);
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--gold-light);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--green-dark);
+    }
+
+    .btn-outline {
+      background: rgba(250, 245, 234, 0.1);
+      color: var(--cream);
+      border: 1px solid rgba(200, 157, 70, 0.45);
+    }
+
+    .btn-burgundy {
+      background: var(--burgundy);
+      color: var(--cream);
+    }
+
+    .btn-green {
+      background: var(--green-dark);
+      color: var(--cream);
+    }
+
+    /* Student Identity Banner */
+    .student-bar {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(200, 157, 70, 0.35);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .student-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .status-dot.local {
+      background: var(--gold-light);
+      box-shadow: 0 0 8px var(--gold-light);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 20px 60px;
+      flex: 1;
+    }
+
+    /* Action Strip (PWA Install + Push + Calendar Reminder) */
+    .quick-tools {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .tool-card {
+      background: var(--white);
+      border: 1px solid var(--cream-dark);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tool-card h3 {
+      font-size: 0.92rem;
+      color: var(--green-dark);
+      margin-bottom: 2px;
+    }
+
+    .tool-card p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Level Tabs */
+    .section-title {
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--green-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .level-tabs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+    }
+
+    .level-tab {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 2px solid var(--green-dark);
+      background: var(--white);
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .level-tab.active {
+      background: var(--green-dark);
+      color: var(--gold-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Topic & Subtopic Filters */
+    .filters-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      border: 1px solid var(--cream-dark);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-row + .filter-row {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--cream-dark);
+    }
+
+    .filter-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-right: 6px;
+    }
+
+    .chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid #d5cbb8;
+      background: var(--cream);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--burgundy);
+      color: var(--white);
+      border-color: var(--burgundy);
+    }
+
+    /* Materials Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .material-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--cream-dark);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .material-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-top {
+      padding: 16px 18px 12px;
+      background: linear-gradient(135deg, rgba(20,51,38,0.05), rgba(200,157,70,0.08));
+      border-bottom: 1px solid var(--cream-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .badge-level {
+      background: var(--green-dark);
+      color: var(--gold-light);
+    }
+
+    .badge-topic {
+      background: var(--cream-dark);
+      color: var(--burgundy);
+    }
+
+    .card-icon {
+      font-size: 1.7rem;
+      line-height: 1;
+    }
+
+    .card-body {
+      padding: 16px 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-subtopic {
+      font-size: 0.78rem;
+      color: var(--burgundy);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-family: Georgia, serif;
+      font-size: 1.12rem;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .progress-mini {
+      margin-bottom: 14px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--green-dark);
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--cream-dark);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green-dark), var(--gold));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .card-footer {
+      display: flex;
+      gap: 8px;
+    }
+
+    .card-footer .btn {
+      flex: 1;
+      justify-content: center;
+    }
+
+    /* Fullscreen Viewer Modal for HTML Materials */
+    .viewer-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--green-dark);
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+    }
+
+    .viewer-overlay.open {
+      display: flex;
+    }
+
+    .viewer-bar {
+      background: var(--green-dark);
+      color: var(--cream);
+      padding: 10px 16px;
+      border-bottom: 2px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .viewer-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .viewer-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: var(--cream);
+    }
+
+    /* Generic Modal (Student Login / Cloud Sync / Teacher View / iOS Help) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 36, 27, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 1100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--cream);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--cream-dark);
+    }
+
+    .modal-header h2 {
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--green-dark);
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--green-dark);
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbbda4;
+      background: var(--white);
+      font-size: 0.92rem;
+    }
+
+    .note-box {
+      background: var(--white);
+      border-left: 4px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .student-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      background: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .student-table th, .student-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--cream-dark);
+      text-align: left;
+    }
+
+    .student-table th {
+      background: var(--green-dark);
+      color: var(--cream);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--green-dark);
+      color: var(--cream);
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      box-shadow: var(--shadow-md);
+      z-index: 1500;
+      transition: transform 0.25s ease;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--cream-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="top-bar">
+        <div class="brand">
+          <div class="brand-badge">Ñ</div>
+          <div>
+            <h1>Español Hub</h1>
+            <p>Plataforma interactiva · Niveles A1, A2, B1</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-gold" id="installPwaBtn" style="display:none;">📲 Встановити додаток</button>
+          <button class="btn btn-outline" id="iosHelpBtn">📱 Як встановити на iPhone</button>
+          <button class="btn btn-outline" id="teacherPanelBtn">🎓 Прогрес групи</button>
+        </div>
+      </div>
+
+      <div class="student-bar">
+        <div class="student-info">
+          <span class="status-dot local" id="syncDot"></span>
+          <span id="studentStatusText">Гість (прогрес зберігається на цьому пристрої)</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-gold" id="openProfileBtn">👤 Профіль учня / Код</button>
+          <button class="btn btn-outline" id="exportProgressBtn">📤 Експорт відповідей</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Quick Tools: Notifications & Calendar -->
+    <div class="quick-tools">
+      <div class="tool-card">
+        <div>
+          <h3>🔔 Push-сповіщення</h3>
+          <p>Щоденні нагадування про нові віконечка календаря</p>
+        </div>
+        <button class="btn btn-burgundy" id="enablePushBtn">Увімкнути</button>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <h3>📅 Нагадування в телефон</h3>
+          <p>Додати щоденну подію на 18:00 у календар (iOS / Android)</p>
+        </div>
+        <button class="btn btn-green" id="downloadIcsBtn">Додати (.ics)</button>
+      </div>
+    </div>
+
+    <!-- Level Selector -->
+    <div class="section-title">
+      <span>1. Обери рівень іспанської (Nivel)</span>
+    </div>
+    <div class="level-tabs" id="levelTabs"></div>
+
+    <!-- Topic & Subtopic Filters -->
+    <div class="filters-box">
+      <div class="filter-row" id="topicChips"></div>
+      <div class="filter-row" id="subtopicChips"></div>
+    </div>
+
+    <!-- Materials Grid -->
+    <div class="section-title">
+      <span>2. Інтерактивні матеріали</span>
+      <span id="materialsCount" style="font-size:0.85rem; color:var(--text-muted); font-family:sans-serif;"></span>
+    </div>
+    <div class="cards-grid" id="cardsGrid"></div>
+  </main>
+
+  <footer>
+    Español Hub · Навчальна PWA-платформа · Працює онлайн та офлайн
+  </footer>
+
+  <!-- Fullscreen Viewer for HTML Materials -->
+  <div class="viewer-overlay" id="viewerOverlay">
+    <div class="viewer-bar">
+      <button class="btn btn-outline" id="closeViewerBtn">← До каталогу</button>
+      <div class="viewer-title" id="viewerTitle">Material</div>
+      <a class="btn btn-gold" id="openExternalBtn" href="#" target="_blank" rel="noopener">↗ На весь екран</a>
+    </div>
+    <iframe class="viewer-frame" id="viewerFrame" title="Material interactivo"></iframe>
+  </div>
+
+  <!-- Modal: Student Profile & Optional Cloud Sync -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>👤 Профіль учня та синхронізація</h2>
+        <button class="close-btn" data-close="profileModal">&times;</button>
+      </div>
+      <div class="note-box">
+        Усі відповіді та відкриті дні автоматично зберігаються у пам'яті вашого браузера. Вкажіть ім'я та персональний код учня (видає викладач), щоб прив'язати прогрес до вашого профілю та синхронізувати його з хмарою.
+      </div>
+      <div class="form-group">
+        <label for="studentNameInput">Ім'я та прізвище учня</label>
+        <input type="text" id="studentNameInput" placeholder="Наприклад: Олена Коваленко" />
+      </div>
+      <div class="form-group">
+        <label for="studentCodeInput">Персональний код учня (наприклад, ESP-104)</label>
+        <input type="text" id="studentCodeInput" placeholder="ESP-001" />
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-green" id="saveProfileBtn">Зберегти профіль</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: iOS Install Guide -->
+  <div class="modal-backdrop" id="iosModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>📱 Як встановити додаток на iPhone / iPad</h2>
+        <button class="close-btn" data-close="iosModal">&times;</button>
+      </div>
+      <div class="note-box">
+        На iOS додаток встановлюється через браузер <strong>Safari</strong> за 3 кроки:
+      </div>
+      <ol style="padding-left:20px; font-size:0.92rem; display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
+        <li>Відкрийте цей сайт у браузері <strong>Safari</strong>.</li>
+        <li>Натисніть кнопку <strong>«Поділитися»</strong> (квадрат зі стрілкою вгору на нижній панелі).</li>
+        <li>Прогорніть униз і оберіть <strong>«На екран «Домой»» (Add to Home Screen)</strong> → натисніть <strong>«Додати»</strong>.</li>
+        <li>Після цього відкрийте іконку <strong>Español Hub</strong> з робочого столу — у ній працюватимуть push-сповіщення!</li>
+      </ol>
+      <button class="btn btn-green" style="width:100%; justify-content:center;" data-close="iosModal">Зрозуміло</button>
+    </div>
+  </div>
+
+  <!-- Modal: Teacher Progress Overview -->
+  <div class="modal-backdrop" id="teacherModal">
+    <div class="modal-card" style="max-width:680px;">
+      <div class="modal-header">
+        <h2>🎓 Кабінет викладача — Прогрес та експорт</h2>
+        <button class="close-btn" data-close="teacherModal">&times;</button>
+      </div>
+      <div class="note-box">
+        Тут відображається зведений прогрес поточного профілю (або підключеної бази Supabase). Учні також можуть натиснути <strong>«📤 Експорт відповідей»</strong> у шапці, щоб надіслати вам готовий звіт зі своїми відповідями за всі дні.
+      </div>
+      <div id="teacherSummaryContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================================
+       1. НАЛАШТУВАННЯ ХМАРНОЇ БАЗИ (SUPABASE — ОПЦІОНАЛЬНО, БЕЗКОШТОВНО)
+       Вставте ваші URL та ANON KEY після створення безкоштовного проєкту на supabase.com
+       ========================================================================= */
+    const CLOUD_CONFIG = {
+      enabled: false, // Змініть на true після вставки даних нижче
+      supabaseUrl: "https://ВАШ_PROJECT_ID.supabase.co",
+      supabaseAnonKey: "ВАШ_SUPABASE_ANON_KEY"
+    };
+
+    /* =========================================================================
+       2. КАТАЛОГ МАТЕРІАЛІВ: РІВЕНЬ -> ТЕМА -> ПІДТЕМА -> ФАЙЛ
+       Додавайте сюди нові HTML-файли у відповідні папки!
+       ========================================================================= */
+    const CATALOG = [
+      {
+        id: "adviento-a1",
+        level: "A1",
+        topic: "Fiestas y Cultura",
+        subtopic: "Calendario de Adviento",
+        title: "Calendario de Adviento — Español A1",
+        description: "31 інтерактивне віконечко на грудень: базова лексика, ігри з емодзі, культурні цікавинки та привітання.",
+        icon: "🎄",
+        file: "./materials/a1/calendario_adviento_a1.html",
+        storageKey: "calendario_adviento_a1_progress",
+        notesKey: "calendario_adviento_a1_notes",
+        totalSteps: 31
+      },
+      {
+        id: "adviento-a2",
+        level: "A2",
+        topic: "Fiestas y Cultura",
+        subtopic: "Calendario de Adviento",
+        title: "Calendario de Adviento — Español A2",
+        description: "Щоденні різдвяні завдання рівня A2: минулі часи, порівняння традицій, мініісторії та інтерактивні ігри.",
+        icon: "✨",
+        file: "./materials/a2/calendario_adviento_a2.html",
+        storageKey: "calendario_adviento_a2_progress",
+        notesKey: "calendario_adviento_a2_notes",
+        totalSteps: 31
+      },
+      {
+        id: "adviento-b1",
+        level: "B1",
+        topic: "Fiestas y Cultura",
+        subtopic: "Calendario de Adviento",
+        title: "Calendario de Adviento — Español B1",
+        description: "Інтелектуальний адвент-календар B1: ідіоми, аргументація, Subjuntivo у побажаннях та культурні відкриття.",
+        icon: "🕯️",
+        file: "./materials/b1/calendario_adviento_b1.html",
+        storageKey: "calendario_adviento_b1_progress",
+        notesKey: "calendario_adviento_b1_notes",
+        totalSteps: 31
+      }
+      /* ПРИКЛАД ДОДАВАННЯ НОВОГО МАТЕРІАЛУ:
+      ,{
+        id: "viajes-a2",
+        level: "A2",
+        topic: "Viajes y Turismo",
+        subtopic: "En el aeropuerto",
+        title: "Guía interactiva: En el aeropuerto",
+        description: "Діалоги, лексика для подорожей та інтерактивний тренажер ситуацій.",
+        icon: "✈️",
+        file: "./materials/a2/aeropuerto.html",
+        storageKey: "viajes_a2_progress",
+        notesKey: "viajes_a2_notes",
+        totalSteps: 10
+      }
+      */
+    ];
+
+    /* =========================================================================
+       3. СТАН ДОДАТКУ ТА ФІЛЬТРАЦІЯ
+       ========================================================================= */
+    let selectedLevel = "Todos";
+    let selectedTopic = "Todos";
+    let selectedSubtopic = "Todos";
+    let deferredInstallPrompt = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function getStudentProfile() {
+      try {
+        return JSON.parse(localStorage.getItem("espanol_hub_profile") || "null");
+      } catch {
+        return null;
+      }
+    }
+
+    function updateProfileUI() {
+      const profile = getStudentProfile();
+      const statusText = document.getElementById("studentStatusText");
+      const dot = document.getElementById("syncDot");
+
+      if (profile && (profile.name || profile.code)) {
+        const label = [profile.name, profile.code ? `(${profile.code})` : ""].filter(Boolean).join(" ");
+        statusText.textContent = CLOUD_CONFIG.enabled
+          ? `Учень: ${label} · Хмарна синхронізація активна`
+          : `Учень: ${label} · Локальне збереження`;
+        dot.className = CLOUD_CONFIG.enabled ? "status-dot" : "status-dot local";
+      } else {
+        statusText.textContent = "Гість (прогрес зберігається на цьому пристрої)";
+        dot.className = "status-dot local";
+      }
+    }
+
+    function getMaterialProgress(item) {
+      try {
+        const raw = localStorage.getItem(item.storageKey);
+        if (!raw) return 0;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed.length;
+        if (typeof parsed === "object" && parsed !== null) {
+          return Object.values(parsed).filter(Boolean).length;
+        }
+        return 0;
+      } catch {
+        return 0;
+      }
+    }
+
+    /* =========================================================================
+       4. РЕНДЕР РІВНІВ, ТЕМ, ПІДТЕМ ТА КАРТОК
+       ========================================================================= */
+    function renderFilters() {
+      const levels = ["Todos", ...new Set(CATALOG.map(i => i.level))];
+      const levelTabsEl = document.getElementById("levelTabs");
+      levelTabsEl.innerHTML = levels.map(lvl => `
+        <button class="level-tab ${selectedLevel === lvl ? "active" : ""}" data-level="${lvl}">
+          ${lvl === "Todos" ? "Усі рівні" : "Nivel " + lvl}
+        </button>
+      `).join("");
+
+      const byLevel = selectedLevel === "Todos"
+        ? CATALOG
+        : CATALOG.filter(i => i.level === selectedLevel);
+
+      const topics = ["Todos", ...new Set(byLevel.map(i => i.topic))];
+      if (!topics.includes(selectedTopic)) selectedTopic = "Todos";
+
+      document.getElementById("topicChips").innerHTML =
+        `<span class="filter-label">Тема:</span>` +
+        topics.map(t => `
+          <button class="chip ${selectedTopic === t ? "active" : ""}" data-topic="${t}">
+            ${t === "Todos" ? "Усі теми" : t}
+          </button>
+        `).join("");
+
+      const byTopic = selectedTopic === "Todos"
+        ? byLevel
+        : byLevel.filter(i => i.topic === selectedTopic);
+
+      const subtopics = ["Todos", ...new Set(byTopic.map(i => i.subtopic))];
+      if (!subtopics.includes(selectedSubtopic)) selectedSubtopic = "Todos";
+
+      document.getElementById("subtopicChips").innerHTML =
+        `<span class="filter-label">Підтема:</span>` +
+        subtopics.map(s => `
+          <button class="chip ${selectedSubtopic === s ? "active" : ""}" data-subtopic="${s}">
+            ${s === "Todos" ? "Усі підтеми" : s}
+          </button>
+        `).join("");
+    }
+
+    function renderCards() {
+      const filtered = CATALOG.filter(item => {
+        if (selectedLevel !== "Todos" && item.level !== selectedLevel) return false;
+        if (selectedTopic !== "Todos" && item.topic !== selectedTopic) return false;
+        if (selectedSubtopic !== "Todos" && item.subtopic !== selectedSubtopic) return false;
+        return true;
+      });
+
+      document.getElementById("materialsCount").textContent = `Знайдено: ${filtered.length}`;
+      const grid = document.getElementById("cardsGrid");
+
+      grid.innerHTML = filtered.map(item => {
+        const done = getMaterialProgress(item);
+        const pct = Math.min(100, Math.round((done / item.totalSteps) * 100));
+        return `
+          <article class="material-card">
+            <div class="card-top">
+              <div class="badges">
+                <span class="badge badge-level">${item.level}</span>
+                <span class="badge badge-topic">${item.topic}</span>
+              </div>
+              <div class="card-icon">${item.icon}</div>
+            </div>
+            <div class="card-body">
+              <div class="card-subtopic">${item.subtopic}</div>
+              <h3 class="card-title">${item.title}</h3>
+              <p class="card-desc">${item.description}</p>
+              <div class="progress-mini">
+                <div class="progress-meta">
+                  <span>Прогрес</span>
+                  <span>${done} / ${item.totalSteps} (${pct}%)</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${pct}%"></div>
+                </div>
+              </div>
+              <div class="card-footer">
+                <button class="btn btn-green" onclick="openMaterial('${item.id}')">Відкрити</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* =========================================================================
+       5. ВІДКРИТТЯ HTML-МАТЕРІАЛУ ТА СИНХРОНІЗАЦІЯ ПРОГРЕСУ
+       ========================================================================= */
+    function openMaterial(id) {
+      const item = CATALOG.find(i => i.id === id);
+      if (!item) return;
+
+      document.getElementById("viewerTitle").textContent = `${item.level} · ${item.title}`;
+      document.getElementById("viewerFrame").src = item.file;
+      document.getElementById("openExternalBtn").href = item.file;
+      document.getElementById("viewerOverlay").classList.add("open");
+    }
+
+    document.getElementById("closeViewerBtn").addEventListener("click", () => {
+      document.getElementById("viewerOverlay").classList.remove("open");
+      document.getElementById("viewerFrame").src = "about:blank";
+      renderCards();
+      syncProgressToCloud();
+    });
+
+    async function syncProgressToCloud() {
+      if (!CLOUD_CONFIG.enabled) return;
+      const profile = getStudentProfile();
+      if (!profile || !profile.code) return;
+
+      const payload = CATALOG.map(item => ({
+        student_code: profile.code.trim().toUpperCase(),
+        student_name: profile.name || "Alumno",
+        material_id: item.id,
+        completed_count: getMaterialProgress(item),
+        notes_json: localStorage.getItem(item.notesKey) || "{}",
+        updated_at: new Date().toISOString()
+      }));
+
+      try {
+        await fetch(`${CLOUD_CONFIG.supabaseUrl}/rest/v1/student_progress?on_conflict=student_code,material_id`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": CLOUD_CONFIG.supabaseAnonKey,
+            "Authorization": `Bearer ${CLOUD_CONFIG.supabaseAnonKey}`,
+            "Prefer": "resolution=merge-duplicates"
+          },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.warn("Cloud sync skipped (offline or config pending):", err);
+      }
+    }
+
+    /* =========================================================================
+       6. ЕКСПОРТ ВІДПОВІДЕЙ УЧНЯ (ПРАЦЮЄ ЗАВЖДИ, НАВІТЬ ОФЛАЙН)
+       ========================================================================= */
+    document.getElementById("exportProgressBtn").addEventListener("click", () => {
+      const profile = getStudentProfile() || { name: "Учень", code: "LOCAL" };
+      let report = `=== ЗВІТ УЧНЯ: ${profile.name || "Гість"} (${profile.code || "без коду"}) ===\n`;
+      report += `Дата: ${new Date().toLocaleDateString("uk-UA")}\n\n`;
+
+      CATALOG.forEach(item => {
+        const done = getMaterialProgress(item);
+        report += `📘 ${item.title} [${item.level}]: виконано ${done} з ${item.totalSteps}\n`;
+        try {
+          const notes = JSON.parse(localStorage.getItem(item.notesKey) || "{}");
+          const entries = Object.entries(notes).filter(([, v]) => String(v).trim());
+          if (entries.length) {
+            entries.forEach(([day, text]) => {
+              report += `   • День ${day}: ${text}\n`;
+            });
+          }
+        } catch {}
+        report += "\n";
+      });
+
+      const blob = new Blob([report], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `progreso_espanol_${(profile.code || "alumno").toLowerCase()}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("✅ Файл із прогресом та відповідями завантажено!");
+    });
+
+    /* =========================================================================
+       7. ГЕНЕРАТОР НАГАДУВАННЯ В КАЛЕНДАР (.ICS) НА ГРУДЕНЬ
+       ========================================================================= */
+    document.getElementById("downloadIcsBtn").addEventListener("click", () => {
+      const year = new Date().getFullYear();
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Espanol Hub//Calendario de Adviento//ES",
+        "BEGIN:VEVENT",
+        `DTSTART:${year}1201T180000`,
+        `DTEND:${year}1201T181000`,
+        `RRULE:FREQ=DAILY;COUNT=31`,
+        "SUMMARY:🎄 Calendario de Adviento — Español (5 min)",
+        "DESCRIPTION:¡Abre tu sorpresa de hoy en Español Hub!",
+        "BEGIN:VALARM",
+        "TRIGGER:-PT0M",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:¡Hora de practicar español!",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "calendario_adviento_espanol.ics";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("📅 Файл нагадування створено! Відкрийте його, щоб додати в календар.");
+    });
+
+    /* =========================================================================
+       8. PUSH-СПОВІЩЕННЯ ТА ВСТАНОВЛЕННЯ PWA
+       ========================================================================= */
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById("installPwaBtn").style.display = "inline-flex";
+    });
+
+    document.getElementById("installPwaBtn").addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById("installPwaBtn").style.display = "none";
+    });
+
+    document.getElementById("enablePushBtn").addEventListener("click", async () => {
+      if (window.OneSignalDeferred) {
+        window.OneSignalDeferred.push(async function(OneSignal) {
+          await OneSignal.Notifications.requestPermission();
+          showToast("🔔 Запит на сповіщення надіслано!");
+        });
+        return;
+      }
+
+      if (!("Notification" in window)) {
+        showToast("Цей браузер не підтримує сповіщення. Використайте кнопку .ics поруч!");
+        return;
+      }
+
+      const permission = await Notification.requestPermission();
+      if (permission === "granted") {
+        showToast("🔔 Сповіщення увімкнено! Не забудьте підключити OneSignal App ID.");
+      } else {
+        showToast("Сповіщення заблоковано в налаштуваннях браузера.");
+      }
+    });
+
+    /* =========================================================================
+       9. ОБРОБНИКИ ПОДІЙ ТА МОДАЛЬНІ ВІКНА
+       ========================================================================= */
+    document.addEventListener("click", (e) => {
+      if (e.target.dataset.level) {
+        selectedLevel = e.target.dataset.level;
+        renderFilters();
+        renderCards();
+      }
+      if (e.target.dataset.topic) {
+        selectedTopic = e.target.dataset.topic;
+        renderFilters();
+        renderCards();
+      }
+      if (e.target.dataset.subtopic) {
+        selectedSubtopic = e.target.dataset.subtopic;
+        renderFilters();
+        renderCards();
+      }
+      if (e.target.dataset.close) {
+        document.getElementById(e.target.dataset.close).classList.remove("open");
+      }
+    });
+
+    document.getElementById("openProfileBtn").addEventListener("click", () => {
+      const profile = getStudentProfile() || {};
+      document.getElementById("studentNameInput").value = profile.name || "";
+      document.getElementById("studentCodeInput").value = profile.code || "";
+      document.getElementById("profileModal").classList.add("open");
+    });
+
+    document.getElementById("saveProfileBtn").addEventListener("click", () => {
+      const name = document.getElementById("studentNameInput").value.trim();
+      const code = document.getElementById("studentCodeInput").value.trim().toUpperCase();
+      localStorage.setItem("espanol_hub_profile", JSON.stringify({ name, code }));
+      updateProfileUI();
+      syncProgressToCloud();
+      document.getElementById("profileModal").classList.remove("open");
+      showToast("✅ Профіль збережено!");
+    });
+
+    document.getElementById("iosHelpBtn").addEventListener("click", () => {
+      document.getElementById("iosModal").classList.add("open");
+    });
+
+    document.getElementById("teacherPanelBtn").addEventListener("click", () => {
+      const rows = CATALOG.map(item => {
+        const done = getMaterialProgress(item);
+        return `<tr>
+          <td><strong>${item.level}</strong></td>
+          <td>${item.title}</td>
+          <td>${done} / ${item.totalSteps}</td>
+        </tr>`;
+      }).join("");
+
+      document.getElementById("teacherSummaryContent").innerHTML = `
+        <table class="student-table">
+          <thead>
+            <tr><th>Рівень</th><th>Матеріал</th><th>Прогрес на пристрої</th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+      document.getElementById("teacherModal").classList.add("open");
+    });
+
+    // Реєстрація Service Worker (відносний шлях для GitHub Pages)
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    // Ініціалізація
+    updateProfileUI();
+    renderFilters();
+    renderCards();
+  </script>
+</body>
+</html>
