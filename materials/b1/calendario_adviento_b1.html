@@ -2342,6 +2342,7 @@
        ========================================================================== */
     const B1_PROGRESS_KEY = "calendario_adviento_b1_progress";
     const B1_NOTES_KEY = "calendario_adviento_b1_notes";
+    const B1_CATALOG_STORAGE_KEY = "adviento_es_b1_state_v1";
 
     function loadB1State() {
       let progress = {
@@ -2379,13 +2380,17 @@
     }
 
     function saveB1State() {
-      try {
-        localStorage.setItem(B1_PROGRESS_KEY, JSON.stringify(appState.progress));
-        localStorage.setItem(B1_NOTES_KEY, JSON.stringify(appState.notes));
-      } catch (e) {
-        console.warn("Error guardando localStorage B1:", e);
-      }
-    }
+  try {
+    localStorage.setItem(B1_PROGRESS_KEY, JSON.stringify(appState.progress));
+    localStorage.setItem(B1_NOTES_KEY, JSON.stringify(appState.notes));
+    localStorage.setItem(B1_CATALOG_STORAGE_KEY, JSON.stringify({
+      ...appState.progress,
+      notes: appState.notes
+    }));
+  } catch (err) {
+    console.warn("Error guardando en localStorage:", err);
+  }
+}
 
     let appState = loadB1State();
     let activeDay = null;
