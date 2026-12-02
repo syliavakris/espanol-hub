@@ -1107,6 +1107,7 @@
         return;
       }
 
+      markMaterialUnlocked(item.id);
       actuallyOpenMaterial(item);
     }
 
@@ -1211,6 +1212,7 @@
         rows.forEach(row => {
           const item = CATALOG.find(m => m.id === row.material_id);
           if (!item) return;
+          markMaterialUnlocked(row.material_id);
 
           let cloudDays = [];
           try {
@@ -1279,6 +1281,17 @@
         console.warn("Pull progress failed:", err);
         return false;
       }
+    }
+    function markMaterialUnlocked(materialId) {
+      if (!materialId) return;
+      try {
+        const current = JSON.parse(localStorage.getItem("espanol_hub_unlocked_ids") || "[]");
+        const list = Array.isArray(current) ? current : [];
+        if (!list.includes(materialId)) {
+          list.push(materialId);
+          localStorage.setItem("espanol_hub_unlocked_ids", JSON.stringify(list));
+        }
+      } catch {}
     }
 
     /* =========================================================================
