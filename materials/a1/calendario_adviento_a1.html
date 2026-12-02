@@ -2819,13 +2819,30 @@
     /* ==========================================================================
        6. ZONA DEL PROFESOR (TEACHER MODE & DIDACTIC GUIDE)
        ========================================================================== */
-    function openProfessorModal() {
-      populateSimDateSelect();
-      updateTeacherUI();
-      renderProfessorGuide();
-      document.getElementById("prof-modal").classList.add("open");
-    }
+    const PROFESSOR_PASS = "TOP-TUTOR";
+const PROFESSOR_UNLOCK_KEY = "espanol_hub_prof_unlocked";
 
+function ensureProfessorAccess() {
+  if (sessionStorage.getItem(PROFESSOR_UNLOCK_KEY) === "1") {
+    return true;
+  }
+  const input = prompt("Introduce la contraseña de la Zona del profesor:");
+  if (input === null) return false;
+  if (input.trim() === PROFESSOR_PASS) {
+    sessionStorage.setItem(PROFESSOR_UNLOCK_KEY, "1");
+    return true;
+  }
+  alert("Contraseña incorrecta.");
+  return false;
+}
+
+function openProfessorModal() {
+  if (!ensureProfessorAccess()) return;
+  populateSimDateSelect();
+  updateTeacherUI();
+  renderProfessorGuide();
+  document.getElementById("prof-modal").classList.add("open");
+}
     function populateSimDateSelect() {
       const sel = document.getElementById("sim-date-select");
       const current = getEffectiveDecemberDay();
