@@ -1110,12 +1110,14 @@
       actuallyOpenMaterial(item);
     }
 
-    document.getElementById("closeViewerBtn").addEventListener("click", () => {
-      document.getElementById("viewerOverlay").classList.remove("open");
-      document.getElementById("viewerFrame").src = "about:blank";
-      renderCards();
-      syncProgressToCloud();
-    });
+    document.getElementById("closeViewerBtn").addEventListener("click", async () => {
+   document.getElementById("viewerOverlay").classList.remove("open");
+   document.getElementById("viewerFrame").src = "about:blank";
+   renderCards();
+   await pullProgressFromCloud();
+   await syncProgressToCloud();
+   renderCards();
+ });
 
     async function syncProgressToCloud() {
       if (!CLOUD_CONFIG.enabled) return;
@@ -1125,22 +1127,40 @@
       const payload = CATALOG.map(item => {
         let cleanNotes = "{}";
         let hasNotes = false;
+        let completedDays = [];
+
         try {
-          const rawObj = JSON.parse(localStorage.getItem(item.notesKey) || "{}");
-          const extracted = rawObj.notes ? rawObj.notes : rawObj;
+          const rawStr = localStorage.getItem(item.notesKey) || localStorage.getItem(item.storageKey) || "{}";
+          const rawObj = JSON.parse(rawStr);
+
+          if (Array.isArray(rawObj)) {
+            completedDays = rawObj;
+          } else if (rawObj && Array.isArray(rawObj.completedDays)) {
+            completedDays = rawObj.completedDays;
+          }
+
+          const extracted = rawObj && rawObj.notes ? rawObj.notes : (rawObj && !Array.isArray(rawObj) ? rawObj : {});
           hasNotes = Object.values(extracted || {}).some(val => String(val || "").trim().length > 0);
           cleanNotes = JSON.stringify(extracted);
         } catch {}
 
-        const completedCount = getMaterialProgress(item);
+        // Нормалізуємо список пройдених уроків/днів (унікальні значення, без дублів)
+        const normalizedDays = [...new Set(
+          (Array.isArray(completedDays) ? completedDays : [])
+            .map(d => (typeof d === "number" || /^\d+$/.test(String(d).trim()) ? Number(d) : String(d).trim()))
+            .filter(Boolean)
+        )];
+
+        const completedCount = Math.max(getMaterialProgress(item), normalizedDays.length);
 
         return {
           student_code: profile.code.trim().toUpperCase(),
           student_name: profile.name || "Alumno",
           material_id: item.id,
           completed_count: completedCount,
+          completed_days_json: JSON.stringify(normalizedDays),
           notes_json: cleanNotes,
-          has_activity: completedCount > 0 || hasNotes,
+          has_activity: completedCount > 0 || normalizedDays.length > 0 || hasNotes,
           updated_at: new Date().toISOString()
         };
       })
@@ -1162,6 +1182,102 @@
         });
       } catch (err) {
         console.warn("Cloud sync skipped (offline or config pending):", err);
+      }
+    }
+    async function pullProgressFromCloud() {
+      if (!CLOUD_CONFIG.enabled) return false;
+      const profile = getStudentProfile();
+      if (!profile || !profile.code) return false;
+
+      const code = profile.code.trim().toUpperCase();
+
+      try {
+        const res = await fetch(
+          `${CLOUD_CONFIG.supabaseUrl}/rest/v1/student_progress?student_code=eq.${encodeURIComponent(code)}&select=*`,
+          {
+            headers: {
+              "apikey": CLOUD_CONFIG.supabaseAnonKey,
+              "Authorization": `Bearer ${CLOUD_CONFIG.supabaseAnonKey}`
+            }
+          }
+        );
+
+        if (!res.ok) return false;
+        const rows = await res.json();
+        if (!Array.isArray(rows) || !rows.length) return false;
+
+        let changed = false;
+
+        rows.forEach(row => {
+          const item = CATALOG.find(m => m.id === row.material_id);
+          if (!item) return;
+
+          let cloudDays = [];
+          try {
+            const parsedDays = JSON.parse(row.completed_days_json || "[]");
+            if (Array.isArray(parsedDays)) cloudDays = parsedDays;
+          } catch {}
+
+          const cloudCount = Number(row.completed_count) || 0;
+          if (!cloudDays.length && cloudCount > 0) {
+            cloudDays = Array.from({ length: cloudCount }, (_, idx) => idx + 1);
+          }
+
+          let cloudNotes = {};
+          try {
+            cloudNotes = JSON.parse(row.notes_json || "{}");
+          } catch {}
+
+          let localRaw = null;
+          let localObj = {};
+          try {
+            localRaw = localStorage.getItem(item.storageKey);
+            if (localRaw) localObj = JSON.parse(localRaw);
+          } catch {}
+
+          // Якщо локально стан зберігався просто як масив
+          if (Array.isArray(localObj)) {
+            const mergedArr = [...new Set([...localObj, ...cloudDays])];
+            if (JSON.stringify(mergedArr) !== JSON.stringify(localObj)) {
+              localStorage.setItem(item.storageKey, JSON.stringify(mergedArr));
+              changed = true;
+            }
+            return;
+          }
+
+          const localDays = Array.isArray(localObj.completedDays) ? localObj.completedDays : [];
+          const mergedDays = [...new Set([...localDays, ...cloudDays])];
+          const mergedNotes = { ...cloudNotes, ...(localObj.notes || {}) };
+
+          const nextState = {
+            ...localObj,
+            completedDays: mergedDays,
+            notes: mergedNotes
+          };
+
+          if (JSON.stringify(nextState) !== JSON.stringify(localObj)) {
+            localStorage.setItem(item.storageKey, JSON.stringify(nextState));
+            if (item.notesKey && item.notesKey !== item.storageKey) {
+              localStorage.setItem(item.notesKey, JSON.stringify(nextState));
+            }
+            changed = true;
+          }
+        });
+
+        if (changed) {
+          renderCards();
+          // Якщо зараз відкритий урок у viewerFrame, оновимо його, щоб підтягнулися пройдені дні
+          const overlay = document.getElementById("viewerOverlay");
+          const frame = document.getElementById("viewerFrame");
+          if (overlay && overlay.classList.contains("open") && frame && frame.src && frame.src !== "about:blank") {
+            frame.src = frame.src;
+          }
+        }
+
+        return changed;
+      } catch (err) {
+        console.warn("Pull progress failed:", err);
+        return false;
       }
     }
 
@@ -1303,15 +1419,17 @@
       document.getElementById("profileModal").classList.add("open");
     });
 
-    document.getElementById("saveProfileBtn").addEventListener("click", () => {
-      const name = document.getElementById("studentNameInput").value.trim();
-      const code = document.getElementById("studentCodeInput").value.trim().toUpperCase();
-      localStorage.setItem("espanol_hub_profile", JSON.stringify({ name, code }));
-      updateProfileUI();
-      syncProgressToCloud();
-      document.getElementById("profileModal").classList.remove("open");
-      showToast("✅ Профіль збережено!");
-    });
+    document.getElementById("saveProfileBtn").addEventListener("click", async () => {
+   const name = document.getElementById("studentNameInput").value.trim();
+   const code = document.getElementById("studentCodeInput").value.trim().toUpperCase();
+   localStorage.setItem("espanol_hub_profile", JSON.stringify({ name, code }));
+   updateProfileUI();
+   document.getElementById("profileModal").classList.remove("open");
+   showToast("⏳ Завантаження прогресу з хмари...");
+   await pullProgressFromCloud();
+   await syncProgressToCloud();
+   showToast("✅ Профіль синхронізовано!");
+ });
 
     document.getElementById("iosHelpBtn").addEventListener("click", () => {
       document.getElementById("iosModal").classList.add("open");
@@ -1466,6 +1584,13 @@
     updateProfileUI();
     renderFilters();
     renderCards();
+    pullProgressFromCloud();
+
+ document.addEventListener("visibilitychange", () => {
+   if (document.visibilityState === "visible") {
+     pullProgressFromCloud();
+   }
+ });
   </script>
 </body>
 </html>
